@@ -23,4 +23,6 @@ The current Desktop distribution is not offered under an open-source license. Th
 Use Aelunae only with systems, accounts, and data you own or have permission to access. Do not use it for unauthorized access, credential theft, malware deployment, harassment, or unauthorized collection or disclosure of personal information. Do not impersonate the project or present modified installers as official releases.
 
 The [previous releases repository](https://github.com/JiuYue0820/aelunae-desktop-releases) remains available as an archive. Install 0.6.0 manually if your current version still checks that repository for updates.
+
+JiuYue - **Individual Developmen**
 Aelunae Desktop releases and documentation. The source code is not yet public; it will be released as open source in the future.
