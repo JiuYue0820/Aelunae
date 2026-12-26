@@ -10,22 +10,22 @@
 <p align="center">A desktop AI you can redirect by voice.</p>
 
 <p align="center">
-  <strong>Crescent Test · 0.7.0 R3</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-Setup-0.7.0.exe"><strong>Download for Windows x64</strong></a>
+  <strong>Crescent · 0.8.1 Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/Aelunae-Setup-0.8.1.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64 · R2</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.7.0 R2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.8.0</strong></a>
   <br>
   <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
   <a href="https://aelunae.com/">Website</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r3">Release notes</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.8.1">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/SHA256SUMS.txt">SHA-256 checksums</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
   <a href="#support">Support</a>
 </p>
@@ -34,7 +34,7 @@
 
 The screening has moved. When Aelunae asks which files need the new address, say **“first and third”** to pick the poster and the invitation. Leave the signup form alone. If you change your mind during a desktop task, give a new instruction by voice. Permission requests still need manual confirmation.
 
-[**Try the two-question demo →**](https://aelunae.com/try/) · Click through sample replies without a microphone or installation. The desktop app needs a separate local speech model for MonthShare. Multi-select voice answers are available on Windows and Mac in R3.
+[**Try the two-question demo →**](https://aelunae.com/try/) · Click through sample replies without a microphone or installation. The desktop app needs a separate local speech model for MonthShare. Multi-select voice answers are available on Windows and Mac.
 
 ### From a brief to a finished draft
 
@@ -72,7 +72,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 
 > Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
 
-**Already on 0.7.0?** The original Windows build and R2 can detect R3 by its build ID. Confirm the download and installation separately. On Mac, replace the app manually. Linux stays on R2. Clients that still check the retired repository need one manual upgrade. Back up important data before testing.
+**Install pre-releases manually.** Windows 0.8.1 guards against repeated input during screen transitions. Mac stays on 0.8.0 and Linux on 0.7.0 R2. Back up important work first.
 
 ## What works with Aelunae
 

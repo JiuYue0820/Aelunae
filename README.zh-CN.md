@@ -10,22 +10,22 @@
 <p align="center">能听你改主意的 AI 桌面助手。</p>
 
 <p align="center">
-  <strong>Crescent Test · 0.7.0 R3</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-Setup-0.7.0.exe"><strong>下载 Windows x64 版</strong></a>
+  <strong>Crescent · 0.8.1 Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/Aelunae-Setup-0.8.1.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · R2</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.7.0 R2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.8.0</strong></a>
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
   <a href="https://aelunae.com/">官网</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r3">更新说明</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.8.1">更新说明</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/SHA256SUMS.txt">SHA-256 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/SHA256SUMS.txt">SHA-256 校验值</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -34,7 +34,7 @@
 
 电影快开场了，临时换了场地。Aelunae 问你要改海报、报名表还是邀请函。说一句 **「第一个和第三个」**，就选好了海报和邀请函，报名表照旧。操作窗口时也能开口纠正下一步，涉及权限仍需手动确认。
 
-[**点两下试试语音问答 →**](https://aelunae.com/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。桌面端的 MonthShare 语音需要另配本地语音模型，语音多选适用于 Windows 和 Mac 的 R3 测试版。
+[**点两下试试语音问答 →**](https://aelunae.com/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。桌面端的 MonthShare 语音需要另配本地语音模型，语音多选适用于 Windows 和 Mac 测试版。
 
 ### 从一份策划稿到一场露天电影
 
@@ -72,7 +72,7 @@
 
 > 用已经确认的信息写一份邀请函，保存到 `invite.md`。不确定的地方留空。
 
-**已经装过 0.7.0？** Windows 首版和 R2 会提示更新到 R3，版本号仍为 0.7.0。下载与安装分别确认。Mac 请手动替换应用。Linux 仍为 R2，已安装 R2 的用户无需更新。旧客户端若仍连接已停用的发布仓库，请手动升级一次。测试前请备份重要数据。
+**预发布版请手动安装。** Windows 0.8.1 修复共享画面切换时的重复输入问题。Mac 保留 0.8.0，Linux 为 0.7.0 R2。测试前请备份重要数据。
 
 ## 支持范围
 
