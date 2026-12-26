@@ -5,36 +5,99 @@
   </picture>
 </p>
 
-<p align="center">一个能读文件、操作桌面、按时完成任务的 AI 助手。</p>
+<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
+
+<p align="center">A desktop AI assistant for working with files, using apps and scheduling follow-ups.</p>
 
 <p align="center">
-  <strong>Crescent Test · 0.7.0</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/v0.7.0/Aelunae-Setup-0.7.0.exe"><strong>下载 Windows x64</strong></a>
+  <strong>Crescent Test · 0.7.0 R2</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-Setup-0.7.0.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/v0.7.0/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64</strong></a>
+  <br>
+  <a href="https://jiuyue0820.github.io/Aelunae/">Website</a>
   &nbsp; · &nbsp;
-  <a href="https://jiuyue0820.github.io/Aelunae/">官网</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r2">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/v0.7.0">更新说明与校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">SHA-256 checksums</a>
+  &nbsp; · &nbsp;
+  <a href="#support">Support</a>
 </p>
 
-## 能做什么
+## From a brief to a finished draft
 
-- **对话与工作区**　选中项目文件夹，在对话里读代码、看改动，按文件保留或撤销。
-- **桌面操控**　在你授权后读取窗口、点击控件和填写表单。按 **Ctrl + Alt + Esc** 随时停止操控。
-- **定时任务**　把任务安排在指定时间，或按间隔重复运行，结果回到原会话。
-- **模型与扩展**　切换模型服务，按需启用官方插件和 Skills。
+Open a folder, ask Aelunae to read the brief and preview the result beside the conversation. If the event moves to a different venue, ask for the poster and invitation to be updated together. Review the changes file by file before deciding what to keep.
 
-## 第一次使用
+![A sample Moon Room project in Aelunae. A chat about an outdoor film night sits beside the poster preview and project files.](brand/workspace-en.webp)
 
-Windows 运行安装包。Linux 给 AppImage 添加可执行权限后打开，桌面操控需要本地 X11。macOS 暂未发布。
+*The Windows app showing a sample conversation and poster.*
 
-打开 **设置 → 模型**，填写服务地址、密钥和模型名称，选好模型后新建对话。
+## Features
 
-这是测试版，升级前请备份重要数据。Windows 安装包尚未签名。仍连接旧发布仓库的用户需要手动升级一次。之后 Windows 会提示确认下载和安装，Linux 会提示下载新版 AppImage。
+- **Work in a project folder.** Browse files, edit code, preview documents and use the terminal alongside chat. Review tracked edits and undo individual file changes.
+- **Use desktop apps with MonthShare.** Authorize a window, follow the actions in the control panel and stop with **Ctrl + Alt + Esc**. For example, ask Aelunae to fill out a form and leave it open for review.
+- **Keep talking with Lunadeus.** Hand off a task and continue the conversation while it runs. Lunadeus reports the result separately. Ask for a walkthrough when you want to do the steps yourself.
+- **Schedule follow-ups.** Set a one-time reminder or a recurring task. Confirm the schedule and find the result in the original conversation. Keep the desktop app running for scheduled work.
+- **Research and create.** Collect sources with Web Search, then ask Selenodesigner to turn the notes into a presentation. Enable the plugins, Skills and MCP servers you need.
+- **Connect conversations.** Manage message channels in Lunadeus. Channel conversations have separate histories by default. Restrict access to approved senders and review sensitive requests on your computer.
 
-## 源码与贡献
+## Get started
 
-本仓库开放桌面 GUI、会话与上下文处理、任务调度、文件撤销、更新机制和官网源码。运行界面预览、测试及提交改动请看 [贡献指南](CONTRIBUTING.md)。使用问题可到 [Issues](https://github.com/JiuYue0820/Aelunae/issues) 反馈。
+| Platform | Install | Desktop control |
+| --- | --- | --- |
+| Windows 10 version 1809 or later, x64 | Run the `.exe` installer. This test build is unsigned. | Available with permission |
+| Linux x86_64 | Allow the AppImage to run as a program, then open it. | Local X11 only. Unavailable on Wayland and XWayland. |
+| macOS | No package for this release | — |
 
-[MIT](LICENSE) 适用于公开的原创源码。官方插件和 Skills 的实现暂未开放。安装包中的私有组件、Aelunae 品牌和图像素材不在该授权内。[第三方资源](THIRD_PARTY_NOTICES.md) 遵循各自许可。
+1. Open **Settings → Model**. Choose a provider preset or add your own endpoint. Enter the model ID and the API key if required.
+2. Select the model, start a new chat and choose a project folder. Start with a copy of a small project.
+3. Try a read-only request first. Then ask for one edit and review the change in the workspace.
+
+> Read the brief and list any missing details. Leave the files untouched.
+
+> Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
+
+**Upgrading from 0.7.0?** R2 has a new build ID and keeps the same version number. One update prompt is expected on the first build. Windows asks before downloading and again before installing. On Linux, download and replace the AppImage. If your client still checks the retired release repository, install this build manually once. Back up important data before upgrading.
+
+## What works with Aelunae
+
+| Area | Support |
+| --- | --- |
+| Model APIs | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Google Gemini |
+| Provider presets | Examples include DeepSeek, Kimi, MiniMax, Qwen, Z.ai, OpenRouter and SiliconFlow. |
+| Local models | Connect to Ollama or use a compatible local model file with your own `llama-server` installation. |
+| Voice | Lunadeus needs its own main model and speech recognition service. Speech synthesis is optional. MonthShare voice control requires additional local speech models. |
+| Messaging | Built-in adapters for Telegram, Discord and Slack. WeChat, Feishu, Teams, Matrix and other supported channels require a separate bridge. |
+| Interface languages | English, Simplified Chinese, Japanese, Korean, German, French, Spanish, Italian, Brazilian Portuguese and Russian |
+
+Model capabilities vary. Choose a vision model for screenshots and a model with tool calling for actions. When you use a remote provider, the prompts and any file or image content included in the request go to that provider. Its usage fees may apply.
+
+### Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| **Ctrl + Shift + Space** | Open Quick Ask |
+| **Ctrl + Shift + F9** | Ask about the screen |
+| **Ctrl + Alt + Esc** | Stop desktop control |
+
+## Support
+
+- **Getting set up?** See the [FAQ](https://jiuyue0820.github.io/Aelunae/#faq) or [search existing issues](https://github.com/JiuYue0820/Aelunae/issues).
+- **Found a problem?** [Open an issue](https://github.com/JiuYue0820/Aelunae/issues/new) in English or Chinese. Include your OS, app version and build, steps to reproduce, and what happened. Remove keys, tokens and private content from screenshots or logs.
+- **Want to help?** Share a reproducible example, improve a translation or submit a focused change. The [contribution guide](CONTRIBUTING.md) maps features to source files.
+
+## Source and license
+
+The public code includes the [desktop UI](src/renderer.js), [Lunadeus conversation logic](src/lunadeus/dialogue.js), [context handling](src/services/agent-core.js), [scheduling](src/services/scheduled-tasks.js), [file review](src/services/file-review.js), [updater](src/services/github-update-feed.js) and [download site](docs/).
+
+To explore the main interface, clone this repository and run the following commands with Node.js 24 and npm.
+
+~~~sh
+npm ci
+npm test
+npm start
+~~~
+
+The preview uses in-memory data and demo replies. It does not contact models, operate the desktop or load official extensions. Use the downloads above for the full app.
+
+The [MIT license](LICENSE) covers the original source code published here. Official plugin and Skill implementations remain private. The license excludes private components in the installers, brand assets and artwork. [Third-party notices](THIRD_PARTY_NOTICES.md) cover bundled dependencies and other materials.

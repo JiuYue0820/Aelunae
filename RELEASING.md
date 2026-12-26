@@ -1,20 +1,22 @@
-# 发布与更新
+# Desktop releases and updates
 
-桌面客户端读取 JiuYue0820/Aelunae 的 GitHub Releases。启动约 12 秒后检查，之后每 6 小时检查。连接失败后依次等待 1、5、30、60 分钟，随后每小时重试。Windows 下载与安装分开确认，Linux 由浏览器打开对应的 AppImage。
+**English** · [简体中文](RELEASING.zh-CN.md)
 
-## 发布前
+Windows and Linux check this repository for releases about 12 seconds after launch and every six hours thereafter. Failed checks retry after 1, 5, 30 and 60 minutes, then hourly. Windows asks separately before downloading and installing. Linux opens the AppImage download in the browser.
 
-1. 在完整工程中固定同一份源码，分别构建 Windows x64 和 Linux x86_64。保留各自的构建标识、UTC 时间和自动生成的清单。公开预览不包含生产打包环境。
-2. 用一个全新标签建立草稿。常规版本用 v0.7.0 这类标签，同版本重构可用 desktop-v 后接版本号和唯一构建标识。客户端会跳过草稿和 GitHub 预发布，独立实验版本应保留预发布标记。
-3. 在同一个草稿里上传以下文件。不要把不同构建的清单与安装包混用。
+## Publish a build
 
-| 平台 | 文件 |
+1. Build Windows x64 and Linux x86_64 from a single snapshot in the full desktop project. The public preview does not include the production packaging environment. Preserve each platform's build ID, UTC timestamp and generated manifest.
+2. Create a draft with a new tag. A normal version can use `v0.7.0`. To rebuild the same app version, use a distinct tag such as `desktop-v0.7.0-r2` with new build IDs. The updater skips drafts and GitHub prereleases.
+3. Upload the matching files to the same draft.
+
+| Target | Assets |
 | --- | --- |
-| Windows | Aelunae-Setup-版本.exe、同名 .exe.blockmap、latest.yml |
-| Linux | Aelunae-版本-linux-x86_64.AppImage、latest-linux.yml |
-| 共用 | SHA256SUMS.txt 和可选的 update-preview.gif |
+| Windows | `Aelunae-Setup-<version>.exe`, its `.exe.blockmap` and `latest.yml` |
+| Linux | `Aelunae-<version>-linux-x86_64.AppImage` and `latest-linux.yml` |
+| Shared | `SHA256SUMS.txt` and optional `update-preview.gif` |
 
-4. 检查文件名、版本、长度、SHA-256、SHA-512 以及清单与成品中构建标识的一致性。运行 npm test，并核对官网、README 中的下载地址和实际版本。
-5. 附件全部上传并复核后发布，设置为 Latest。用上一版的构建标识验证能发现新包，再用本次构建标识验证不会重复提示。分别检查两份清单的公开下载链接与 API 限流时的备用路径。
+4. Check file names, versions, sizes, SHA-256 and SHA-512 digests. Verify every build ID against its packaged app. Run `npm test` and check the links and build labels in the website and both READMEs.
+5. Verify the uploaded files, publish and mark the release as Latest. Test discovery from the previous build and confirm that the new build sees no further update. Exercise both public manifests and the fallback for GitHub API rate limits.
 
-安装包上传时间决定候选顺序，构建标识用于去重。请勿在旧标签下覆盖或重传过时的安装包。Windows 还会在启动安装程序前再次核验下载内容。
+The client orders candidates by upload time and checks build identity to avoid duplicate prompts. Preserve previous tags and assets. Re-uploading old binaries can disrupt discovery. Windows checks the installer again before starting it.

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Lunadeus</title>
+    <link rel="stylesheet" href="../channel-workspace.css" />
+    <link rel="stylesheet" href="../image-viewer.css" />
+    <link rel="stylesheet" href="../brand.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="app">
+    <header id="bar">
+      <div class="brand">
+        <img src="mark.svg" alt="" width="27" height="27" />
+        Lunadeus
+      </div>
+      <div class="chrome">
+        <button id="theme" title="切换到深色模式"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+        <button id="min" title="最小化"><i data-lucide="minus"></i></button>
+        <button id="max" title="最大化"><i data-lucide="square"></i></button>
+        <button id="hide" title="隐藏窗口，保持运行"><i data-lucide="x"></i></button>
+      </div>
+    </header>
+    <div id="layout">
+      <aside>
+        <nav id="nav" aria-label="Lunadeus">
+          <button data-go="models" class="selected" aria-current="page">
+            <i data-lucide="box"></i>
+            模型配置
+          </button>
+          <button data-go="voice">
+            <i data-lucide="audio-lines"></i>
+            语音与对话
+          </button>
+          <button data-go="phone">
+            <i data-lucide="phone"></i>
+            电话
+          </button>
+          <button id="inbox" data-go="channelWorkspace">
+            <i data-lucide="messages-square"></i>
+            <span>消息渠道</span>
+          </button>
+          <hr />
+          <button data-go="mem">
+            <i data-lucide="book-marked"></i>
+            长期记忆
+          </button>
+          <button data-go="prefs">
+            <i data-lucide="settings"></i>
+            运行与提醒
+          </button>
+        </nav>
+        <div class="landscape" aria-hidden="true"></div>
+        <div class="foot">
+          <button id="reveal" title="打开 Aelunae" aria-label="打开 Aelunae">
+            <span class="hostMark" aria-hidden="true"></span>
+            <span class="brand-word brand-wordmark">Aelunae</span>
+            <i data-lucide="arrow-up-right"></i>
+          </button>
+          <button id="lunaMenu" popovertarget="lunaActions" title="更多操作" aria-label="Lunadeus 更多操作">
+            <i data-lucide="ellipsis"></i>
+          </button>
+        </div>
+        <div id="lunaActions" popover="auto" role="group" aria-label="Lunadeus 窗口操作">
+          <button id="background" autofocus><i data-lucide="panel-bottom-close"></i>隐藏到后台</button>
+          <button id="quit"><i data-lucide="power"></i>退出 Lunadeus</button>
+        </div>
+      </aside>
+      <main id="workspaceShell">
+        <section id="models" class="page">
+          <h1>模型配置</h1>
+          <p>先设置主模型和语音识别，其他模型可以按需启用。</p>
+          <div id="modelsList" role="tablist" aria-label="选择模型"></div>
+          <div id="modelPanels"></div>
+        </section>
+        <section id="voice" hidden class="page">
+          <div class="voiceHead">
+            <h1>语音与对话</h1>
+            <span id="live" role="status">就绪</span>
+            <button id="stop" class="quiet"><i data-lucide="square"></i>停止回复</button>
+            <div class="micControls">
+              <label class="micSelect">
+                <span>麦克风</span>
+                <select id="micDevice">
+                  <option value="">跟随系统</option>
+                </select>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </label>
+              <button id="mic" class="primary" aria-pressed="false"><i data-lucide="mic"></i>开始收音</button>
+            </div>
+          </div>
+          <p id="voiceHint">播报时可以直接说话打断。隐藏窗口后，已开启的麦克风会继续收音。</p>
+          <div id="emptyVoice">
+            <div class="sound" aria-hidden="true"></div>
+            <strong>用语音或文字开始对话</strong>
+          </div>
+          <div id="transcript">
+            <div id="history" aria-live="polite"></div>
+            <div id="options"></div>
+          </div>
+          <form id="send">
+            <textarea
+              rows="2"
+              id="text"
+              dir="auto"
+              placeholder="输入消息，按 Shift + Enter 换行"
+              aria-label="指令"
+            ></textarea>
+            <div class="row">
+              <label><input type="checkbox" id="force" />交给 Aelunae 执行</label>
+              <button class="primary">发送<i data-lucide="arrow-up"></i></button>
+            </div>
+          </form>
+        </section>
+        <section id="phone" class="page" hidden>
+          <h1>电话</h1>
+          <p>通过本机 AgentCall 拨打。保存网关设置并通过语音测试后，才能拨号。</p>
+          <div class="phoneFields">
+            <label
+              >AgentCall MCP 网关<input id="gateway" placeholder="本机 HTTP 地址或 mcp-server.js 的绝对路径"
+            /></label>
+            <label>通话语言<select id="phoneLanguage"></select></label>
+          </div>
+          <p>请确认网关支持所选语言，并用该语言填写开场白。录音提示和测试词会随语言切换。</p>
+          <div class="row">
+            <button id="probe"><i data-lucide="mic"></i><span id="testWord"></span></button>
+            <span id="probeResult" role="status"></span>
+          </div>
+          <hr />
+          <label>对方号码<input type="tel" id="destination" placeholder="国际号码，含 + 和国家代码" /></label>
+          <label
+            >开场白与通话目的<textarea
+              rows="3"
+              id="opening"
+              dir="auto"
+              maxlength="900"
+              placeholder="希望 Lunadeus 在电话中说什么？"
+            ></textarea>
+          </label>
+          <label class="consent"
+            ><input id="consent" type="checkbox" />对方已同意 AI 通话与录音，我确认拨打此号码</label
+          >
+          <div class="row">
+            <button class="primary" id="call" disabled><i data-lucide="phone"></i>确认号码并拨打</button>
+            <button id="hangup"><i data-lucide="phone-off"></i>挂断</button>
+            <span id="phoneState" role="status"></span>
+          </div>
+        </section>
+        <section id="mem" class="page" hidden>
+          <h1>长期记忆</h1>
+          <p>按主题找回 Lunadeus 的对话原文。输入与记忆合计接近 20K 时自动整理。</p>
+          <details id="identitySettings" class="identity-settings">
+            <summary id="identityTitle">显示身份</summary>
+            <div class="identity-heading">
+              <div>
+                <p>这个名字和头像会显示在统一 Chat 以及消息渠道的回复记录中。</p>
+              </div>
+              <div id="identityPreview" class="identity-avatar" aria-hidden="true"></div>
+            </div>
+            <label>显示名称<input id="identityName" maxlength="80" dir="auto" placeholder="Lunadeus" /></label>
+            <label>头像<input id="identityAvatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif" /></label>
+            <div class="row identity-actions">
+              <button id="clearIdentityAvatar" class="quiet">移除头像</button>
+              <button id="saveIdentity" class="primary">保存身份</button>
+            </div>
+          </details>
+          <div id="stats">
+            <span><i data-lucide="messages-square"></i>近期对话 <strong id="recent"></strong> 轮</span>
+            <span><i data-lucide="layers"></i>历史记忆 <strong id="episodes"></strong> 段</span>
+          </div>
+          <label
+            >固定记忆<textarea
+              rows="8"
+              id="pinned"
+              dir="auto"
+              placeholder="写下希望 Lunadeus 始终记住的偏好、称呼或约束"
+            ></textarea>
+          </label>
+          <div class="row">
+            <button id="forget" class="quiet"><i data-lucide="trash-2"></i>清空记忆…</button>
+            <button id="pin" class="primary">保存记忆</button>
+          </div>
+        </section>
+        <section id="prefs" class="page" hidden>
+          <h1>运行与提醒</h1>
+          <p>管理后台运行、闲置会话和等待答复时的提醒。</p>
+          <div class="option">
+            <label>随 Aelunae 启动<input id="auto" type="checkbox" role="switch" /></label>
+            <p>启动后在后台运行，麦克风保持关闭。</p>
+          </div>
+          <div class="option">
+            <label>整理闲置会话<input id="retention" type="checkbox" role="switch" /></label>
+            <p>
+              超过 10 个会话时，归档由 Lunadeus 单独创建且闲置超过 7
+              天的会话。保留有项目、草稿或人工参与的会话。
+            </p>
+          </div>
+          <h2>等待你选择时</h2>
+          <div class="prefFields">
+            <label
+              >等待时间（秒）<input id="waitSeconds" type="number" min="30" max="3600" value="180"
+            /></label>
+            <label
+              >消息接收会话<select id="notifyTo">
+                <option value="">仅在本机提醒</option>
+              </select></label
+            >
+          </div>
+          <p>离席 3 分钟或超过等待时间后提醒一次。选择会话后，问题和选项会发送到该会话。</p>
+          <div class="option">
+            <label>提供电话提醒选项<input id="offerPhone" type="checkbox" role="switch" /></label>
+            <p>在提醒中提供电话入口，拨出前仍需确认。</p>
+          </div>
+        </section>
+        <section id="channelWorkspace" hidden></section>
+      </main>
+      <footer id="actions">
+        <div class="actionRow">
+          <span id="status" role="status">正在读取本机设置…</span>
+          <button id="nextModel" hidden>语音识别<i data-lucide="arrow-right"></i></button>
+          <button id="save" class="primary">保存配置</button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="filePreviewDialog">
+      <header>
+        <strong id="filePreviewTitle"></strong>
+        <button class="icon-btn" id="closeFilePreview" title="关闭预览"><i data-lucide="x"></i></button>
+      </header>
+      <div id="filePreviewBody"></div>
+    </dialog>
+    <script src="../../node_modules/lucide/dist/umd/lucide.js"></script>
+    <script src="../locales.js"></script>
+    <script src="../i18n-extra.js"></script>
+    <script src="../i18n-ui.js"></script>
+    <script src="../i18n.js"></script>
+    <script src="../channel-copy.js"></script>
+    <script src="../channel-bridge-dialog.js"></script>
+    <script src="../channel-workspace.js"></script>
+    <script src="../image-viewer.js"></script>
+    <script src="voice.js"></script>
+    <script src="ui.js"></script>
+  </body>
+</html>

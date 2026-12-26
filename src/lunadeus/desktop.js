@@ -143,19 +143,22 @@ else {
         // the actual work alive in the background.
         background = send({ sessionId: s.id, item });
         await Promise.resolve();
-        await persist(true);
         api.finishLunadeusWork(id, '', {
           accepted: true,
           taskId: task.id,
           sessionId: s.id,
-          answer: '我先开始处理。你可以继续和我聊天。',
+          answer: request.english
+            ? 'I’ll start with that. You can keep chatting with me.'
+            : '我先开始处理。你可以继续和我聊天。',
         });
+        void persist(true).catch(() => {});
 
         void background
           .then(async () => {
-            const previous = s.messages.findIndex((message) => message.lunadeusTaskId === task.id),
-              user = previous >= 0 ? s.messages[previous] : null,
-              reply = previous >= 0 ? s.messages[previous + 1] : null;
+            const live = state.sessions.find((item) => item.id === s.id) || s,
+              previous = live.messages.findIndex((message) => message.lunadeusTaskId === task.id),
+              user = previous >= 0 ? live.messages[previous] : null,
+              reply = previous >= 0 ? live.messages[previous + 1] : null;
             if (!user || !reply) throw Error('任务没有启动，请检查 Aelunae 的主模型和会话状态');
             if (reply.error || reply.status) throw Error(reply.status || reply.content || '任务未完成');
             if (archive.length) {
