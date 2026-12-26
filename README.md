@@ -7,7 +7,7 @@
 
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-<p align="center">A desktop AI assistant for working with files, using apps and scheduling follow-ups.</p>
+<p align="center">A desktop AI you can redirect by voice.</p>
 
 <p align="center">
   <strong>Crescent Test · 0.7.0 R3</strong><br>
@@ -30,7 +30,13 @@
   <a href="#support">Support</a>
 </p>
 
-## From a brief to a finished draft
+## Change of plan? Just say so.
+
+The screening has moved. When Aelunae asks which files need the new address, say **“first and third”** to pick the poster and the invitation. Leave the signup form alone. If you change your mind during a desktop task, give a new instruction by voice. Permission requests still need manual confirmation.
+
+[**Try the two-question demo →**](https://jiuyue0820.github.io/Aelunae/try/) · Click through sample replies without a microphone or installation. The desktop app needs a separate local speech model for MonthShare. Multi-select voice answers are available on Windows and Mac in R3.
+
+### From a brief to a finished draft
 
 Open a folder, ask Aelunae to read the brief and preview the result beside the conversation. If the event moves to a different venue, ask for the poster and invitation to be updated together. Review the changes file by file before deciding what to keep.
 

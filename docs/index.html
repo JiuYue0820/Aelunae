@@ -4,8 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06060e">
-  <title>Aelunae Crescent Test · AI 桌面助手 | 官方下载</title>
-  <meta name="description" content="Aelunae 可以在你的授权下操作桌面、安排任务、调用扩展。了解各项功能，下载适用于 Windows、macOS 和 Linux 的 Crescent 测试版。">
+  <title>Aelunae · 能听你改主意的 AI 桌面助手 | 官方下载</title>
+  <meta name="description" content="授权 Aelunae 操作指定窗口，中途可以开口纠正。任务交给后台，继续聊天，逐个文件检查改动。下载 Windows、Apple 芯片 Mac 和 Linux 测试版。">
+  <link rel="canonical" href="https://jiuyue0820.github.io/Aelunae/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aelunae">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://jiuyue0820.github.io/Aelunae/">
+  <meta property="og:title" content="Aelunae · 能听你改主意的 AI 桌面助手 | 官方下载">
+  <meta property="og:description" content="授权 Aelunae 操作指定窗口，中途可以开口纠正。任务交给后台，继续聊天，逐个文件检查改动。下载 Windows、Apple 芯片 Mac 和 Linux 测试版。">
+  <meta property="og:image" content="https://jiuyue0820.github.io/Aelunae/assets/aelunae-zh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aelunae 桌面语音问答示例，用一句话选中海报和邀请函。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aelunae · 能听你改主意的 AI 桌面助手 | 官方下载">
+  <meta name="twitter:description" content="授权 Aelunae 操作指定窗口，中途可以开口纠正。任务交给后台，继续聊天，逐个文件检查改动。下载 Windows、Apple 芯片 Mac 和 Linux 测试版。">
+  <meta name="twitter:image" content="https://jiuyue0820.github.io/Aelunae/assets/aelunae-zh.jpg">
+  <meta name="twitter:image:alt" content="Aelunae 桌面语音问答示例，用一句话选中海报和邀请函。">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Aelunae",
+  "url": "https://jiuyue0820.github.io/Aelunae/",
+  "applicationCategory": "ProductivityApplication",
+  "softwareVersion": "0.7.0",
+  "operatingSystem": "Windows x64, macOS 13+ (Apple silicon), Linux x86_64",
+  "downloadUrl": "https://jiuyue0820.github.io/Aelunae/#download-center",
+  "releaseNotes": "https://github.com/JiuYue0820/Aelunae/releases/latest",
+  "description": "A desktop AI assistant for voice-guided window control, background tasks and file review.",
+  "screenshot": "https://jiuyue0820.github.io/Aelunae/assets/aelunae-zh.jpg",
+  "image": "https://jiuyue0820.github.io/Aelunae/assets/aelunae-en.jpg"
+}
+  </script>
   <link rel="icon" href="./assets/app-icon.svg">
   <link rel="preload" as="image" href="./assets/luna.webp">
   <link rel="stylesheet" href="./site.css">
@@ -61,21 +93,22 @@
         <div class="slides" aria-live="polite" aria-atomic="true">
           <div class="slide">
             <h1>Aelunae</h1>
-            <p data-en="An AI assistant that works on your desktop.">能操作电脑的 AI 桌面助手</p>
+            <p data-en="A desktop AI you can redirect by voice">能听你改主意的 AI 桌面助手</p>
           </div>
           <div class="slide" hidden>
             <h2 data-en="Desktop control">桌面操控</h2>
-            <p data-en="Choose a window. Let Aelunae fill in the form.">选定窗口，让 Aelunae 帮你填写表单。</p>
+            <p data-en="“Wait, click Cancel.” Change course by voice.">「等一下，请点取消。」开口就能换个操作。</p>
           </div>
           <div class="slide" hidden>
-            <h2 data-en="Extensions">扩展工具</h2>
-            <p data-en="Search the web and turn findings into slides.">从搜索资料到制作幻灯片，都在一次对话里。</p>
+            <h2 data-en="Lunadeus">Lunadeus</h2>
+            <p data-en="Keep chatting while a task runs in the background.">把任务交到后台，你们接着聊。</p>
           </div>
         </div>
         <div class="ctas">
           <a class="primary" href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-Setup-0.7.0.exe"><svg><use href="#win"/></svg><span data-en="Download for Windows">下载 Windows 版</span></a>
           <a class="secondary" href="#download-center"><span data-en="All platforms">其他平台</span><svg><use href="#arrow"/></svg></a>
         </div>
+        <a id="try" href="./try/zh/"><span data-en="Try the voice Q&amp;A demo">试试语音问答演示</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <p id="macos-notice" hidden data-en="Apple silicon · Ad hoc signed · Not notarized by Apple">Apple 芯片 · 临时签名 · 未经 Apple 公证</p>
       </div>
       <div class="controls">
@@ -83,7 +116,7 @@
           <button class="motion" aria-label="暂停动画"><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M6 4v16l13-8Z"/></svg></button>
           <button class="chapter" aria-label="产品概览" data-label="Overview" aria-pressed="true"></button>
           <button class="chapter" aria-label="桌面操控" data-label="Desktop control" aria-pressed="false"></button>
-          <button class="chapter" aria-label="扩展工具" data-label="Extensions" aria-pressed="false"></button>
+          <button class="chapter" aria-label="后台任务" data-label="Background tasks" aria-pressed="false"></button>
         </div>
         <a class="explore" href="#features" aria-label="查看功能" data-label="Explore features"><svg><use href="#arrow"/></svg></a>
       </div>
@@ -92,19 +125,24 @@
     <section class="features" id="features" aria-label="功能" data-label="Features">
       <div class="content">
         <div class="choices">
-          <button aria-pressed="true" data-screen="market" data-en="Extensions">扩展工具</button>
+          <button aria-pressed="true" data-screen="workspace" data-en="Workspace">工作区</button>
+          <button aria-pressed="false" data-screen="market" data-en="Extensions">扩展工具</button>
           <button aria-pressed="false" data-screen="control" data-en="Desktop control">桌面操控</button>
           <button aria-pressed="false" data-screen="promise" data-en="Scheduling">定时任务</button>
           <button aria-pressed="false" data-screen="memory" data-en="Memory">记忆</button>
         </div>
         <div class="feature-copy" aria-live="polite">
-          <div id="market">
+          <div id="workspace">
+            <h2 data-en="New venue? Check both drafts.">临时换场地，海报和邀请函一起改</h2>
+            <p data-en="Ask Aelunae to update the poster and invitation in your project folder. Preview each file next to the chat and undo individual tracked changes.">在项目文件夹里告诉 Aelunae 新场地。左边聊着改，右边看预览，有记录的改动可以逐个文件撤销。</p>
+          </div>
+          <div id="market" hidden>
             <h2 data-en="From research to slides">从资料到演示文稿</h2>
             <p data-en="Find sources with Web Search, then ask Selenodesigner to turn your notes into a presentation in the same conversation.">用网页搜索收集资料，接着让 Selenodesigner 把笔记整理成演示文稿。整个过程都在同一个会话里。</p>
           </div>
           <div id="control" hidden>
-            <h2 data-en="Work in the apps you use">直接在应用里操作</h2>
-            <p data-en="Give Aelunae access to a window to read text, click buttons and fill in forms. Follow along in the control panel or stop at any time.">授权后，Aelunae 可以读取窗口内容、点击按钮、填写表单。你可以在控制面板查看进展，随时停止。</p>
+            <h2 data-en="Change course by voice">操作到一半，也能开口纠正</h2>
+            <p data-en="Choose a window and enable MonthShare voice with a local speech model. Redirect a step or answer a question by number. Permission requests still need manual confirmation.">授权指定窗口，配置本地语音模型并开启 MonthShare 语音。临时改主意可以出声纠正，遇到提问能说序号。权限审批仍需手动确认。</p>
           </div>
           <div id="promise" hidden>
             <h2 data-en="Set a time to follow up">把约定写进日历</h2>
@@ -116,7 +154,7 @@
           </div>
         </div>
         <button class="preview" aria-label="放大查看应用界面" data-label="Enlarge screenshot" aria-haspopup="dialog">
-          <img src="./assets/market.webp" width="1400" height="900" alt="Aelunae" loading="lazy">
+          <img src="./assets/workspace.webp" width="1300" height="800" alt="Aelunae · 月光放映室示例项目" loading="lazy">
           <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
         </button>
       </div>
@@ -153,6 +191,8 @@
       <div>
         <details><summary><span data-en="How do I start my first chat?">安装后，怎么开始第一次对话？</span><svg><use href="#plus"/></svg></summary>
           <p data-en="Open Settings, select Model and add your provider. Enter the service URL and API key, choose a model, then open a new chat.">打开「设置」里的「模型」，添加你使用的模型服务，填写相应的服务地址和密钥。选择模型后，回到「新对话」就能发送消息。</p></details>
+        <details><summary><span data-en="What do I need for voice control?">如何使用语音控制？</span><svg><use href="#plus"/></svg></summary>
+          <p data-en="Select a model with tool support. Set up a local speech model for MonthShare, enable the microphone and grant access to the chosen window. Multi-select and multi-page voice answers are available in R3 for Windows and Mac. Lunadeus uses a separately configured chat model and speech recognition service.">先选择支持工具调用的模型。为 MonthShare 另行部署本地语音模型，启用麦克风，再授权要操作的窗口。语音多选和分页问答适用于 Windows 和 Mac 的 R3 测试版。Lunadeus 对话另需配置主模型和语音识别服务。</p></details>
         <details><summary><span data-en="How do I stop desktop control?">如何停止正在进行的桌面操作？</span><svg><use href="#plus"/></svg></summary>
           <p data-en="Click Stop in the control panel or press Ctrl + Alt + Esc (Control + Option + Esc on Mac). Other conversations can continue.">在控制面板里点击停止，或按下 Ctrl + Alt + Esc（Mac 上按 Control + Option + Esc）紧急停止当前桌面操控。其他会话可以继续运行。</p></details>
         <details><summary><span data-en="How do I run the AppImage on Linux?">Linux 上如何运行 AppImage？</span><svg><use href="#plus"/></svg></summary>

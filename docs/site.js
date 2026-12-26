@@ -17,8 +17,8 @@ const largeImage = dialog.querySelector('img');
 const language = document.querySelector('#language');
 const options = document.querySelector('#options');
 const description = document.querySelector('meta[name="description"]');
-const titles = [document.title, 'Aelunae Crescent Test · Desktop AI assistant | Download'];
-const descriptions = [description.content, 'Explore desktop control, scheduling, memory and extensions in Aelunae. Download Crescent Test for Windows, macOS or Linux.'];
+const titles = [document.title, 'Aelunae · A desktop AI you can redirect by voice | Download'];
+const descriptions = [description.content, 'Guide Aelunae in a window you choose, keep chatting during background tasks and review file changes. Download the test build for Windows, Apple silicon Mac or Linux.'];
 const canvas = hero.querySelector('canvas');
 let water;
 let paused = reducedMotion.matches;
@@ -68,6 +68,7 @@ function updateLocale() {
   const system = navigator.languages?.[0] || navigator.language || 'en';
   english = preference === 'auto' ? !/^zh(?:-|$)/i.test(system) : preference === 'en';
   document.documentElement.lang = english ? 'en' : 'zh-CN';
+  document.querySelector('#try').href = english ? './try/' : './try/zh/';
   document.title = titles[Number(english)];
   description.content = descriptions[Number(english)];
   for (const [el, zh] of texts) el.textContent = english ? el.dataset.en : zh;

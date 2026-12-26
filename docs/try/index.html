@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090815">
+  <title>Aelunae · A desktop AI you can redirect by voice</title>
+  <meta name="description" content="Try changing the venue for a movie night. Pick two files with a single reply in this clickable preview. No installation or microphone needed.">
+  <link rel="canonical" href="https://jiuyue0820.github.io/Aelunae/try/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aelunae">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://jiuyue0820.github.io/Aelunae/try/">
+  <meta property="og:title" content="Aelunae · A desktop AI you can redirect by voice">
+  <meta property="og:description" content="Try changing the venue for a movie night. Pick two files with a single reply in this clickable preview. No installation or microphone needed.">
+  <meta property="og:image" content="https://jiuyue0820.github.io/Aelunae/assets/aelunae-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aelunae desktop assistant and the Moon Room cinema poster from a sample project.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aelunae · A desktop AI you can redirect by voice">
+  <meta name="twitter:description" content="Try changing the venue for a movie night. Pick two files with a single reply in this clickable preview. No installation or microphone needed.">
+  <meta name="twitter:image" content="https://jiuyue0820.github.io/Aelunae/assets/aelunae-en.jpg">
+  <meta name="twitter:image:alt" content="Aelunae desktop assistant and the Moon Room cinema poster from a sample project.">
+  <link rel="alternate" hreflang="zh-CN" href="https://jiuyue0820.github.io/Aelunae/try/zh/">
+  <link rel="alternate" hreflang="en" href="https://jiuyue0820.github.io/Aelunae/try/">
+  <link rel="alternate" hreflang="x-default" href="https://jiuyue0820.github.io/Aelunae/try/">
+  <link rel="icon" href="../assets/app-icon.svg">
+  <link rel="stylesheet" href="../try/tour.css">
+  <script defer src="../try/tour.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../assets/mark.svg" width="34" height="34" alt="">Aelunae</a>
+  <a href="./zh/" lang="zh-CN">简体中文</a>
+  <a class="link" href="../#download-center">Download ↗</a>
+</header>
+<main>
+  <section class="intro">
+    <p class="kicker">MONTHSHARE &nbsp; / &nbsp; VOICE Q&amp;A DEMO</p>
+    <h1>Change of plan?<br><span>Just say so.</span></h1>
+    <p class="brief">Movie night has moved. Tell Aelunae where it’s happening, then pick the files to update in one reply.</p>
+    <p class="note">Click a reply to simulate speech. This demo uses no microphone and changes no files.</p>
+  </section>
+  <section class="stage" aria-label="Moon Room">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="card" aria-live="polite" aria-atomic="true">
+      <div class="status"><i aria-hidden="true"></i><span id="status">Voice reply</span><span id="count">1 / 2</span></div>
+      <h2 id="question" tabindex="-1">Where should we move the screening?</h2>
+      <ol id="choices">
+        <li>North Terrace</li>
+        <li>West Garden</li>
+        <li>Rooftop Theatre</li>
+      </ol>
+      <p id="hint">Say a number or an option name</p>
+    </div>
+    <div id="replies"></div>
+    <noscript>Say “second one” in the desktop app to pick West Garden. Enable JavaScript to try the next step.</noscript>
+  </section>
+  <section class="more">
+    <h2>A new instruction, mid-task</h2>
+    <p>Give MonthShare access to a window to help fill out a form. If plans change, redirect it by voice. Permission requests still need your manual approval.</p>
+    <h2>Keep talking while it works</h2>
+    <p>Hand off the research and keep talking with Lunadeus about the invitation. Get a separate result when the research is ready.</p>
+    <a class="shot" href="../assets/workspace-en.webp"><img loading="lazy" width="1300" height="800" src="../assets/workspace-en.webp" alt="Sample conversation and Moon Room poster in the Windows client"></a>
+    <p class="note">Sample project in the Windows app. The walkthrough is illustrative. Results depend on the model and permissions.</p>
+    <h2>Try it on your desktop</h2>
+    <p>Connect your own model. MonthShare needs a separate local speech model for voice. Multi-select and multi-page voice answers are in R3 for Windows and Mac. Windows is unsigned. Mac requires Apple silicon and macOS 13+ and is ad hoc signed and unnotarized. Linux remains on R2 with local X11 required for desktop control.</p>
+    <div class="actions"><a class="link" href="../#download-center">Choose a download ↓</a>
+    <a href="https://github.com/JiuYue0820/Aelunae">Source and setup ↗</a></div>
+  </section>
+</main>
+</body>
+</html>

@@ -7,7 +7,7 @@
 
 <p align="center"><a href="README.md" lang="en">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>
 
-<p align="center">能读写项目文件、操作桌面应用、按时跟进任务的 AI 助手。</p>
+<p align="center">能听你改主意的 AI 桌面助手。</p>
 
 <p align="center">
   <strong>Crescent Test · 0.7.0 R3</strong><br>
@@ -30,7 +30,13 @@
   <a href="#帮助与支持">帮助与支持</a>
 </p>
 
-## 从一份策划稿到一场露天电影
+## 「等等，改到西花园。」
+
+电影快开场了，临时换了场地。Aelunae 问你要改海报、报名表还是邀请函。说一句 **「第一个和第三个」**，就选好了海报和邀请函，报名表照旧。操作窗口时也能开口纠正下一步，涉及权限仍需手动确认。
+
+[**点两下试试语音问答 →**](https://jiuyue0820.github.io/Aelunae/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。桌面端的 MonthShare 语音需要另配本地语音模型，语音多选适用于 Windows 和 Mac 的 R3 测试版。
+
+### 从一份策划稿到一场露天电影
 
 打开活动文件夹，让 Aelunae 读策划稿、做一张海报。你可以一边预览海报，一边接着写发给朋友的邀请。如果临时换了场地，让它把海报和邀请函一起改好，再逐个文件查看改动，决定保留哪些。
 
