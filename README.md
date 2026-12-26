@@ -19,7 +19,7 @@
   <br>
   <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
-  <a href="https://jiuyue0820.github.io/Aelunae/">Website</a>
+  <a href="https://aelunae.com/">Website</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r3">Release notes</a>
   &nbsp; · &nbsp;
@@ -34,7 +34,7 @@
 
 The screening has moved. When Aelunae asks which files need the new address, say **“first and third”** to pick the poster and the invitation. Leave the signup form alone. If you change your mind during a desktop task, give a new instruction by voice. Permission requests still need manual confirmation.
 
-[**Try the two-question demo →**](https://jiuyue0820.github.io/Aelunae/try/) · Click through sample replies without a microphone or installation. The desktop app needs a separate local speech model for MonthShare. Multi-select voice answers are available on Windows and Mac in R3.
+[**Try the two-question demo →**](https://aelunae.com/try/) · Click through sample replies without a microphone or installation. The desktop app needs a separate local speech model for MonthShare. Multi-select voice answers are available on Windows and Mac in R3.
 
 ### From a brief to a finished draft
 
@@ -97,7 +97,7 @@ Model capabilities vary. Choose a vision model for screenshots and a model with 
 
 ## Support
 
-- **Getting set up?** See the [FAQ](https://jiuyue0820.github.io/Aelunae/#faq) or [search existing issues](https://github.com/JiuYue0820/Aelunae/issues).
+- **Getting set up?** See the [FAQ](https://aelunae.com/#faq) or [search existing issues](https://github.com/JiuYue0820/Aelunae/issues).
 - **Found a problem?** [Open an issue](https://github.com/JiuYue0820/Aelunae/issues/new) in English or Chinese. Include your OS, app version and build, steps to reproduce, and what happened. Remove keys, tokens and private content from screenshots or logs.
 - **Want to help?** Share a reproducible example, improve a translation or submit a focused change. The [contribution guide](CONTRIBUTING.md) maps features to source files.
 

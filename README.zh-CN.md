@@ -19,7 +19,7 @@
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
-  <a href="https://jiuyue0820.github.io/Aelunae/">官网</a>
+  <a href="https://aelunae.com/">官网</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r3">更新说明</a>
   &nbsp; · &nbsp;
@@ -34,7 +34,7 @@
 
 电影快开场了，临时换了场地。Aelunae 问你要改海报、报名表还是邀请函。说一句 **「第一个和第三个」**，就选好了海报和邀请函，报名表照旧。操作窗口时也能开口纠正下一步，涉及权限仍需手动确认。
 
-[**点两下试试语音问答 →**](https://jiuyue0820.github.io/Aelunae/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。桌面端的 MonthShare 语音需要另配本地语音模型，语音多选适用于 Windows 和 Mac 的 R3 测试版。
+[**点两下试试语音问答 →**](https://aelunae.com/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。桌面端的 MonthShare 语音需要另配本地语音模型，语音多选适用于 Windows 和 Mac 的 R3 测试版。
 
 ### 从一份策划稿到一场露天电影
 
@@ -97,7 +97,7 @@
 
 ## 帮助与支持
 
-- **安装或配置遇到问题**，可以先看[官网常见问题](https://jiuyue0820.github.io/Aelunae/#faq)，或[搜索已有反馈](https://github.com/JiuYue0820/Aelunae/issues)。
+- **安装或配置遇到问题**，可以先看[官网常见问题](https://aelunae.com/#faq)，或[搜索已有反馈](https://github.com/JiuYue0820/Aelunae/issues)。
 - **发现故障**，欢迎用中文或英文[提交问题](https://github.com/JiuYue0820/Aelunae/issues/new)。请附上系统、应用版本和构建批次、复现步骤及实际结果。上传前请遮住密钥、令牌和私人内容。
 - **支持项目**，可以提供能复现问题的例子、改进翻译，或提交一项具体改动。[贡献指南](CONTRIBUTING.zh-CN.md)列出了各功能的源码入口。
 
