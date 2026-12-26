@@ -4,3 +4,5 @@
 *.gif binary
 *.png binary
 *.jpg binary
+# CodeMirror snippets include literal indentation on blank lines.
+src/vendor/workspace-editor.js whitespace=-blank-at-eol
