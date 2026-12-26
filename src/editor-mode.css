@@ -1,0 +1,97 @@
+/* ---------------------------------------------------------------------------
+   Editor mode.
+
+   One floating taskbar over the home content — not a sidebar panel.
+   It holds font, size, zoom, thinking strength, colour, wallpaper and save;
+   drag it by the grip or any empty surface. In editor mode movable regions get
+   a thin neutral outline and marked headings become editable.
+--------------------------------------------------------------------------- */
+
+.editor-dock {
+  position: fixed; z-index: 260; left: 0; top: 0;
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  padding: 7px 9px 7px 6px; border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--dialog-shadow);
+  color: var(--text); font: 12.5px/18px var(--font-ui);
+  animation: editor-dock-in .18s var(--ease-out);
+  user-select: none;
+}
+/* A permanent will-change on a floating bar keeps a layer alive for the whole
+   session; only a drag needs the promotion. */
+.editor-dock.dragging { will-change: left, top; }
+.editor-dock[hidden] { display: none; }
+.editor-dock.dragging { cursor: grabbing; animation: none; }
+
+.editor-dock-grip { display: grid; place-items: center; width: 20px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: grab; flex: none; }
+.editor-dock-grip:hover { color: var(--text); }
+.editor-dock-grip svg { width: 14px; height: 14px; }
+.editor-dock.dragging .editor-dock-grip { cursor: grabbing; }
+
+.editor-dock-title { display: inline-flex; align-items: center; gap: 5px; color: var(--soft); padding-right: 2px; }
+.editor-dock-title svg { width: 14px; height: 14px; color: var(--text); }
+.editor-dock-title strong { font-size: 12px; font-weight: 600; }
+
+.editor-dock-group { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.editor-dock-divider { width: 1px; align-self: stretch; background: var(--line); margin: 2px 2px; }
+
+.editor-dock select { height: 26px; padding: 0 6px; border: 0; border-radius: 7px; background: var(--field); color: var(--text); font: inherit; font-size: 12px; }
+.editor-dock select:hover { background: var(--field-hover); }
+.editor-dock select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+
+.editor-dock input[type="range"] { appearance: none; width: 74px; height: 4px; border-radius: 999px; background: var(--control-active); cursor: pointer; }
+.editor-dock input[type="range"]::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--bg); background: var(--accent); box-shadow: 0 0 0 1px rgb(255 255 255 / .28); transition: transform .1s; }
+.editor-dock input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.1); }
+.editor-dock input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+
+.editor-dock-button { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--soft); cursor: pointer; flex: none; }
+.editor-dock-button:hover { color: var(--text); }
+.editor-dock-button svg { width: 15px; height: 15px; }
+
+@keyframes editor-dock-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Edit mode uses a static edge indicator rather than a full-window glow. */
+.editor-mode::after {
+  content: ''; position: fixed; inset: 0; z-index: 255; pointer-events: none;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--brand-line);
+}
+.editor-mode .drawer,
+.editor-mode .app-toolbar,
+.editor-mode .composer-wrap,
+.editor-mode .workspace,
+.editor-mode #workspacePanel {
+  outline: 1px solid var(--line); outline-offset: -1px;
+  transition: outline-color .3s var(--ease);
+}
+.editor-mode .composer-wrap:hover,
+.editor-mode .workspace:hover,
+.editor-mode #workspacePanel:hover { outline-color: var(--brand-line); }
+.editor-mode .composer-wrap, .editor-mode .workspace { cursor: grab; }
+.editor-mode [data-editor-text]:hover { outline: 1px solid var(--line-strong); outline-offset: 4px; cursor: text; }
+.editor-mode [contenteditable="true"] { outline: 1px solid var(--accent) !important; outline-offset: 4px; }
+/* The halo is deliberately static: a full-window layer whose opacity animates
+   forces the compositor to redraw every frame, for a breath nobody asked to
+   pay for. */
+
+
+.editor-mode-hint {
+  position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%);
+  padding: 4px 10px; border-radius: 7px;
+  background: color-mix(in srgb, var(--raised) 78%, transparent); border: 1px solid var(--line);
+  color: var(--muted); font: 11.5px/16px var(--font-ui); white-space: nowrap; pointer-events: none;
+}
+.editor-mode-hint[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .editor-dock { flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+  .editor-dock-divider { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-dock { animation: none; }
+
+}
+
+/* The composer keeps its own reasoning chip in editor mode. */

@@ -1,0 +1,57 @@
+/* Dialogs follow the reference prompt card: 440px, 16px radius, 24px padding,
+   a 20px semibold title, muted 13px body, and two equal pill actions — the
+   dangerous one tinted dark red with an inline warning glyph on the left, the
+   safe one filled near-white on the right. */
+.app { --dialog-bg: #262626; --approval-bg: #1b1b1b; --change-bg: #303030; }
+.app.light { --dialog-bg: #ffffff; --approval-bg: #f1f1f1; --change-bg: #f1f1f1; }
+#app dialog { border: 0; border-radius: var(--radius-shell); padding: 24px; background: var(--dialog-bg); color: var(--text); box-shadow: var(--dialog-shadow); width: min(440px, calc(100vw - 32px)); max-width: calc(100vw - 32px); max-height: calc(100vh - 48px); overflow: auto; font-size: 13px; line-height: 20px; }
+#app dialog::backdrop { background: rgb(0 0 0 / .52); }
+.app dialog[open] { animation: dialog-enter .18s var(--ease-out); }
+.app dialog h3 { display: flex; align-items: center; gap: 8px; margin: 0 28px 0 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.011em; }
+.app dialog p { margin: 8px 0 0; font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--text) 64%, transparent); overflow-wrap: anywhere; }
+.app dialog .form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.app dialog .form-actions .command { display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center; gap: 7px; min-width: 120px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; font-size: 13.5px; font-weight: 500; }
+.app dialog .form-actions .command svg { width: 15px; height: 15px; flex: none; }
+.app dialog .form-actions .confirm-cancel { background: var(--accent); color: var(--on-brand); }
+.app dialog .form-actions .confirm-cancel:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.app dialog .form-actions .confirm-accept { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.app dialog .form-actions .confirm-accept:hover { background: var(--control-hover); }
+.app dialog .form-actions .confirm-accept.danger { order: -1; background: color-mix(in srgb, var(--error-strong) 16%, transparent); color: #ff9b9b; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--error-strong) 26%, transparent); }
+.app dialog .form-actions .confirm-accept.danger:hover { background: color-mix(in srgb, var(--error-strong) 24%, transparent); }
+.app dialog .form-actions .confirm-accept.danger svg { color: currentColor; }
+.app.light dialog .form-actions .confirm-accept.danger { color: #b3261e; }
+.app.light dialog .form-actions .confirm-cancel { background: var(--accent); color: var(--on-brand); }
+.app dialog .form-actions .command:focus-visible { outline: 2px solid color-mix(in srgb, var(--text) 45%, transparent); outline-offset: 2px; }
+.app dialog .form-actions .command:not(.confirm-cancel):not(.confirm-accept) { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.app dialog .form-actions .command:not(.confirm-cancel):not(.confirm-accept):hover { background: var(--control-hover); }
+.app dialog .form-actions .command[type="submit"]:not(.confirm-accept) { background: var(--accent); color: var(--on-brand); box-shadow: none; }
+.app .app-confirm { width: min(440px, calc(100vw - 32px)); }
+.app .app-confirm.is-plain .confirm-cancel { background: transparent; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); }
+.app .app-confirm.is-plain .confirm-cancel:hover { background: var(--control-hover); color: var(--text); }
+.app .app-confirm.is-plain .confirm-accept { background: var(--accent); color: var(--on-brand); box-shadow: none; }
+.app .app-confirm.is-plain .confirm-accept:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.dialog-dismiss { position: absolute; right: 14px; top: 14px; width: 26px; height: 26px; border-radius: var(--radius-sm); color: var(--muted); }
+.dialog-dismiss:hover { color: var(--text); background: var(--control-hover); }
+#appConfirmDescription { margin: 8px 0 0; }
+.agent-request { background: var(--surface); padding: 18px 20px; max-height: min(70vh,560px); border-radius: var(--radius-shell); box-shadow: var(--surface-shadow), 0 0 0 1px var(--line); }
+.agent-request pre { max-height: 160px; overflow: auto; font-family: var(--font-code); font-size: 12px; line-height: 18px; color: var(--soft); }
+.agent-request .question-text { max-height: none; margin: 8px 0 4px; font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text); white-space: pre-wrap; }
+.agent-request .agent-diff-preview { max-height: min(240px, 28vh); margin: 12px 0; padding: 10px 12px; background: var(--field); border-radius: var(--radius-sm); line-height: 1.65; }
+.agent-diff-preview .diff-added { color: #3dd68c; }
+.agent-diff-preview .diff-removed { color: #ff9592; }
+.agent-diff-preview .diff-location { color: var(--muted); }
+[data-theme-mode="light"] .agent-diff-preview .diff-added { color: #218358; }
+[data-theme-mode="light"] .agent-diff-preview .diff-removed { color: #ce2c31; }
+.agent-request-actions { gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.agent-request-actions .agent-auto { margin-right: auto; color: var(--soft); font-size: 12.5px; gap: 6px; }
+.agent-request-actions .agent-auto:hover { color: var(--text); }
+.agent-request-actions .command { min-height: 32px; padding: 6px 12px; border-radius: var(--radius-sm); background: var(--control-active); font-size: 13.5px; font-weight: 500; }
+.agent-request-actions .command:hover { background: color-mix(in srgb, var(--text) 14%, transparent); }
+.agent-request-actions svg { width: 16px; height: 16px; }
+.file-changes > summary { display: inline-flex; background: var(--change-bg); color: var(--text); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 12px; list-style: none; }
+.file-changes > summary svg { width: 15px; height: 15px; }
+.file-changes > summary::marker { content: ''; }
+.file-changes > summary svg:last-child { margin-left: 12px; transition: transform .16s; }
+.file-changes[open] > summary svg:last-child { transform: rotate(180deg); }
+@keyframes dialog-enter { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .app dialog[open] { animation: none; } }

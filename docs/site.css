@@ -1,0 +1,269 @@
+@font-face {
+  font-family: Inter;
+  src: url("./assets/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: NotoSC;
+  src: url("./assets/noto-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --bg: #08080a;
+  --muted: #aaa9b1;
+  --hairline: #ffffff24;
+  --ease: cubic-bezier(.2,.68,.22,1);
+  --edge: clamp(30px,4.2vw,96px);
+  --bar: clamp(70px,5.3vw,88px);
+  color-scheme: dark;
+  font: 16px/1.55 Inter, NotoSC, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  background: var(--bg);
+  color: #fafafa;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: inherit }
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 2px solid #d9c8ff; outline-offset: 5px }
+::selection { background: #d3c4ff; color: #181523 }
+svg { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round }
+.symbols { position: absolute; width: 0; height: 0 }
+[hidden] { display: none !important }
+.bar, .brand, nav, nav a, .languages button, .ctas, .ctas a, .controls, .transport, .choices, .platform h3, .platform a, summary, footer, footer a, .lead a {
+  display: flex; align-items: center;
+}
+.external { transform: rotate(-45deg); width: 1.12em }
+.content { width: min(84%,1320px); margin-inline: auto }
+header { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .35s }
+header.solid, header.open { background: #08080aeb; backdrop-filter: blur(24px) }
+.bar, .controls { max-width: 2200px; margin: auto; padding-inline: var(--edge) }
+.bar { height: var(--bar); font-size: 15px; font-weight: 460; position: relative }
+.brand { gap: 9px; font: 540 23px/1 Inter,sans-serif; letter-spacing: -.034em }
+.brand img { width: 35px }
+nav { gap: clamp(28px,2.75vw,56px); margin-left: clamp(52px,5vw,100px) }
+nav a, .languages button { gap: 5px; min-height: 42px; color: #eeeef2; transition: color .2s }
+nav:has(:hover) a:not(:hover), nav:has([aria-current]):not(:hover) a:not([aria-current]) { color: #b5b5bc }
+.languages { position: relative; margin-left: auto }
+#language { gap: 9px; font-size: 14px }
+#language svg { width: 19px; height: 19px }
+#language .down { width: 14px; transition: transform .25s }
+#language[aria-expanded=true] .down { transform: rotate(180deg) }
+#options { position: absolute; top: calc(100% + 7px); right: 0; padding: 6px; width: 214px; background: #1d1d21; border: 1px solid #ffffff17; box-shadow: 0 14px 50px #0005; border-radius: 15px }
+#options button { width: 100%; justify-content: space-between; padding: 0 13px; border-radius: 9px; font-size: 14px }
+#options button:hover { background: #ffffff10 }
+#options button:not([aria-pressed=true]) svg { visibility: hidden }
+#toggle-menu { display: none }
+
+/* The camera, sky and terrain move independently above a fixed waterline. */
+.hero {
+  --pan: 0px; --tilt: 0px; --scroll: 0; --water: 24%;
+  --zoom: 1; --rise: 0%; --shift: 0%; --turn: 0deg; --time: 1.65s;
+  height: 100vh; height: 100svh; min-height: 600px;
+  position: relative; isolation: isolate; overflow: hidden;
+}
+.hero[data-scene="1"] { --zoom: 1.49; --rise: 16%; --shift: 20%; --turn: 24deg }
+.hero[data-scene="2"] { --zoom: .65; --rise: -5%; --shift: -8%; --turn: -22deg }
+.scene, .sky, .stars, .camera, .scene::after, .ridge, .water { position: absolute; pointer-events: none }
+.scene { inset: 0; z-index: -1; overflow: hidden; background: #070710 }
+.sky, .stars, .ridge { background: center/100% 100% no-repeat; transform-origin: center bottom }
+.sky { inset: -3% -4% 13%; background-image: url("./assets/space.webp"); transform: translateY(calc(var(--scroll)*5%)) }
+.stars { inset: -3% 0 20%; opacity: .65; background-image: url("./assets/stars.webp"); transform: translate(calc(var(--pan)*-.3),calc(var(--tilt)*-.3 + var(--scroll)*12%)) }
+.camera {
+  width: min(41vw,72svh); aspect-ratio: 1; left: 72%; top: 45%;
+  transform: translate(calc(-50% + var(--pan)),calc(-50% + var(--tilt) + var(--scroll)*23%)) scale(calc(1 + var(--scroll)*.31));
+}
+.moon { width: 100%; display: block; transform: translate(var(--shift),var(--rise)) rotate(var(--turn)) scale(var(--zoom)); transition: transform var(--time) var(--ease) }
+.ridge { inset: auto -3% calc(var(--water) - 6%) -3%; height: 28%; transition: left var(--time) var(--ease), right var(--time) var(--ease) }
+.far { background-image: url("./assets/far.webp"); transform: translate(calc(var(--pan)*-.49),calc(var(--tilt)*-.35)) }
+.near { background-image: url("./assets/near.webp"); transform: translate(calc(var(--pan)*-1.3),calc(var(--tilt)*-.56)) }
+[data-scene="1"] .far, [data-scene="2"] .near { left: -10%; right: -2% }
+[data-scene="1"] .near, [data-scene="2"] .far { left: -2%; right: -12% }
+.water { bottom: 0; width: 100%; height: var(--water); overflow: hidden; background: #0a0811 url("./assets/water.webp") center/100% 100% }
+.water canvas { width: 100%; height: 100%; display: block }
+.scene::after { content: ""; inset: 0; background: linear-gradient(90deg,#05050b4a,transparent 60%),linear-gradient(transparent 85%,#08080a70 96%,var(--bg)) }
+@media (prefers-reduced-motion:no-preference) {
+  .camera { animation: approach 2.6s var(--ease) both }
+  .sky { animation: breathe 18s ease-in-out alternate infinite }
+  @keyframes approach { from { scale: 1.12; translate: 2% 2% } }
+  @keyframes breathe { to { scale: 1.045 } }
+}
+.intro { position: absolute; top: 45%; left: max(8%,(100% - 1640px)/2); transform: translateY(-50%) }
+.slide h1, .slide h2 { display: flex; align-items: center; height: 1.13em; font-size: clamp(80px,min(9vw,16svh),182px); line-height: 1.05; margin-left: -.035em; font-weight: 435; letter-spacing: -.037em }
+.slide h2 { font-size: clamp(56px,min(6.3vw,11.2svh),127px); height: 1.615em; font-weight: 430; letter-spacing: -.04em }
+:lang(en) .slide h2 { font-size: clamp(40px,min(5.4vw,9.6svh),110px); height: 1.883em; letter-spacing: -.034em }
+.slide p { font-size: clamp(20px,1.76vw,34px); line-height: 1.5; color: #f1eef7; margin: .78em 0 1.6em; letter-spacing: .01em; font-weight: 360 }
+:lang(en) .slide p { font-size: clamp(17px,1.56vw,32px); letter-spacing: -.02em; font-weight: 400 }
+.switched .slide { animation: enter .68s var(--ease) both }
+@keyframes enter { from { opacity: 0; transform: translateY(14px) } }
+.ctas { gap: clamp(24px,2.2vw,42px); font-size: clamp(15px,1.1vw,19px); font-weight: 470 }
+.ctas a { gap: .68em; min-height: 3.25em }
+.primary { border-radius: 100px; padding-inline: 1.6em; background: #faf9ff; color: #111019; transition: background .25s,transform .25s }
+.primary svg { width: 1.03em }
+.primary:hover { background: #e1d6ff; transform: translateY(-2px) }
+.secondary svg, .explore svg, .platform a svg { transition: translate .3s var(--ease) }
+.secondary:hover svg { translate: 4px }
+.controls { position: absolute; inset: auto 0 4.5%; justify-content: space-between }
+.transport { gap: 6px }
+.motion, .explore, .up, dialog button { width: 42px; height: 42px; display: grid; place-items: center }
+.motion { margin-left: -12px }
+.motion svg { width: 18px; stroke-width: 2.6 }
+.play, .paused .pause { display: none }
+.paused .play { display: block; fill: currentColor; stroke: none }
+.chapter { width: 40px; height: 44px; position: relative }
+.chapter::after { content: ""; display: block; height: 2px; background: #ffffff59; transition: background .32s }
+.chapter[aria-pressed=true]::after, .chapter:hover::after { background: white }
+.explore { margin-right: -10px }
+.explore svg { transform: rotate(90deg); height: 24px; width: 24px }
+.explore:hover svg, .platform a:hover svg { translate: 0 3px }
+.paused .hero { --time: 0s }
+.paused .hero * { animation-play-state: paused }
+.paused .slide { animation: none }
+
+/* Product stories */
+.features { padding: clamp(64px,6vw,108px) 0 clamp(90px,10vw,170px); text-align: center }
+.choices { gap: clamp(28px,3.4vw,65px); justify-content: center; font-weight: 480; margin-bottom: clamp(35px,3vw,64px) }
+.choices button { color: var(--muted); position: relative; padding: 8px 0; transition: color .25s }
+.choices button[aria-pressed=true], .choices button:hover { color: white }
+.choices button::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s var(--ease) }
+.choices button[aria-pressed=true]::after { transform: scaleX(1) }
+.feature-copy { margin: 0 auto clamp(34px,3.3vw,66px); max-width: 840px }
+.feature-copy [id] { animation: enter .5s var(--ease) }
+h2 { font-size: clamp(40px,3.55vw,64px); font-weight: 475; letter-spacing: -.036em; line-height: 1.2; text-wrap: balance }
+:lang(en) h2 { letter-spacing: -.032em }
+.feature-copy p { color: #c2c2c7; line-height: 1.7; font-size: clamp(17px,1.25vw,22px); margin: 22px auto 0; max-width: 36em; text-wrap: balance; font-weight: 375 }
+.preview { display: block; position: relative; width: min(100%,1160px); margin: auto; padding: 5% 9% 0; overflow: hidden; border-radius: 20px; background: #493671 url("./assets/silk.webp") center/cover; cursor: zoom-in }
+.preview::before { content: ""; position: absolute; inset: -16%; background: inherit; animation: silk 21s ease-in-out infinite alternate }
+@keyframes silk {
+  from { transform: rotate(-5deg) translateX(-3%) }
+  to { transform: rotate(6deg) skewX(-10deg) translateX(3%) scale(1.14) }
+}
+.paused .preview::before { animation-play-state: paused }
+.preview img { position: relative; display: block; width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 12px 45px #08051266 }
+.preview svg { position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; padding: 10px; background: #0b09188c; border-radius: 50% }
+dialog { max-width: 94vw; max-height: 94vh; padding: 0; background: none; border: 0; overflow: visible }
+dialog img { display: block; width: min(92vw,calc((100dvh - 124px)*1.55),1400px); border-radius: 12px }
+dialog button { position: absolute; bottom: 102%; right: 0 }
+dialog::backdrop { background: #030208e6; backdrop-filter: blur(12px) }
+html:has(dialog[open]) { overflow: hidden }
+
+/* Release index */
+.split { display: grid; grid-template-columns: 40% 1fr; gap: 5%; padding: clamp(75px,8.5vw,155px) 0; border-top: 1px solid var(--hairline) }
+.lead p { color: var(--muted); font-size: 16px; max-width: 28ch; line-height: 1.75 }
+.lead h2 { margin-bottom: 24px }
+.lead a { width: fit-content; gap: 5px; margin-top: 24px; font-size: 15px }
+.lead a:hover span, footer a:not(.brand):hover span { text-decoration: underline; text-underline-offset: 4px }
+.platform { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; padding: 38px 0 }
+.platform:first-child { padding-top: 5px }
+.platform:not(:last-child), details:not(:last-child) { border-bottom: 1px solid var(--hairline) }
+.platform h3 { font-size: clamp(23px,2vw,34px); letter-spacing: -.025em; font-weight: 510; gap: 15px; line-height: 1.3 }
+.platform h3 svg { width: .86em; height: .86em }
+.platform p, .unavailable > span { color: var(--muted); font-size: 15px }
+.platform a, .unavailable > span { grid-area: 1/2/3/3; justify-self: end }
+.platform a { gap: 10px; font-weight: 510; padding: 10px 0 }
+.platform a svg { order: 1 }
+summary { gap: 16px; justify-content: space-between; padding: 30px 0; cursor: pointer; font-size: clamp(18px,1.38vw,24px); list-style: none }
+details:first-child summary { padding-top: 10px }
+summary::-webkit-details-marker { display: none }
+summary svg { width: 22px; transition: transform .35s }
+details[open] svg { transform: rotate(45deg) }
+details p { color: var(--muted); line-height: 1.8; padding: 0 4% 30px 0; animation: enter .4s var(--ease) }
+footer { gap: 28px; padding-block: 40px; border-top: 1px solid var(--hairline); font-size: 14px }
+footer .brand { font-size: 20px }
+footer small { color: var(--muted); font-size: 13px; margin-right: auto }
+footer a { gap: 5px }
+.up svg { transform: rotate(-90deg) }
+@media (max-width: 1050px) {
+  .content { width: 89% }
+  .split { grid-template-columns: 33% 1fr }
+  .intro { left: 6% }
+  .slide p { font-size: 18px }
+  .camera { left: 74% }
+  .ctas { gap: 20px; font-size: 14px }
+  nav { gap: 23px; margin-left: 42px }
+  .bar { font-size: 14px }
+  .preview { padding: 6% 6% 0 }
+}
+@media (max-width: 860px) {
+  .split { display: block }
+  .lead, .faq h2 { margin-bottom: 48px }
+  .lead p { max-width: none }
+  .platform { padding: 28px 0 }
+  .platform:last-child { padding-bottom: 0 }
+  .slide p, :lang(en) .slide p { font-size: 16px }
+  .bar { font-size: 13px }
+  .brand { font-size: 20px }
+  .brand img { width: 30px }
+}
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  :root { --bar: 64px; --edge: 5.5vw }
+  .brand { gap: 6px; font-size: 21px }
+  #language { font-size: 13px; gap: 6px }
+  #language .down { display: none }
+  #toggle-menu { margin-left: 18px; display: grid; width: 24px; height: 44px; place-content: center; gap: 6px }
+  #toggle-menu span { width: 22px; height: 1.5px; background: white; transition: transform .2s }
+  .open #toggle-menu span:first-child { transform: translateY(3.75px) rotate(45deg) }
+  .open #toggle-menu span:last-child { transform: translateY(-3.75px) rotate(-45deg) }
+  nav { display: none; position: absolute; margin: 0; inset: 100% 0 auto; background: #08080afa; padding: 12px var(--edge) 28px; font-size: 16px; border-bottom: 1px solid var(--hairline) }
+  header.open nav { display: grid; gap: 5px }
+  .hero { --water: 17%; min-height: 610px }
+  .camera { width: min(72vw,34svh,400px); top: 27%; left: 50% }
+  .sky, .stars { left: -105%; right: -36% }
+  .sky { bottom: 2% }
+  .water { background-position: 68% center; background-size: 225% 100% }
+  .hero[data-scene="1"] { --shift: 8%; --zoom: 1.21; --rise: 4% }
+  .hero[data-scene="2"] { --shift: -6%; --zoom: .75; --rise: 6% }
+  .ridge, .hero[data-scene] .ridge { height: 21%; left: -45%; right: -35%; bottom: calc(var(--water) - 3%) }
+  .scene::after { background: linear-gradient(transparent 32%,#08051277 44%,#080512dc 56%,#080512bb 69%,transparent 84%,#08080ada 100%) }
+  .intro { left: 0; width: 100%; top: 58%; text-align: center }
+  .slide h1 { justify-content: center; font-size: clamp(59px,min(18vw,9svh),100px) }
+  .slide h2, :lang(en) .slide h2 { justify-content: center; font-size: clamp(36px,min(10vw,5.2svh),60px); height: 1.92em }
+  .slide p, :lang(en) .slide p { margin: .8em auto 1.75em; font-size: clamp(14px,3.8vw,20px) }
+  .ctas { justify-content: center; font-size: clamp(13px,3.5vw,17px) }
+  .primary { padding-inline: 1.35em }
+  .controls { bottom: 2.4% }
+  .chapter { width: 30px }
+  .features { padding: 48px 0 78px }
+  .choices { margin: auto auto 32px; font-size: 14px; justify-content: space-between; gap: 4px; max-width: 450px }
+  :lang(en) .choices { font-size: clamp(11px,3.21vw,15px) }
+  h2 { font-size: clamp(30px,6vw,42px) }
+  .feature-copy p { font-size: 15px; margin-top: 16px }
+  .preview { padding: 6% 5% 0; border-radius: 12px }
+  .preview img { border-radius: 6px 6px 0 0 }
+  .preview svg { width: 32px; height: 32px; padding: 7px; right: 7px; bottom: 7px }
+  .split { padding: 58px 0 }
+  .lead, .faq h2 { margin-bottom: 36px }
+  .lead h2 { margin-bottom: 16px }
+  .lead p { font-size: 15px }
+  .platform h3 { font-size: 22px; gap: 10px }
+  .platform p { font-size: 13px; grid-column: span 2 }
+  .platform a, .unavailable > span { grid-row: 1; font-size: 14px; gap: 6px }
+  summary { font-size: 17px; padding: 24px 0 }
+  details p { font-size: 15px }
+  footer { gap: 15px; flex-wrap: wrap; padding: 30px 0 }
+  footer small { order: 5; width: 100% }
+  footer .brand { margin-right: auto }
+}
+@media (max-width: 380px) {
+  .ctas { font-size: 12px; gap: 15px }
+  .slide p, :lang(en) .slide p { font-size: 13px }
+  .platform a, .unavailable > span { font-size: 12px }
+}
+@media (max-height: 700px) and (max-width: 760px) {
+  .hero { min-height: 555px }
+  .intro { top: 58% }
+  .camera { top: 27%; width: 30svh }
+  .slide h1 { font-size: 56px }
+  .slide p, :lang(en) .slide p { margin: .45em auto 1.25em }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important }
+}

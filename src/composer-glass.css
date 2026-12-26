@@ -1,0 +1,29 @@
+/* The normal and docked composer share one neutral surface. Wallpapers use
+   their own opacity-controlled fill on the same layer (wallpapers.css). */
+.app .composer {
+  isolation: isolate;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: light-dark(#f4f4f5, #242425);
+  transition: background-color 140ms ease;
+}
+.app .composer:has(> textarea:focus-visible) { outline: 0; }
+.app .composer:focus-within { background: light-dark(#f0f0f1, #29292a); }
+.app.has-wallpaper .composer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  backdrop-filter: blur(16px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app.has-wallpaper .composer::after { backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .app .composer { border: 1px solid CanvasText; }
+  .app .composer:focus-within { border-color: Highlight; }
+  .app.has-wallpaper .composer::after { display: none; }
+}

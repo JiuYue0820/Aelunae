@@ -1,0 +1,175 @@
+/* The shell owns the 43px grid row. Keep this layer above the lifted canvas,
+   below the independent window controls (60) and outside the settings sheet. */
+#app > .titlebar[data-home-titlebar-ready] {
+  --tool-gap: 4px;
+  z-index: 4;
+  gap: 0;
+  padding-inline: 11px var(--caption-reserve);
+  -webkit-app-region: drag;
+}
+/* Caption controls use a wider, calmer hit area with glyphs sized optically
+   per shape; a square, minus, and X should not look equally heavy at 11px. */
+#app {
+  --caption-button-width: 46px;
+  --caption-button-height: 36px;
+  --caption-button-gap: 0px;
+  --caption-edge: 0px;
+}
+#app > .window-actions > button {
+  border-radius: 0;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease), transform 90ms var(--ease);
+}
+#app > .window-actions > button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+#app > .window-actions > button:active { transform: scale(.96); }
+#app > .window-actions > button[data-window-action="minimize"] > svg { width: 16px; height: 16px; stroke-width: 1.35; }
+#app > .window-actions > button[data-window-action="maximize"] > svg { width: 16px; height: 16px; stroke-width: 1.35; }
+#app > .window-actions > button[data-window-action="close"] > svg { width: 16px; height: 16px; stroke-width: 1.35; }
+/* The generic SVG display rule below is more specific than the base icon
+   visibility rule. Keep the maximize and restore glyphs mutually exclusive. */
+#app > .window-actions > button[data-window-action="maximize"] > [data-maximize-glyph] { display: block; }
+#app > .window-actions > button[data-window-action="maximize"] > [data-restore-glyph] { display: none; }
+html[data-window-maximized="true"] #app > .window-actions > button[data-window-action="maximize"] > [data-maximize-glyph] { display: none; }
+html[data-window-maximized="true"] #app > .window-actions > button[data-window-action="maximize"] > [data-restore-glyph] { display: block; }
+#app:not(.settings-open):not(:has(> #settings.open)) > .titlebar { background: transparent; }
+#app > .titlebar :is(.title-navigation, .titlebar-tools, .title-menus) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--tool-gap);
+  -webkit-app-region: no-drag;
+}
+#app > .titlebar .title-menus { margin-inline-start: var(--tool-gap); }
+#app > .titlebar :is(.title-navigation, .titlebar-tools, .title-menus) > button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--home-muted, var(--soft));
+  -webkit-app-region: no-drag;
+}
+#app > .titlebar :is(.title-navigation, .titlebar-tools, .title-menus) > button:is(:enabled:hover, :focus-visible),
+#app > .titlebar .title-menus > button[aria-expanded="true"] {
+  background: var(--control-hover);
+  color: var(--home-ink, var(--text));
+}
+#app > .titlebar .title-navigation > button:disabled { opacity: .38; }
+#app > .titlebar :is(.title-navigation, .titlebar-tools, .title-menus) > button > svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  opacity: 1;
+  pointer-events: none;
+}
+#app > .titlebar :is(#navToggle, #workspaceToggle) { border-radius: 8px; }
+#app > .titlebar :is(#navToggle, #workspaceToggle) > svg { width: 18px; height: 18px; stroke-width: 1.65; }
+#app > .titlebar #workspaceToggle > svg { transform: scaleX(-1); }
+#app > .titlebar .pane-fill { opacity: 0; transition: opacity 140ms ease; }
+#app > .titlebar [aria-expanded=true] .pane-fill { opacity: .8; }
+#app > .titlebar .titlebar-drag-space {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  -webkit-app-region: drag;
+}
+/* Leave the inner toolbar and session caption to the shell. Only the dynamic
+   tools move out of their original mount point. */
+#app > .titlebar[data-home-titlebar-ready] #workspaceBottomToggle,
+#app > #titleMenu > #editorModeBtn { display: none; }
+#app:is(.settings-open, :has(> #settings.open), .character-task-active) > .titlebar {
+  padding-inline: var(--caption-reserve);
+}
+#app:is(.settings-open, :has(> #settings.open), .character-task-active) > .titlebar :is(.title-navigation, .titlebar-tools, .title-menus),
+#app:has(> #workspaceShell:is([data-market-open], [data-channel-open])) > .titlebar #workspaceToggle { display: none; }
+#app > .window-actions {
+  z-index: 2147483000;
+  top: 0;
+  right: var(--caption-edge);
+  height: var(--titlebar-height);
+  align-items: center;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+#app > .window-actions > button { flex: none; color: var(--home-ink, var(--text)); }
+#app > .window-actions > button > svg { display: block; }
+#app > .window-actions button:hover { color: var(--home-ink, var(--text)); }
+
+/* A manual popover lives in the top layer; no workspace z-index escalation. */
+#app > #titleMenu {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(240px, calc(100vw - 16px));
+  max-height: calc(100vh - var(--titlebar-height, 43px) - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 5px;
+  border-radius: 13px;
+  color: var(--home-ink, var(--text));
+  -webkit-app-region: no-drag;
+  transform-origin: top right;
+}
+#app > #titleMenu::backdrop { background: transparent; pointer-events: none; }
+#app > #titleMenu .title-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 25px;
+  padding-inline: 10px;
+  color: var(--home-muted, var(--muted));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+#app > #titleMenu .title-menu-back {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  margin-left: -6px;
+  padding: 0;
+  border-radius: 5px;
+  color: inherit;
+}
+#app > #titleMenu .title-menu-back svg { width: 14px; height: 14px; }
+#app > #titleMenu .title-menu-items > button {
+  gap: 8px;
+  width: 100%;
+  min-height: 31px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: inherit;
+  font: 500 13px/18px var(--font-ui, system-ui, sans-serif);
+}
+#app > #titleMenu .title-menu-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#app > #titleMenu :is(.title-menu-shortcut, .title-menu-arrow) {
+  flex: none;
+  color: var(--home-muted, var(--muted));
+  font-size: 11px;
+  font-weight: 400;
+}
+#app > #titleMenu .title-menu-arrow { font-size: 18px; }
+#app > #titleMenu .title-menu-items > button > svg { flex: none; width: 14px; height: 14px; color: inherit; }
+#app > #titleMenu .title-menu-separator {
+  height: 1px;
+  margin: 4px 7px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+@media (max-width: 540px) {
+  #app > .titlebar[data-home-titlebar-ready] { padding-left: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app > #titleMenu:popover-open { animation: none; }
+  #app > .window-actions > button { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #app.app > #titleMenu { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

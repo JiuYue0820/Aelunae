@@ -1,0 +1,108 @@
+/* ---------------------------------------------------------------------------
+   Icon optics — loaded last so it settles every glyph on one grid.
+
+   Two problems this fixes: stock and redrawn icons arrived at different
+   optical weights, and icons of different widths pushed labels out of a
+   shared column. Everything below only touches size, stroke and the box an
+   icon occupies; colour stays with each surface's own stylesheet.
+--------------------------------------------------------------------------- */
+
+/* One stroke weight. Lucide hard-codes stroke-width="2" on the element, so a
+   CSS rule here is what actually unifies it with the redrawn 1.7px set. */
+svg.lucide, svg.ac-icon { stroke-width: var(--icon-stroke, 1.65); }
+
+/* Ladder: dense 15 / row 16 / lead 18. A glyph never renders below 12px. */
+.icon-btn svg.lucide, .icon-btn svg.ac-icon { width: var(--icon-row, 16px); height: var(--icon-row, 16px); }
+/* Fluent glyphs already contain their outline. Only a small optical correction
+   belongs on the path; general stroke icon rules still size the SVG. */
+svg[data-fluent-grid] > path {
+  stroke: currentColor;
+  stroke-width: var(--fluent-outline, .5px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg[data-fluent-grid="16"] > path { stroke-width: var(--fluent-outline, .4px); }
+:is(#drawer, #summaryToggle) { --fluent-outline: .3px; }
+:is(#navToggle, #newSession) { --fluent-outline: .2px; }
+:is(#sidebarMore, .session-more, .profile-menu-glyph) { --fluent-outline: .1px; }
+.window-actions svg:is(.lucide, .ac-icon) { width: 11px; height: 11px; stroke-width: 1.55; }
+
+/* A fixed icon box, so labels sit on one left edge no matter the glyph. */
+.settings-nav .settings-tab { gap: 10px; }
+.settings-nav .settings-tab svg.lucide, .settings-nav .settings-tab svg.ac-icon {
+  flex: 0 0 16px; width: 16px; height: 16px; stroke-width: 1.7;
+}
+.sidebar-command svg.lucide, .sidebar-command svg.ac-icon,
+.sidebar-new svg.lucide, .sidebar-new svg.ac-icon,
+#settingsBtn svg.lucide, #settingsBtn svg.ac-icon,
+.group-label svg.lucide, .group-label svg.ac-icon {
+  flex: 0 0 16px; width: 16px; height: 16px; stroke-width: 1.6;
+}
+.session-leading svg.lucide, .session-leading svg.ac-icon { width: 15px; height: 15px; stroke-width: 1.6; }
+
+/* Composer row: controls read as one line of ink at 15px. */
+.approval-control svg.lucide, .approval-control svg.ac-icon,
+.skills-command svg.lucide, .skills-command svg.ac-icon,
+.capture-button svg.lucide, .capture-button svg.ac-icon,
+.upload-command svg.lucide, .upload-command svg.ac-icon,
+.main-tools .icon-btn svg.lucide, .main-tools .icon-btn svg.ac-icon,
+.control-right .icon-btn svg.lucide, .control-right .icon-btn svg.ac-icon,
+.control-left .icon-btn svg.lucide, .control-left .icon-btn svg.ac-icon {
+  width: 16px; height: 16px; stroke-width: 1.6;
+}
+
+/* Disclosure chevrons are small and close the row: a touch heavier so they
+   stay legible at 12px instead of dissolving. */
+.response-block summary > svg:last-child,
+.turn-process > summary > svg:last-child,
+.composer-plan > summary > svg:last-child,
+.markdown-code-header .icon-btn svg.lucide,
+.markdown-code-header .icon-btn svg.ac-icon,
+.select-chevron svg.lucide, .select-chevron svg.ac-icon {
+  width: 13px; height: 13px; stroke-width: 1.9;
+}
+.select-chevron svg.lucide, .select-chevron svg.ac-icon { width: 14px; height: 14px; stroke-width: 1.9; }
+
+/* Bare decorative glyphs can carry more weight than controls and chevrons. */
+:is(.settings-section-icon, .extension-destination-icon, .skills-upload-icon, .skills-symbol,
+    .empty-icon, .usage-empty > span, .ui-plugin-symbol, .computer-memory-icon, .schedule-result-icon) > svg {
+  --icon-stroke: 2.15;
+}
+
+/* Message actions: consistent 15px, and they darken only on hover. */
+.message-actions .icon-btn svg.lucide, .message-actions .icon-btn svg.ac-icon,
+.response-summary .icon-btn svg.lucide, .response-summary .icon-btn svg.ac-icon,
+.message-undo svg.lucide, .message-undo svg.ac-icon,
+.turn-restore svg.lucide, .turn-restore svg.ac-icon { width: 15px; height: 15px; stroke-width: 1.6; }
+
+/* Status glyphs inside rows carry meaning, so they get a slightly firmer
+   stroke than the chrome around them. */
+.tool-state svg.lucide, .tool-state svg.ac-icon,
+.activity-row svg.lucide, .activity-row svg.ac-icon,
+.response-summary > svg.lucide, .response-summary > svg.ac-icon { stroke-width: 1.9; }
+
+/* Empty state: the tool cluster has nothing to report before the first turn,
+   so it stays out of the composition instead of floating two orphan glyphs. */
+.app:not(.has-messages) .main-tools { display: none; }
+/* With a conversation, the cluster sits under the composer on a hairline that
+   runs the width of the column. */
+.has-messages .main-tools { border-top: 1px solid var(--line); padding-top: 2px; }
+
+/* Menus: one icon column, 16px, so labels line up across every menu type. */
+.title-menu button svg.lucide, .title-menu button svg.ac-icon,
+.approval-menu button > svg.lucide, .approval-menu button > svg.ac-icon,
+.session-menu button svg.lucide, .session-menu button svg.ac-icon,
+.sidebar-more-menu button svg.lucide, .sidebar-more-menu button svg.ac-icon,
+.task-mode-menu button > svg.lucide, .task-mode-menu button > svg.ac-icon,
+.select-option .option-check svg.lucide, .select-option .option-check svg.ac-icon,
+.extension-settings-menu button svg.lucide, .extension-settings-menu button svg.ac-icon {
+  flex: 0 0 16px; width: 16px; height: 16px; stroke-width: 1.6;
+}
+.select-option .option-check svg.lucide, .select-option .option-check svg.ac-icon { stroke-width: 2.1; }
+
+/* The summary toggle keeps its own glyph state; an expanded panel shows through
+   the panel itself, not a filled button behind the icon. */
+#summaryToggle, #summaryToggle[aria-expanded="true"] { background: transparent; }
+#summaryToggle[aria-expanded="true"] { color: var(--text); }
+#summaryToggle svg.lucide, #summaryToggle svg.ac-icon,
+#workspaceToggle svg.lucide, #workspaceToggle svg.ac-icon { width: 17px; height: 17px; }

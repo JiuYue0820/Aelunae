@@ -1,0 +1,22 @@
+/* One surface for top-layer pickers and in-flow menus, including UI Designer.
+   Only the outer shell is borderless. Keep focus rings and section dividers. */
+:root {
+  --menu-opacity: 78%;
+  --menu-filter: blur(22px) saturate(135%);
+}
+:is(#app, body) :is(
+  [role="menu"], [popover][role="listbox"], .select-menu, .profile-panel,
+  .project-git-menu, .reasoning-chooser, .extension-settings-menu, .slash-menu,
+  #composerTools, #workspaceMatches, .context-popover, .popover, .ui-menu, .language-menu
+) {
+  background: color-mix(in srgb, var(--raised) var(--menu-opacity), transparent);
+  backdrop-filter: var(--menu-filter);
+  border: none;
+  box-shadow: var(--menu-shadow), 0 12px 34px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 25%));
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root { --menu-opacity: 100%; --menu-filter: none; }
+}
+@media (forced-colors: active) {
+  :is([popover], [role="menu"], .context-popover, .popover, .ui-menu) { outline: 1px solid CanvasText; }
+}

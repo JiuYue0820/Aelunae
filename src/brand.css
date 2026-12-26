@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "Aelunae Wordmark";
+  src: url("./assets/aelunae-wordmark.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+.brand-art { display: inline-flex; align-items: center; min-width: 0; }
+.brand-word {
+  color: var(--text, currentColor);
+  font: 600 15px/1.2 var(--font-display, system-ui);
+  letter-spacing: -.01em;
+}
+.brand-welcome .brand-word { font-size: clamp(40px, calc(22px + 4cqi), 54px); line-height: 1.16; letter-spacing: -.02em; }
+/* Keep ordinary text while editing. Zero tracking lets the font join A and e. */
+.brand-word.brand-wordmark:not([contenteditable="true"] *) {
+  font-family: "Aelunae Wordmark", var(--font-display, system-ui);
+  letter-spacing: normal;
+}
+.brand-welcome .brand-word { font-variant-ligatures: none; font-feature-settings: "liga" 0; }

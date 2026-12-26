@@ -1,0 +1,285 @@
+/* The titlebar floats over the inset chat sheet. Leave the docked workbench and
+   user-selected wallpaper layers in charge of their own surfaces. */
+#app {
+  --titlebar-height: 43px;
+  --rail-top: 47px;
+  --home-column: 628px;
+  --home-ink: light-dark(#232325, #f1f1f1);
+  --home-muted: light-dark(#58585e, #c8c9cd);
+  --home-sheet: light-dark(#fff, #0e0e0e);
+}
+#app:not(.has-wallpaper) { background: light-dark(#f6f6f4, #1c1d1d); }
+#app:not(.has-wallpaper) #drawer { background: transparent; }
+#app:not(.has-wallpaper) .main-pane { background: var(--home-sheet); }
+#workspaceShell { --sidebar-width: 225px; }
+#drawer { margin-top: calc(-1 * var(--titlebar-height)); }
+/* Paint the edge on the sheet, so its corners and the hit area stay independent. */
+#workspaceShell.sidebar-open > .main-pane {
+  box-shadow: -1px 0 0 var(--line), -5px 0 12px -7px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 40%));
+}
+#sidebarResizer { margin-top: calc(-1 * var(--titlebar-height)); }
+#sidebarResizer::after { top: calc(50% - 17px); width: 3px; height: 34px; left: auto; right: -1px; }
+#app:not(.resizing-sidebar) #sidebarResizer:not(:hover, :focus-visible)::after {
+  background: light-dark(#c0c1bd, #616260);
+}
+/* Both sides start below the floating titlebar, including docked file tabs. */
+#workspaceShell.workspace-open > .work-panel,
+#workspaceShell.chat-docked > .main-pane > .work-content { padding-top: var(--titlebar-height); }
+#workspaceShell.workspace-open .app-toolbar { top: var(--titlebar-height); height: 44px; }
+.main-pane > .app-toolbar {
+  height: 46px;
+  padding-inline: 20px 12px;
+  background: transparent;
+  color: var(--home-ink);
+}
+#workspaceShell:not(.workspace-open) .app-toolbar { padding-right: calc(var(--caption-reserve) + 108px); }
+#workspaceShell:not(.sidebar-open, .workspace-open) .app-toolbar { padding-left: 120px; }
+.main-pane #paneTitle { color: inherit; margin: 0; font: 600 14px/20px var(--font-ui); }
+.main-pane #paneTitle svg { display: none; }
+.main-pane #paneTitleText { mask-image: none; }
+.main-pane > .main { --chat-inset: clamp(14px, 5cqi, 40px); padding: 43px var(--chat-inset) 0; }
+#app .main-pane .workspace { gap: 0; justify-content: flex-start; padding: 0; }
+#app.has-messages .main-pane > .main { padding-top: 62px; }
+/* The scrollport spans the sheet. Only the messages and their history ticks
+   follow the reading column, independently of the wider composer. */
+.main-pane .conversation-stage {
+  --message-margin: max(22px, var(--chat-inset) + 11px, (100% - var(--home-column) - 2px) / 2);
+}
+#app.has-messages .main-pane #messages {
+  scrollbar-gutter: stable both-edges;
+  padding: 4px var(--message-margin) 14px;
+}
+#app.has-messages #workspaceShell.workspace-open:not(.chat-docked) .main-pane > .main { padding-top: calc(var(--titlebar-height) + 48px); }
+@container main-chat (max-width: 480px) {
+  .main-pane > .main { --chat-inset: 10px; }
+  #workspaceShell:not(.workspace-open) .app-toolbar { top: 38px; padding-inline: 14px; height: 30px; }
+  #app.has-messages .main-pane > .main { padding-top: 70px; }
+}
+
+/* The heading and chart scroll as one only when there isn't space above the
+   input. Neither the empty state nor the artwork takes any transcript space. */
+.main-pane #welcome {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  padding: 12px 0 45px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  text-align: left;
+  color: var(--home-ink);
+}
+.home-summary { width: min(100%, var(--home-column)); flex: none; margin-block: auto; }
+.home-update { display: none; }
+.home-update:has(.brand-word[data-update-state]:not([data-update-state=""])) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+}
+.home-update .release-update-ready { margin: 0; }
+.home-update .brand-welcome { min-height: 0; }
+.home-update .brand-welcome .brand-word { font-size: 24px; }
+.home-greeting {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 33px;
+  font: 600 clamp(24px, 5.2cqi, 34px)/1.29 var(--font-display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.home-greeting-name {
+  /* Expose the text baseline, not the bottom of a clipped inline-block. */
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  position: relative;
+  max-width: min(100%, 48cqi, calc(100cqi - 160px));
+  min-width: 0;
+  font-weight: 700;
+}
+#homeName {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--home-ink);
+}
+.home-greeting-name::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -.27em -.4em -.55em;
+  background:
+    radial-gradient(ellipse at 25% 50%, rgba(225, 109, 165, .86), transparent 62%),
+    radial-gradient(ellipse at 65% 45%, rgba(162, 126, 219, .84), transparent 62%),
+    radial-gradient(ellipse at 81% 59%, rgba(112, 154, 221, .76), transparent 62%),
+    linear-gradient(118deg, #dc78a8 18%, #a384d6 52%, #799bd9 80%);
+  background-size: 135% 135%, 130% 130%, 135% 135%, 100% 100%;
+  background-position: 18% 48%, 73% 42%, 82% 62%, center;
+  mask: url('assets/home/mist.svg') center / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+}
+@keyframes home-name-clarify {
+  from { opacity: 0; filter: blur(.22em); }
+  35% { opacity: .78; filter: blur(.07em); }
+  to { opacity: 1; filter: none; }
+}
+@keyframes home-mist-rise {
+  from { opacity: 0; transform: translateY(.55em) scaleY(.8); }
+  to { opacity: .9; transform: translateY(0) scaleY(1); }
+}
+@keyframes home-mist-drift {
+  from { background-position: 18% 48%, 73% 42%, 82% 62%, center; }
+  to { background-position: 29% 54%, 65% 49%, 74% 56%, center; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  /* boot.js marks the app before removing the skeleton. theme.css pauses hidden windows. */
+  html:not(.booting, [data-motion="lite"]) body:not(:has(> #bootSkeleton)) > #app.boot-entering:not([hidden], [inert]) :is(.home-greeting-copy, #homeName) {
+    animation: home-name-clarify 1.2s cubic-bezier(.2, .65, .3, 1) 1;
+  }
+  html:not(.booting, [data-motion="lite"]) body:not(:has(> #bootSkeleton)) > #app.boot-entering:not([hidden], [inert]) .home-greeting-name::before {
+    animation: home-mist-rise .4s cubic-bezier(.32, 0, .22, 1) 1,
+      home-mist-drift 18s ease-in-out .4s infinite alternate;
+  }
+  html:not(.booting, [data-motion="lite"]) .home-greeting-name::before {
+    animation: home-mist-drift 18s ease-in-out infinite alternate;
+  }
+}#homeDashboard {
+  --chart-caption: light-dark(#646469, #bdbdbd);
+  --chart-rule: light-dark(#ebebed, #292929);
+  --chart-ink: light-dark(#636369, #c4c4c4);
+  --chart-active: light-dark(#ededf0, #343434);
+  font: 400 13px/18px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.login-history-heading, .login-history-footer, .login-history-modes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.login-history-heading h2 { margin: 0; font: 700 17px/24px var(--font-ui); letter-spacing: -.015em; }
+.login-history-modes button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border-radius: 5px;
+  color: var(--chart-caption);
+  transition: color .14s, background-color .14s;
+}
+.login-history-modes [data-chart="bars"] { --chart-icon: url('assets/home/bars.svg'); }
+.login-history-modes [data-chart="calendar"] { --chart-icon: url('assets/home/calendar.svg'); }
+.login-history-modes [data-chart="line"] { --chart-icon: url('assets/home/line.svg'); }
+.login-history-modes button::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--chart-icon) center / contain no-repeat;
+}
+.login-history-modes button:is(:hover, [aria-pressed=true]) { color: var(--home-ink); background: var(--chart-active); }
+.login-history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 120px));
+  margin: 12px 0 17px;
+  color: var(--chart-caption);
+}
+.login-history-stats dd { margin: 0; color: var(--home-ink); font: 600 26px/31px var(--font-display); letter-spacing: -.025em; }
+.login-history-plot {
+  position: relative;
+  display: flex;
+  height: 112px;
+  margin: 0 0 40px 22px;
+  color: var(--chart-caption);
+  font: 400 12px/16px var(--font-ui);
+}
+.login-history-gridline { position: absolute; inset-inline: 0; border-top: 1px solid var(--chart-rule); pointer-events: none; }
+.login-history-gridline span { position: absolute; right: calc(100% + 13px); transform: translateY(-50%); }
+.login-history-day { position: relative; flex: 1 1 0; min-width: 0; display: flex; justify-content: center; align-items: end; }
+.login-history-day:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--chart-ink) 9%, transparent); }
+.login-history-bar { width: 65%; background: var(--chart-ink); }
+.login-history-day:is(:hover, :focus-visible) .login-history-bar { background: var(--home-ink); }
+.login-history-day-label, .login-history-month { position: absolute; top: calc(100% + 6px); white-space: nowrap; pointer-events: none; }
+.login-history-day-label { left: 50%; transform: translateX(-50%); }
+.login-history-day:last-child .login-history-day-label { left: auto; right: 0; transform: none; }
+.login-history-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.login-history-line polyline { fill: none; stroke: var(--chart-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.login-history-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; transform: translateY(50%); background: var(--chart-ink); }
+.login-history-plot.is-heatmap {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  height: min(96px, 12cqi);
+  min-height: 48px;
+  margin: 30px 12px 43px;
+}
+.login-history-cell { min-width: 0; min-height: 0; border-radius: 2px; }
+.login-history-cell[data-level="0"] { background: light-dark(#eeeef0, #29292b); }
+.login-history-cell[data-level="1"] { background: light-dark(#e1e3e7, #34363c); }
+.login-history-cell[data-level="2"] { background: light-dark(#ced2d9, #40454d); }
+.login-history-cell[data-level="3"] { background: light-dark(#b8bfc9, #505660); }
+.login-history-cell[data-level="4"] { background: light-dark(#a1aab8, #646c79); }
+.login-history-cell[data-level="5"] { background: light-dark(#8893a4, #788394); }
+.login-history-cell[data-level="6"] { background: light-dark(#707e91, #929eaf); }
+.login-history-cell[data-level="7"] { background: light-dark(#59677b, #abb7c6); }
+.login-history-cell[data-level="8"] { background: light-dark(#435065, #c8d2df); }
+.login-history-cell[data-level]:is(:focus-visible, :hover), .login-history-day:focus-visible { outline: 1px solid var(--home-ink); outline-offset: 0; }
+.login-history-month { transform: translateX(-50%); font-size: 11px; }
+.login-history-footer { color: var(--chart-caption); font-size: 12px; line-height: 18px; }
+.login-history-tooltip {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+  padding: 6px 10px;
+  background: light-dark(#28282a, #eee);
+  color: var(--home-sheet);
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+@container main-chat (max-width: 460px) {
+  .home-greeting { margin-bottom: 22px; }
+  .login-history-stats dt, .login-history-footer, .login-history-plot { font-size: 11px; }
+  .login-history-stats dd { font-size: 23px; }
+  .login-history-plot.is-heatmap { gap: 1px; margin-inline: 2px; }
+  .login-history-month:nth-of-type(even) { display: none; }
+  .login-history-day:has(.login-history-day-label):not(:last-child, :nth-last-child(30), :nth-last-child(16)) .login-history-day-label { display: none; }
+}
+@container main-chat (max-width: 315px) {
+  .home-greeting { font-size: 21px; }
+  .login-history-heading h2 { font-size: 14px; }
+  .login-history-modes button { width: 26px; }
+  .login-history-stats { grid-template-columns: 1fr 1fr 1.15fr; }
+  .login-history-month:nth-of-type(3n), .login-history-month:nth-of-type(7) { display: none; }
+}
+@media (max-height: 590px) {
+  .main-pane #welcome { padding-block: 8px 14px; }
+  .home-greeting { margin-bottom: 15px; font-size: 25px; }
+  .login-history-stats { margin-block: 6px 12px; }
+  .login-history-plot { height: 84px; margin-bottom: 30px; }
+  .login-history-plot.is-heatmap { height: min(73px, 12cqi); margin-block: 20px 33px; }
+}
+@media (forced-colors: active) {
+  #homeName { color: CanvasText; background: none; }
+  .home-greeting-name::before { display: none; animation: none; }
+  .login-history-bar, .login-history-dot, .login-history-modes button::before { forced-color-adjust: none; background: CanvasText; }
+  .login-history-modes button[aria-pressed=true] { outline: 1px solid Highlight; }
+}
+
+#app .main-pane #paneTitleText { padding-inline-start: 0; mask-image: none; -webkit-mask-image: none; }
+@container main-chat (max-width: 350px) {
+  #app .main-pane .composer-controls { height: auto; flex-wrap: wrap; row-gap: 2px; }
+  #app .main-pane .control-left { flex: 1 1 100%; }
+  #app .main-pane .control-right { width: 100%; }
+  #app .main-pane .composer #contextRing { margin-inline-end: auto; }
+}
+@container main-chat (max-width: 480px) {
+  #workspaceShell:not(.sidebar-open, .workspace-open) .main-pane > .app-toolbar { padding-inline: 14px; }
+}

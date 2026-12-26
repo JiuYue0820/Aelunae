@@ -1,0 +1,11 @@
+.slash-menu { position: fixed; inset: auto; margin: 0; padding: 7px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--raised); color: var(--text); box-shadow: var(--menu-shadow); font: 13px/1.4 var(--font-ui); scrollbar-width: thin; animation: slash-appear .12s ease-out; }
+.slash-menu .slash-group { padding: 7px 10px 4px; color: var(--muted); font-size: 11px; }
+.slash-menu .slash-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; min-height: 40px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.slash-menu .slash-option:hover,.slash-menu .slash-option[aria-selected=true] { background: var(--control-hover); }
+.slash-menu .slash-option > svg { width: 17px; height: 17px; flex: none; color: var(--soft); }
+.slash-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.slash-copy strong { font-size: 13px; font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slash-copy small { font-size: 11px; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slash-source { flex: none; max-width: 90px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 10px; }
+@keyframes slash-appear { from { opacity: 0; transform: translateY(4px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .slash-menu { animation: none; } }

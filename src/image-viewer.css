@@ -1,0 +1,36 @@
+/* Image view: a dark stage that fills the preview dialog, with a floating
+   toolbar over it — the reference's photo viewer rather than a bare <img>. */
+#filePreviewDialog.image-mode { width: min(1280px, 94vw); height: min(900px, 92vh); padding: 0; border-radius: 14px; background: #141414; overflow: hidden; }
+#filePreviewDialog.image-mode::backdrop { background: rgb(0 0 0 / .58); }
+#filePreviewDialog.image-mode > header { position: absolute; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 46px; margin: 0; padding: 0 12px 0 16px; background: rgb(0 0 0 / .5); border: 0; }
+#filePreviewDialog.image-mode #filePreviewTitle { font-size: 12.5px; font-weight: 500; color: #d6d6d6; }
+#filePreviewDialog.image-mode > header .icon-btn { width: 28px; height: 28px; border-radius: 7px; color: #d6d6d6; }
+#filePreviewDialog.image-mode > header .icon-btn:hover { background: rgb(255 255 255 / .1); color: #fff; }
+#filePreviewBody.image-viewer { display: block; height: 100%; padding: 0; overflow: hidden; }
+.image-viewer-stage { position: relative; height: 100%; overflow: hidden; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Crect width='22' height='22' fill='%23171717'/%3E%3Crect width='11' height='11' fill='%23101010'/%3E%3Crect x='11' y='11' width='11' height='11' fill='%23101010'/%3E%3C/svg%3E") 0 0 / 22px 22px; cursor: grab; touch-action: none; }
+.image-viewer-stage.dragging { cursor: grabbing; }
+.image-viewer-image { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; transform-origin: center; user-select: none; -webkit-user-drag: none; translate: -50% -50%; image-rendering: auto; box-shadow: 0 18px 60px rgb(0 0 0 / .55); border-radius: 2px; }
+.image-viewer-toolbar { position: absolute; z-index: 3; top: 54px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px 7px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .08); background: rgb(30 30 30 / .82); box-shadow: 0 8px 28px rgb(0 0 0 / .38); backdrop-filter: blur(16px) saturate(150%); }
+.image-viewer-toolbar .icon-btn { width: 28px; height: 28px; border-radius: 50%; color: #cfcfcf; }
+.image-viewer-toolbar .icon-btn:hover { background: rgb(255 255 255 / .1); color: #fff; }
+.image-viewer-toolbar .icon-btn:disabled { opacity: .35; }
+.image-viewer-toolbar svg { width: 15px; height: 15px; }
+.image-viewer-sep { width: 1px; height: 16px; margin: 0 4px; background: rgb(255 255 255 / .12); }
+.image-viewer-zoom { min-width: 42px; text-align: center; color: #d6d6d6; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.image-viewer-count { min-width: 42px; text-align: center; color: #d6d6d6; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.image-viewer-count[hidden], .image-viewer-prev[hidden], .image-viewer-next[hidden] { display: none; }
+
+/* Entrance and chrome: the stage fades in, the toolbar settles with it. */
+.image-viewer-stage { animation: viewer-in .18s var(--ease-out); }
+@keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
+.image-viewer-image { animation: viewer-image-in .2s var(--ease-out); }
+@keyframes viewer-image-in { from { opacity: 0; scale: .985; } to { opacity: 1; scale: 1; } }
+.image-viewer-toolbar { animation: viewer-toolbar-in .2s var(--ease-out) .04s backwards; }
+@keyframes viewer-toolbar-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.app.light .image-viewer-stage { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Crect width='22' height='22' fill='%23e9e9e9'/%3E%3Crect width='11' height='11' fill='%23f6f6f6'/%3E%3Crect x='11' y='11' width='11' height='11' fill='%23f6f6f6'/%3E%3C/svg%3E") 0 0 / 22px 22px; }
+.app.light .image-viewer-toolbar { border-color: rgb(0 0 0 / .08); background: rgb(255 255 255 / .86); box-shadow: 0 8px 28px rgb(0 0 0 / .16); }
+.app.light .image-viewer-toolbar .icon-btn { color: #444; }
+.app.light .image-viewer-toolbar .icon-btn:hover { background: rgb(0 0 0 / .06); color: #111; }
+.app.light .image-viewer-zoom, .app.light .image-viewer-count { color: #555; }
+.app.light .image-viewer-sep { background: rgb(0 0 0 / .12); }
+@media (prefers-reduced-motion: reduce) { .image-viewer-stage, .image-viewer-image, .image-viewer-toolbar { animation: none; } }

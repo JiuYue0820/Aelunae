@@ -1,0 +1,268 @@
+/* Shared icons use the vectors exported with the home frames. */
+.home-symbol {
+  display: inline-block;
+  width: var(--symbol-size, 17px);
+  height: var(--symbol-size, 17px);
+  flex: none;
+  pointer-events: none;
+  background: currentColor;
+  mask: var(--symbol) center / contain no-repeat;
+}
+.home-plus { --symbol: url('assets/home/plus.svg'); --symbol-size: 21px; }
+.home-clip { --symbol: url('assets/home/paperclip.svg'); }
+.home-shield { --symbol: url('assets/home/shield.svg'); --symbol-size: 17px; }
+.home-down { --symbol: url('assets/home/down.svg'); --symbol-size: 14px; }
+.home-hook { --symbol: url('assets/home/hook.svg'); --symbol-size: 16px; }
+.home-send { --symbol: url('assets/home/send.svg'); --symbol-size: 21px; }
+.home-folder { --symbol: url('assets/home/folder.svg'); --symbol-size: 14px; }
+[aria-expanded=true] > .home-down { transform: rotate(180deg); }
+
+/* The composer stays in the same column when the first reply arrives. */
+#app .main-pane .composer-wrap {
+  width: min(760px, 100%);
+  min-width: 0;
+}
+#app .main-pane .composer {
+  padding: 15px 13px 12px;
+  row-gap: 8px;
+  border-radius: 23px;
+  color: var(--home-ink);
+}
+#app .drop-active .composer { outline: 2px dashed var(--soft); outline-offset: 3px; }
+.composer > #attachmentStrip {
+  grid-column: 1;
+  padding: 1px 5px 2px;
+  scrollbar-width: thin;
+}
+.composer > #attachmentStrip .image-collection { flex: none; flex-wrap: nowrap; }
+.composer > #attachmentStrip .image-grid-tile { width: 76px; aspect-ratio: 1; border-radius: 12px; }
+.composer > #attachmentStrip .attachment-tile { height: 76px; margin: 0; }
+.composer > #attachmentStrip .attachment-preview { height: 46px; }
+/* Auto-place the prompt and toolbar after any visible attachment strip. */
+.composer > :is(#prompt, .composer-controls) { grid-row: auto; }
+.main-pane .composer #prompt {
+  min-height: 58px;
+  padding: 3px 7px;
+  font-family: var(--composer-font, var(--font-ui));
+  font-size: var(--composer-size, 15px);
+  caret-shape: var(--composer-caret, bar);
+  line-height: 1.5;
+  color: var(--home-ink);
+  scrollbar-width: thin;
+}
+.main-pane #prompt::placeholder { color: light-dark(#727277, #aeafb2); }
+.main-pane .composer-controls, .main-pane .control-left, .main-pane .control-right {
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  min-width: 0;
+  color: var(--home-muted);
+}
+.main-pane .control-left { flex: 0 0 auto; overflow: visible; }
+.main-pane .control-right { gap: 7px; flex: 0 1 auto; margin-inline-start: auto; }
+.main-pane .composer-controls { flex-wrap: nowrap; }
+.main-pane .composer-controls :is(#folderBtn, #uploadFiles, #contextRing, .appointment-button) {
+  width: 27px;
+  height: 32px;
+  color: inherit;
+  border-radius: 6px;
+}
+.main-pane .composer-hook { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 5px; }
+.main-pane .composer :is(.approval-control, .composer-hook, .select-trigger, #reasoningTrigger) {
+  width: auto;
+  height: 32px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 500 14px/20px var(--font-ui);
+}
+.main-pane .composer .approval-control { gap: 6px; }
+.main-pane .approval-control span { display: inline-block; max-width: 105px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.main-pane .composer .composer-hook { margin-inline-start: 0; }
+.main-pane .composer .select-trigger { gap: 6px; }
+.main-pane .composer .select-control[data-select-id=modelChoice] { min-width: 48px; max-width: 212px; flex: 0 1 auto; }
+.main-pane .composer .select-chevron { width: 14px; color: inherit; }
+.main-pane .composer .select-chevron svg { width: 14px; height: 14px; }
+.main-pane .composer #reasoningTrigger { gap: 6px; max-width: 88px; }
+.main-pane .composer #contextRing svg { width: 16px; height: 16px; }
+.main-pane .composer #contextRing {
+  --ring-track: light-dark(#c5c5c8, #5b5b5d);
+  --ring-used: light-dark(#505054, #dadada);
+  cursor: pointer;
+  margin-inline-end: 3px;
+}
+.main-pane .composer-controls :is(#folderBtn, #uploadFiles, .approval-control, .composer-hook, #reasoningTrigger, #contextRing, .select-trigger):is(:hover, [aria-expanded=true]) {
+  background: var(--control-hover);
+  color: var(--home-ink);
+}
+#app .composer :is(#sendMessage, #stopResponse) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  corner-shape: round;
+  border-radius: 50%;
+  padding: 0;
+  background: light-dark(#232325, #f2f2f2);
+  color: light-dark(#fff, #202022);
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+#app .composer :is(#sendMessage, #stopResponse):hover { background: light-dark(#414145, #dadadd); }
+#app .composer :is(#sendMessage, #stopResponse):active { transform: scale(.94); }
+#app .composer #stopResponse svg { width: 21px; height: 21px; }
+#app.generating .composer #sendMessage, #app:not(.generating) .composer #stopResponse,
+.hide-composer .main-pane .project-strip { display: none; }
+#app.generating .main-pane :is(.control-right, .composer-controls) { min-height: 34px; }
+#app #workspaceChatHost .composer :is(#sendMessage, #stopResponse) { width: 28px; min-width: 28px; height: 28px; }
+
+/* Project switcher and live repository info belong below the field, not in
+   the model row. Give the two names independent ellipses for long paths. */
+.main-pane #composerCaption { margin: 5px 9px 0; color: var(--home-muted); font: 12px/1.5 var(--font-ui); overflow-wrap: anywhere; }
+.hide-composer #composerCaption { display: none; }
+.main-pane .project-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 33px;
+  min-width: 0;
+  color: var(--home-muted);
+}
+.main-pane .project-strip .project-line, .main-pane .project-strip .project-git-chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  height: 26px;
+  gap: 5px;
+  padding: 0 3px;
+  font: 500 14px/20px var(--font-ui);
+  color: inherit;
+  border-radius: 6px;
+}
+.main-pane .project-line:is(:hover, [aria-expanded=true]) { background: var(--control-hover); color: var(--home-ink); }
+.main-pane .project-line:not(.visible) #projectName, .main-pane .project-line.visible .project-placeholder { display: none; }
+.main-pane .project-placeholder { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.main-pane .project-strip .project-git-chip { max-width: 51%; font-size: 12px; }
+.recent-projects {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  width: min(300px, calc(100vw - 16px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--home-ink);
+  background: var(--raised);
+  box-shadow: var(--menu-shadow);
+  transform-origin: left bottom;
+}
+.recent-projects:popover-open { animation: menu-enter-up .14s var(--ease); }
+.recent-projects button { display: grid; width: 100%; text-align: start; padding: 7px 10px; font: 500 14px/20px var(--font-ui); border-radius: 7px; }
+.recent-projects button[aria-checked=true] { background: var(--control-active); }
+.recent-projects button:is(:hover, :focus-visible) { background: var(--control-hover); }
+.recent-projects button:focus-visible { outline-offset: -2px; }
+.recent-projects :is(span, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-projects small { color: var(--home-muted); font: 11px/16px var(--font-ui); }
+
+/* Keep the existing side-chat layout; collapse labels before allowing the
+   controls to wrap when either host is very narrow. */
+#workspaceChatHost .composer-hook { width: 26px; height: 28px; padding: 0; color: var(--soft); }
+#workspaceChatHost .home-symbol { width: 14px; height: 14px; }
+#workspaceChatHost .composer-hook span, #workspaceChatHost .home-down, #workspaceChatHost .reasoning-trigger-label { display: none; }
+#workspaceChatHost #reasoningTrigger { padding-inline: 5px; }
+#workspaceChatHost .project-strip { height: 26px; }
+#workspaceChatHost .project-line { margin: 0; }
+#workspaceChatHost .control-right { flex-shrink: 1; }
+@container main-chat (max-width: 605px) {
+  .main-pane .composer :is(.approval-control, .composer-hook, #reasoningTrigger) { width: 27px; padding: 0; justify-content: center; margin: 0; }
+  .main-pane .composer :is(.approval-control span, .approval-control .home-down, .composer-hook span, .reasoning-trigger-label) { display: none; }
+  .main-pane .composer .select-control[data-select-id=modelChoice] { max-width: 116px; }
+}
+@container main-chat (max-width: 420px) {
+  .main-pane .composer-controls, .main-pane .control-left, .main-pane .control-right { gap: 1px; }
+  .main-pane .composer .select-control[data-select-id=modelChoice] { max-width: 80px; }
+  .main-pane .composer #contextRing { margin: 0; }
+}
+@container main-chat (max-width: 335px) {
+  .main-pane .composer-controls { height: auto; flex-wrap: wrap; row-gap: 3px; }
+  .main-pane .control-right { flex: 1 1 100%; width: 100%; }
+  .main-pane .composer .select-control[data-select-id=modelChoice] { max-width: 48%; margin-inline-end: auto; }
+}
+@media (forced-colors: active) {
+  .home-symbol { forced-color-adjust: none; background: ButtonText; }
+  #app .composer :is(#sendMessage, #stopResponse),
+  #app .composer #sendMessage.voice-ready:hover { forced-color-adjust: none; background: ButtonText; color: ButtonFace; }
+}
+
+#composerAdd { anchor-name: --composer-add; width:32px; height:32px; border-radius:50%; color:var(--text); background:transparent; }
+#composerAdd:hover { background:var(--control-active); }
+#composerTools {
+  position:fixed; position-anchor:--composer-add; inset:auto; left:clamp(8px,anchor(left),100vw - 206px);
+  bottom:calc(anchor(top) + 8px); margin:0; width:196px; padding:5px; box-sizing:border-box;
+  border:1px solid var(--line); border-radius:12px; background:var(--panel, Canvas); color:var(--text); box-shadow:var(--menu-shadow);
+}
+#app #composerTools button {
+  display:flex; justify-content:flex-start; align-items:center; gap:10px; width:100%; height:34px;
+  padding:0 10px; border-radius:7px; font:400 13px var(--font-ui); color:inherit;
+}
+#app #composerTools button:hover { background:var(--control-hover); }
+#app #composerTools button span { display:block; }
+#app #composerTools :is(i,svg) { width:16px; height:16px; }
+#app .main-pane .composer #reasoningTrigger { border: none; }
+.effort-bars { display:flex; align-items:end; gap:2px; flex:none; height:14px; }
+.effort-bars i { width:2px; background:currentColor; opacity:.32; border-radius:1px; height:4px; }
+.effort-bars i:nth-child(2) { height:7px; }
+.effort-bars i:nth-child(3) { height:11px; }
+.effort-bars i:nth-child(4) { height:100%; }
+.effort-bars i.lit { opacity:1; }
+
+#sendMessage:not(.voice-ready) .share-start, #sendMessage.voice-ready .home-send { display: none; }
+#sendMessage .share-start { width: 20px; height: 20px; stroke-width: 2.4; }
+#workspaceChatHost #sendMessage .share-start { width: 18px; height: 18px; }
+/* A single ripple on intent. Only the live Share bar follows microphone input. */
+@media (prefers-reduced-motion: no-preference) {
+  #sendMessage.voice-ready:is(:hover, :focus-visible) .share-start path {
+    transform-origin: center;
+    animation: share-ripple 320ms ease-in-out var(--share-delay, 0ms);
+  }
+  .share-start path:nth-child(even) { --share-peak: .62; }
+  .share-start path:nth-child(2) { --share-delay: 40ms; }
+  .share-start path:nth-child(3) { --share-delay: 80ms; }
+  .share-start path:nth-child(4) { --share-delay: 120ms; }
+  .share-start path:nth-child(5) { --share-delay: 160ms; }
+}
+@keyframes share-ripple { 45% { transform: scaleY(var(--share-peak, 1.5)); } }
+#app .main-pane .share-speaking > .composer {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.share-speaking > #composerCaption, .hide-composer #shareWave { display: none; }
+#shareText:not([hidden]) {
+  display: grid;
+  place-items: center;
+  margin-inline-start: auto;
+  width: 30px;
+  height: 28px;
+  flex: none;
+  color: var(--home-muted);
+  border-radius: 7px;
+}
+#shareText:hover { color: var(--home-ink); background: var(--control-hover); }
+#shareWave {
+  width: 100%;
+  height: 58px;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--home-ink) 72%, var(--accent));
+}
+#shareWave svg { width: 100%; height: 100%; display: block; }
+#shareWave path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 3.6; }
+#workspaceChatHost #shareWave { height: 46px; }

@@ -1,0 +1,159 @@
+/* Astryx neutral dialog and compact actions. Only the reveal and progress text
+   use chroma, separate from the standard surface and interaction tokens. */
+#app #releaseUpdateDialog {
+  --update-fog-pale: #eee1ff;
+  --update-fog-mauve: #c9a6f9;
+  --update-fog-violet: #aa83ed;
+  width: min(608px, calc(100vw - 32px));
+  max-height: calc(100vh - 56px);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  corner-shape: round;
+  background: var(--dialog-bg);
+  color: var(--text);
+  box-shadow: var(--dialog-shadow);
+  font-family: var(--font-ui);
+}
+#app.light #releaseUpdateDialog { --update-fog-pale: #754bb1; --update-fog-mauve: #693b9c; --update-fog-violet: #542b88; }
+#app #releaseUpdateDialog::backdrop { background: rgb(12 12 12 / .48); backdrop-filter: none; }
+#app.light #releaseUpdateDialog::backdrop { background: rgb(27 27 27 / .28); }
+.release-update-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: max(128px, calc(100vh - 160px));
+  overflow: hidden;
+  isolation: isolate;
+  background: #181818;
+}
+.release-update-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.release-update-cover {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  color: #ededed;
+  background: radial-gradient(ellipse at 50% 75%, #2d2d2d, #181818 69%);
+}
+.release-update-orbit {
+  position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid #ffffff15;
+  box-shadow: 0 0 0 26px #ffffff06, 0 0 0 50px #ffffff05, inset 0 0 0 20px #ffffff05;
+  transform: rotate(-19deg) scaleY(.42);
+  background: linear-gradient(122deg, transparent 40%, #ffffff12 50%, transparent 60%);
+}
+.release-update-cover-type { z-index: 1; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.release-update-cover-type span { font: 600 clamp(26px, 5vw, 48px)/1.05 var(--font-display); letter-spacing: -.04em; }
+.release-update-cover-version { color: #c5c5c5; font: 500 11px/16px var(--font-code); }
+.release-update-close { position: absolute; top: 10px; right: 10px; display: flex; }
+#releaseUpdateClose {
+  width: 28px; min-width: 28px; height: 28px; padding: 0; border: 1px solid #ffffff28;
+  border-radius: 6px; background: #181818e8; color: #f1f1f1;
+  font-size: 21px; font-weight: 400; line-height: 22px;
+}
+#releaseUpdateClose:hover:not(:disabled) { background: #2c2c2c; }
+#releaseUpdateClose:focus-visible { outline-color: #f1f1f1; }
+.release-update-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 18px;
+  padding: 18px 20px; border-top: 1px solid var(--line);
+}
+.release-update-footer h2 { margin: 0; color: var(--text); font: 600 21px/27px var(--font-display); letter-spacing: -.022em; overflow-wrap: anywhere; }
+.release-update-now {
+  font-style: normal;
+  /* Layered, drifting soft shapes with an independent starting phase per show. */
+  color: transparent; background-clip: text;
+  background-image: radial-gradient(ellipse at 45% 46%, var(--update-fog-pale) 10%, transparent 64%),
+    radial-gradient(ellipse at 57% 44%, var(--update-fog-violet) 12%, transparent 68%),
+    linear-gradient(118deg, var(--update-fog-violet), var(--update-fog-mauve) 56%, var(--update-fog-pale));
+  background-size: 160% 240%, 178% 175%, 160% 100%;
+  animation: release-update-lilac 7s ease-in-out infinite alternate;
+  animation-delay: var(--update-fog-phase, 0s);
+}
+@keyframes release-update-lilac {
+  0% { background-position: 0 35%, 94% 12%, 0 50%; }
+  38% { background-position: 94% 72%, 18% 96%, 70% 50%; }
+  70% { background-position: 26% 4%, 76% 45%, 100% 50%; }
+  100% { background-position: 68% 100%, 0 60%, 34% 50%; }
+}
+/* A real Astryx size-sm/primary button, mapped to the same theme overrides as
+   the sidebar's New Chat. The compact 28px height keeps the footer light. */
+#app .astryx-surface .release-update-primary {
+  min-height: 28px; min-width: 70px; padding-inline: 12px; border: 1px solid transparent;
+  border-radius: 8px; background: var(--accent-solid); color: var(--on-brand); font-weight: 500;
+}
+#app .astryx-surface .release-update-primary:hover:not([aria-disabled='true']) { background: color-mix(in srgb, var(--accent-solid) 90%, var(--text)); }
+#app .astryx-surface .release-update-primary:active:not([aria-disabled='true']) { background: color-mix(in srgb, var(--accent-solid) 82%, var(--text)); }
+#app .astryx-surface .release-update-primary[aria-disabled='true'] { opacity: .52; }
+#app .release-update-settings .release-update-secondary { min-height: 32px; padding-inline: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--control); color: var(--text); }
+#app .release-update-settings .release-update-secondary:hover:not([aria-disabled='true']) { background: var(--control-hover); }
+.release-update-settings .setting-actions { flex-wrap: wrap; justify-content: flex-end; }
+
+@property --update-progress { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --update-fog-wisp { syntax: '<length-percentage>'; inherits: false; initial-value: 22%; }
+@property --update-fog-eddy { syntax: '<length-percentage>'; inherits: false; initial-value: 46%; }
+@property --update-fog-haze { syntax: '<length-percentage>'; inherits: false; initial-value: 74%; }
+
+#welcome .brand-word:is([data-update-state='downloading'], [data-update-state='verifying'], [data-update-state='ready'], [data-update-state='installing']) {
+  --update-emerald: #3cbe71; --update-mint: #b0ffbb; --update-pine: #19834c;
+  --update-fog-front: transparent;
+  /* Paint green only up to the download front. Hiding full-width fog under
+     a neutral layer still leaks moving color through antialiased glyph edges. */
+  color: transparent;
+  background-color: var(--text);
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - min(5px, 12%)), var(--update-fog-front)),
+    radial-gradient(ellipse 25px 56% at var(--update-fog-wisp) 27%, var(--update-mint), transparent),
+    radial-gradient(ellipse 36px 67% at var(--update-fog-eddy) 76%, var(--update-pine), transparent),
+    radial-gradient(ellipse 53px 53% at var(--update-fog-haze) 60%, var(--update-mint), transparent),
+    linear-gradient(var(--update-emerald), var(--update-emerald));
+  background-size: var(--update-progress) 100%;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-clip: text;
+}
+.app.light #welcome .brand-word { --update-emerald: #1d7948; --update-mint: #459960; --update-pine: #095736; }
+#welcome .brand-word:is([data-update-state='downloading'], [data-update-state='verifying']) {
+  --update-fog-front: var(--text);
+  transition: --update-progress 260ms cubic-bezier(.2, .75, .3, 1);
+  animation: release-update-wisp .79s var(--update-wisp-phase, 0s) linear infinite,
+    release-update-eddy 1.67s var(--update-eddy-phase, 0s) linear infinite,
+    release-update-haze 1.09s var(--update-haze-phase, 0s) linear infinite;
+}
+/* Each plume is fully outside the painted area when it wraps. */
+@keyframes release-update-wisp { from { --update-fog-wisp: -25px; } to { --update-fog-wisp: calc(100% + 25px); } }
+@keyframes release-update-eddy { from { --update-fog-eddy: -36px; } to { --update-fog-eddy: calc(100% + 36px); } }
+@keyframes release-update-haze { from { --update-fog-haze: -53px; } to { --update-fog-haze: calc(100% + 53px); } }
+.release-update-ready {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+  margin-block: -12px -4px; color: var(--soft); font: 500 13px/20px var(--font-ui);
+}
+.release-update-accessible-progress { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+[data-motion]:not([data-motion='full']) .release-update-now { animation: none; }
+[data-motion]:not([data-motion='full']) #welcome .brand-word:is([data-update-state='downloading'], [data-update-state='verifying']) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  #app #releaseUpdateDialog, .release-update-now { animation: none; }
+  #welcome .brand-word:is([data-update-state='downloading'], [data-update-state='verifying']) { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .release-update-now { color: LinkText; }
+  #welcome .brand-word:is([data-update-state='downloading'], [data-update-state='verifying'], [data-update-state='ready'], [data-update-state='installing']) {
+    forced-color-adjust: none;
+    background-color: transparent;
+    background-image: linear-gradient(90deg, Highlight var(--update-progress), CanvasText var(--update-progress));
+    background-size: 100% 100%;
+    animation: none;
+    transition: none;
+  }
+}
+
+#settingsAbout .release-update-settings {
+  grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 16px;
+}
+#settingsAbout .release-update-settings[data-state="unsupported"] { grid-template-columns: 1fr; }
+.release-update-settings[data-state="unsupported"] .setting-actions { display: none; }
+#appUpdateStatus { display: flex; align-items: center; gap: 8px; }
+#appUpdateStatus::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--muted); }
+[data-state="error"] #appUpdateStatus::before { background: var(--danger); }
+:is([data-state="current"], [data-state="ready"]) #appUpdateStatus::before { background: #32976b; }
+#settingsAbout #appUpdateDetail { margin-inline-start: 15px; max-width: none; }
+@container (max-width: 460px) {
+  #settingsAbout .release-update-settings { grid-template-columns: minmax(0, 1fr); }
+  #settingsAbout .release-update-settings .setting-actions { justify-self: start; justify-content: start; }
+}

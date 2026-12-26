@@ -1,0 +1,14 @@
+node_modules/
+release/
+dist/
+.env*
+*.log
+*.map
+.DS_Store
+extensions/
+*.asar
+*.exe
+*.AppImage
+*.pem
+*.key
+*.pfx

@@ -1,0 +1,46 @@
+.drawer-inner { container-type: inline-size; }
+/* 模式切换只保留文字与箭头，不加描边或底色。 */
+.mode-choice { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: none; padding: 2px 0; border: 0; border-radius: 0; background: transparent; color: var(--soft); font: 500 12px/1.5 var(--font-ui); }
+.mode-choice:hover { background: transparent; color: var(--text); }
+.mode-choice > svg { width: 12px; height: 12px; color: var(--soft); }
+.mode-word { color: inherit; font-weight: 500; max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task-mode-menu { overflow-y: auto; overscroll-behavior: contain; }
+.task-mode-menu strong, .task-mode-menu small { overflow-wrap: anywhere; }
+.mode-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.task-mode-menu { position: fixed; inset: auto; margin: 0; width: min(248px,calc(100vw - 16px)); padding: 4px; border: 0; border-radius: var(--radius-lg); background: var(--raised); color: var(--text); box-shadow: var(--menu-shadow); font-size: 14px; line-height: 20px; }
+.task-mode-menu:popover-open { animation: menu-enter .14s var(--ease); }
+.task-mode-menu > button { display: flex; width: 100%; align-items: flex-start; gap: 10px; padding: 8px; text-align: left; border-radius: var(--radius-sm); }
+.task-mode-menu > button:hover, .task-mode-menu > button:focus-visible { background: var(--control-hover); }
+.task-mode-menu svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--soft); }
+.task-mode-menu button > span { display: grid; gap: 4px; flex: 1; }
+.task-mode-menu strong { font-size: 14px; line-height: 20px; font-weight: 500; }
+.task-mode-menu small { font-size: 12px; line-height: 17px; color: var(--soft); }
+.welcome { order: 0; flex: none; width: min(980px,100%); text-align: center; display: flex; align-items: center; flex-direction: column; gap: 16px; padding: 12px 0 18px; }
+.welcome-title { display: inline-flex; position: relative; max-width: 100%; }
+.brand-welcome { min-height: 52px; padding-left: 0; }
+.welcome-subtitle { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 12px; max-width: 100%; position: relative; color: var(--soft); font-size: 14px; line-height: 1.43; }
+.welcome-subtitle .mode-choice { font-size: 14px; }
+.welcome-mode-tail { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.welcome-mode-tail > span:first-child { opacity: .45; }
+.composer-wrap.drop-active .composer { outline: 2px solid var(--brand); outline-offset: 4px; }
+.welcome-tagline { text-wrap: balance; }
+/* Empty state: brand, tagline and composer read as one cluster. The composer
+   keeps the same width as the conversation column so the first message does not
+   cause the input to jump narrower. */
+.app:not(.has-messages) .main-pane .workspace { gap: 28px; padding-top: min(12vh,96px); padding-bottom: 0; }
+.app:not(.has-messages) .main-pane .composer-wrap { width: min(760px,100%); }
+.app:not(.has-messages) .main-pane .composer { padding: 16px 14px 10px; }
+.app:not(.has-messages) .main-pane .composer textarea { min-height: 44px; }
+.has-messages .welcome, #workspaceChatHost .welcome { display: none; }
+@container (max-width: 600px) {
+  .welcome { gap: 12px; padding-inline: 16px; }
+  .brand-welcome { min-height: 44px; }
+  .welcome-subtitle { font-size: 14px; max-width: 420px; }
+  .welcome-subtitle .mode-choice { font-size: 14px; }
+}
+@media (max-height: 620px) {
+  .app:not(.has-messages) .main-pane .workspace { padding-top: 0; gap: 12px; }
+  .welcome { gap: 6px; padding-block: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  }

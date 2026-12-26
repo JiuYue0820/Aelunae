@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06060e">
+  <title>Aelunae Crescent Test · AI 桌面助手 | 官方下载</title>
+  <meta name="description" content="Aelunae 可以在你的授权下操作桌面、安排任务、调用扩展。了解各项功能，下载 Windows 与 Linux Crescent 测试版。">
+  <link rel="icon" href="./assets/app-icon.svg">
+  <link rel="preload" as="image" href="./assets/luna.webp">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./water.js" defer></script>
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10.2v10.2H1zm11.8 0H23v10.2H12.8zM1 12.8h10.2V23H1zm11.8 0H23V23H12.8z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><rect x="1.5" y="3.5" width="21" height="17" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 1c.1 1.4-.5 2.8-1.3 3.7-1 1-2.2 1.6-3.6 1.5 0-1.3.5-2.6 1.4-3.5A5.7 5.7 0 0 1 17.1 1ZM21 8.8c-3.4 2-3.1 6.6.5 8.1-1 2.6-3.1 6.1-5.3 6.1-1.4 0-2.1-.9-4-.9-1.8 0-2.8.9-4 .9C5.6 23 2 16.7 2.5 12c.4-3.3 2.9-5.5 5.8-5.5 1.5 0 3 1 4 1 1 0 2.6-1.1 4.4-1.1 1.8 0 3.3.8 4.3 2.4Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home"><img src="./assets/mark.svg" alt="">Aelunae</a>
+      <nav id="menu" aria-label="主导航" data-label="Main navigation">
+        <a href="#features" data-en="Features">功能</a>
+        <a href="#download-center" data-en="Downloads">下载</a>
+        <a href="#faq" data-en="FAQ">常见问题</a>
+        <a href="https://github.com/JiuYue0820/Aelunae/releases" target="_blank" rel="noopener"><span data-en="Release notes">更新日志</span><svg class="external"><use href="#arrow"/></svg></a>
+      </nav>
+      <div class="languages">
+        <button id="language" aria-expanded="false" aria-controls="options" aria-label="选择语言" data-label="Choose language">
+          <svg><use href="#globe"/></svg><span data-en="English">简体中文</span><svg class="down"><use href="#chevron"/></svg>
+        </button>
+        <div id="options" hidden>
+          <button data-lang="auto"><span data-en="Use system language">跟随系统</span><svg><use href="#check"/></svg></button>
+          <button data-lang="zh" lang="zh-CN">简体中文<svg><use href="#check"/></svg></button>
+          <button data-lang="en" lang="en">English<svg><use href="#check"/></svg></button>
+        </div>
+      </div>
+      <button id="toggle-menu" aria-label="导航菜单" data-label="Navigation menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="产品介绍" data-label="Product overview" data-scene="0">
+      <div class="scene" aria-hidden="true">
+        <div class="sky"></div>
+        <div class="stars"></div>
+        <div class="camera"><img class="moon" fetchpriority="high" alt="" src="./assets/luna.webp"></div>
+        <div class="ridge far"></div><div class="ridge near"></div>
+        <div class="water"><canvas></canvas></div>
+      </div>
+      <div class="intro">
+        <div class="slides" aria-live="polite" aria-atomic="true">
+          <div class="slide">
+            <h1>Aelunae</h1>
+            <p data-en="An AI assistant that works on your desktop.">能操作电脑的 AI 桌面助手</p>
+          </div>
+          <div class="slide" hidden>
+            <h2 data-en="Desktop control">桌面操控</h2>
+            <p data-en="Choose a window. Let Aelunae fill in the form.">选定窗口，让 Aelunae 帮你填写表单。</p>
+          </div>
+          <div class="slide" hidden>
+            <h2 data-en="Extensions">扩展工具</h2>
+            <p data-en="Search the web and turn findings into slides.">从搜索资料到制作幻灯片，都在一次对话里。</p>
+          </div>
+        </div>
+        <div class="ctas">
+          <a class="primary" href="https://github.com/JiuYue0820/Aelunae/releases/download/v0.7.0/Aelunae-Setup-0.7.0.exe"><svg><use href="#win"/></svg><span data-en="Download for Windows">下载 Windows 版</span></a>
+          <a class="secondary" href="#download-center"><span data-en="All platforms">其他平台</span><svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button class="motion" aria-label="暂停动画"><svg viewBox="0 0 24 24"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M6 4v16l13-8Z"/></svg></button>
+          <button class="chapter" aria-label="产品概览" data-label="Overview" aria-pressed="true"></button>
+          <button class="chapter" aria-label="桌面操控" data-label="Desktop control" aria-pressed="false"></button>
+          <button class="chapter" aria-label="扩展工具" data-label="Extensions" aria-pressed="false"></button>
+        </div>
+        <a class="explore" href="#features" aria-label="查看功能" data-label="Explore features"><svg><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-label="功能" data-label="Features">
+      <div class="content">
+        <div class="choices">
+          <button aria-pressed="true" data-screen="market" data-en="Extensions">扩展工具</button>
+          <button aria-pressed="false" data-screen="control" data-en="Desktop control">桌面操控</button>
+          <button aria-pressed="false" data-screen="promise" data-en="Scheduling">定时任务</button>
+          <button aria-pressed="false" data-screen="memory" data-en="Memory">记忆</button>
+        </div>
+        <div class="feature-copy" aria-live="polite">
+          <div id="market">
+            <h2 data-en="From research to slides">从资料到演示文稿</h2>
+            <p data-en="Find sources with Web Search, then ask Selenodesigner to turn your notes into a presentation in the same conversation.">用网页搜索收集资料，接着让 Selenodesigner 把笔记整理成演示文稿。整个过程都在同一个会话里。</p>
+          </div>
+          <div id="control" hidden>
+            <h2 data-en="Work in the apps you use">直接在应用里操作</h2>
+            <p data-en="Give Aelunae access to a window to read text, click buttons and fill in forms. Follow along in the control panel or stop at any time.">授权后，Aelunae 可以读取窗口内容、点击按钮、填写表单。你可以在控制面板查看进展，随时停止。</p>
+          </div>
+          <div id="promise" hidden>
+            <h2 data-en="Set a time to follow up">把约定写进日历</h2>
+            <p data-en="Ask Aelunae to remind you to review a report on Friday. Confirm the time in chat, then adjust the reminder in your calendar.">告诉 Aelunae「周五提醒我核对周报」。在对话中确认时间，之后也能在日历里调整安排。</p>
+          </div>
+          <div id="memory" hidden>
+            <h2 data-en="Pick up where you left off">下次对话，接着上次聊</h2>
+            <p data-en="Keep writing preferences and project details in your local memory library. You can review the source, edit entries or remove them.">把写作偏好和项目背景保存在本地记忆库。你可以随时查看记忆的来源，修改或删除条目。</p>
+          </div>
+        </div>
+        <button class="preview" aria-label="放大查看应用界面" data-label="Enlarge screenshot" aria-haspopup="dialog">
+          <img src="./assets/market.webp" width="1400" height="900" alt="Aelunae" loading="lazy">
+          <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="downloads content split" id="download-center">
+      <div class="lead">
+        <h2 data-en="Download Aelunae">下载 Aelunae</h2>
+        <p data-en="Crescent Test · 0.7.0">Crescent Test · 0.7.0</p>
+        <p data-en="Test build. Back up important data before upgrading.">测试版本，升级前请备份重要数据。</p>
+        <a target="_blank" rel="noopener" href="https://github.com/JiuYue0820/Aelunae/releases"><span data-en="View all releases">查看所有版本</span><svg class="external"><use href="#arrow"/></svg></a>
+      </div>
+        <div class="versions">
+          <div class="platform">
+            <h3><svg><use href="#win"/></svg>Windows</h3>
+            <p data-en="Windows 10 1809 or later · x64">Windows 10 1809 及以上 · x64</p>
+            <a class="button" aria-label="下载 Windows 安装包" data-label="Download for Windows" href="https://github.com/JiuYue0820/Aelunae/releases/download/v0.7.0/Aelunae-Setup-0.7.0.exe"><svg><use href="#download"/></svg><span data-en="Download .exe">下载 .exe</span></a>
+          </div>
+          <div class="platform">
+            <h3><svg><use href="#linux"/></svg>Linux</h3>
+            <p data-en="x86_64 · Desktop control requires X11">x86_64 · 桌面操控需要 X11</p>
+            <a class="button" aria-label="下载 Linux AppImage" data-label="Download for Linux" href="https://github.com/JiuYue0820/Aelunae/releases/download/v0.7.0/Aelunae-0.7.0-linux-x86_64.AppImage"><svg><use href="#download"/></svg><span data-en="Download AppImage">下载 AppImage</span></a>
+          </div>
+          <div class="platform unavailable">
+            <h3><svg><use href="#apple"/></svg>macOS</h3>
+            <p data-en="macOS 13 or later · Apple silicon">macOS 13 及以上 · Apple Silicon</p><span data-en="Coming later">暂未发布</span>
+          </div>
+        </div>
+
+    </section>
+    <section class="faq content split" id="faq">
+      <h2 data-en="FAQ">常见问题</h2>
+      <div>
+        <details><summary><span data-en="How do I start my first chat?">安装后，怎么开始第一次对话？</span><svg><use href="#plus"/></svg></summary>
+          <p data-en="Open Settings, select Model and add your provider. Enter the service URL and API key, choose a model, then open a new chat.">打开「设置」里的「模型」，添加你使用的模型服务，填写相应的服务地址和密钥。选择模型后，回到「新对话」就能发送消息。</p></details>
+        <details><summary><span data-en="How do I stop desktop control?">如何停止正在进行的桌面操作？</span><svg><use href="#plus"/></svg></summary>
+          <p data-en="Click Stop in the control panel or press Ctrl + Alt + Esc. Other conversations can continue.">在控制面板里点击停止，或按下 Ctrl + Alt + Esc 紧急停止当前桌面操控。其他会话可以继续运行。</p></details>
+        <details><summary><span data-en="How do I run the AppImage on Linux?">Linux 上如何运行 AppImage？</span><svg><use href="#plus"/></svg></summary>
+          <p data-en="In the file permissions, allow the AppImage to run as a program, then double-click it. Desktop control requires a local X11 session and is disabled on Wayland and XWayland.">下载后，在文件属性的权限设置中允许作为程序执行，再双击打开。桌面操控需要本地 X11 会话，Wayland 和 XWayland 下会停用这项功能。</p></details>
+        <details><summary><span data-en="How do I update Aelunae?">如何获取版本更新？</span><svg><use href="#plus"/></svg></summary>
+          <p data-en="Crescent Test checks for updates on Windows and Linux. Confirm the Windows download and installation separately. On Linux, open the download and replace your AppImage. Older editions that used the retired repository need one manual upgrade.">Crescent Test 在 Windows 和 Linux 上自动检查更新。Windows 分别确认下载和安装，Linux 点击下载后手动替换 AppImage。仍使用旧发布仓库的版本需先手动升级一次。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="content">
+    <a class="brand" href="#home"><img src="./assets/mark.svg" alt="">Aelunae</a>
+    <small>© 2026 JiuYue0820</small>
+    <a href="https://github.com/JiuYue0820/Aelunae" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/JiuYue0820/Aelunae/issues" target="_blank" rel="noopener"><span data-en="Send feedback">问题反馈</span><svg class="external"><use href="#arrow"/></svg></a>
+    <a class="up" href="#home" aria-label="回到顶部" data-label="Back to top"><svg><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-label="应用界面大图" data-label="Product screenshot">
+    <button aria-label="关闭大图" data-label="Close"><svg><use href="#close"/></svg></button>
+    <img alt="">
+  </dialog>
+</body>
+</html>

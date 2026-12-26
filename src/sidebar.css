@@ -1,0 +1,131 @@
+/* Shared sidebar controls, menus and editor. Rail layout lives in home-rail.css. */
+.sidebar-command { height: 32px; padding: 0 12px; gap: 10px; border-radius: 6px; font-size: 14px; font-weight: 400; line-height: 20px; text-align: left; }
+.sidebar-command:hover { background: var(--control-hover); opacity: 1; }
+.sidebar-command:active { background: var(--control-active); opacity: 1; }
+.sidebar-command svg { flex: none; width: 16px; height: 16px; stroke-width: 1.7; }
+.sidebar-mode-slot:empty { display: none; }
+
+.profile-avatar { display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; background: var(--control-hover); }
+.profile-avatar:empty { background: url('./assets/profile-presets/chaser-moons.png') center / cover no-repeat; }
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-name { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; flex: 1; }
+.profile-panel { position: fixed; inset: auto; margin: 0; width: min(270px, calc(100vw - 12px)); max-height: calc(100vh - 68px); overflow: auto; padding: 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel, Canvas); color: var(--text); }
+.profile-panel .sidebar-command { display: flex; align-items: center; width: 100%; }
+.profile-editor {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 7px;
+}
+.profile-editor[hidden], .profile-panel [hidden] { display: none; }
+.profile-editor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--rail-ink, var(--soft));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.profile-identity {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+}
+.profile-editor .profile-identity label { min-width: 0; }
+.profile-identity .profile-avatar {
+  width: 36px;
+  height: 36px;
+  margin-top: 23px;
+  flex-shrink: 0;
+}
+.profile-editor .profile-field-label { overflow-wrap: anywhere; }
+.profile-editor input[name="name"], .profile-editor textarea[name="description"] {
+  appearance: none;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 7px;
+  background: var(--field, var(--control-hover));
+  color: var(--rail-ink, var(--text));
+  font: 400 13px/20px var(--font-ui, inherit);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.profile-editor input[name="name"] { overflow: hidden; text-overflow: ellipsis; }
+.profile-editor textarea[name="description"] {
+  min-height: 88px;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.profile-editor input[name="name"]::placeholder { color: var(--muted); opacity: 1; }
+.profile-editor input[name="name"]:hover, .profile-editor textarea[name="description"]:hover {
+  border-color: var(--line-strong, var(--muted));
+}
+.profile-editor input[name="name"]:focus-visible, .profile-editor textarea[name="description"]:focus-visible {
+  border-color: var(--nav-focus, var(--accent, Highlight));
+  outline: 2px solid var(--nav-focus, var(--accent, Highlight));
+  outline-offset: 2px;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--nav-focus, var(--accent, #808080)) 19%, transparent);
+}
+.profile-editor .profile-field-count {
+  justify-self: end;
+  color: var(--rail-muted, var(--muted));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.profile-editor > small { color: var(--rail-muted, var(--muted)); font-size: 11px; line-height: 17px; overflow-wrap: anywhere; }
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.profile-actions .command { min-width: 64px; justify-content: center; padding-inline: 10px; }
+@media (max-width: 320px) {
+  .profile-identity { grid-template-columns: minmax(0, 1fr); }
+  .profile-identity .profile-avatar { grid-row: 1; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-editor input[name="name"], .profile-editor textarea[name="description"] { transition: none; }
+}
+@media (forced-colors: active) {
+  .profile-editor input[name="name"], .profile-editor textarea[name="description"] { border: 1px solid CanvasText; }
+  .profile-editor input[name="name"]:focus-visible, .profile-editor textarea[name="description"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Field;
+    color: FieldText;
+    box-shadow: none;
+  }
+}
+
+#sessionList { scrollbar-width: thin; scrollbar-color: var(--control-active) transparent; }
+.session-leading:empty { display: none; }
+.session-title { min-width: 0; }
+.session-actions .icon-btn { width: 22px; height: 24px; border-radius: 4px; }
+.session-actions .icon-btn > svg { width: 14px; height: 14px; }
+.session-actions .icon-btn:hover { background: var(--control-active); }
+.session-empty { margin: 7px 12px; color: var(--muted); font-size: 12px; line-height: 20px; }
+.sidebar-more-menu { border-radius: 8px; }
+.sidebar-more-menu button { height: 32px; min-height: 32px; padding: 0 10px; gap: 10px; font-weight: 400; }
+.sidebar-more-menu button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-new:focus-visible, .sidebar-command:focus-visible, .session-open:focus-visible, .group-label:focus-visible, .session-section-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .session-section-toggle svg, .session-actions { transition: none; }
+}
+
+#drawer :is(.sidebar-new, .sidebar-command, .session-open, .session-actions .icon-btn,
+  .group-label, .session-section-toggle, .sidebar-more-menu button, .sidebar-mode-slot button):focus-visible {
+  outline: 2px solid var(--nav-focus, Highlight);
+  outline-offset: -2px;
+}

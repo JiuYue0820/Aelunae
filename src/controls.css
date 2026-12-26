@@ -1,0 +1,189 @@
+/* ---------------------------------------------------------------------------
+   Control kit.
+
+   Everything a person can type into, drag, toggle or pick is drawn here, so no
+   OS-rendered widget ever shows through: text fields, number steppers, search
+   boxes, text areas, ranges, checkboxes, radios, switches and menus.
+
+   Neutral fills define fields. Focus gets a clear outline; it is not part
+   of a field's resting frame.
+--------------------------------------------------------------------------- */
+
+/* Fields ------------------------------------------------------------------ */
+.settings-content :is(textarea, input:not([type=checkbox], [type=radio], [type=range], [type=file], [data-field-shell]), select:not(.select-control select)),
+.textbox-input, .ui-field, dialog .field :is(input, textarea), #memoryContent {
+  appearance: none;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--field-fill, var(--field));
+  color: var(--text);
+  font: var(--font-weight-ui) 14px/20px var(--font-ui);
+  transition: background-color var(--dur-1) var(--ease-std);
+}
+.settings-content :is(textarea, input:not([type=checkbox], [type=radio], [type=range], [type=file], [data-field-shell]), select:not(.select-control select)):not(:disabled):is(:hover, :focus),
+:is(.textbox-input, .ui-field, dialog .field :is(input, textarea), #memoryContent):not(:disabled):is(:hover, :focus) { --field-fill: var(--field-hover); }
+.settings-content :is(textarea, input:not([type=checkbox], [type=radio], [type=range], [type=file], [data-field-shell]), select:not(.select-control select)):focus-visible,
+:is(.textbox-input, .ui-field, dialog .field :is(input, textarea), #memoryContent):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* Filled search shells paint the interaction state, not the input or icon. */
+:is(.archive-search, .computer-window-search, .extension-settings-search, .select-search, .sidebar-search, .skills-search, .ui-plugin-search):is(:hover, :focus-within) {
+  background-color: var(--field-hover);
+}
+/* Standalone editors and dialog inputs outside settings forms. */
+.light :is(.agent-request textarea, .hub-form input:not([type=checkbox], [type=radio], [type=range], [type=file]),
+  .hub-form textarea, .hub-card input, .subagent-setting input[type=number],
+  .ui-plugin-name-input, .ui-plugin-editor-fields input):not(:disabled):is(:hover, :focus) {
+  background-color: var(--field-hover);
+}
+/* Task composers keep their existing geometry and focus the whole field shell. */
+.light :is(.skill-creation-field, .character-task-composer):has(> textarea:not(:disabled):is(:hover, :focus)) {
+  background-color: var(--field-hover);
+}
+:is(.skill-creation-field, .character-task-composer):has(> textarea:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.select-search input, .select-menu input[type="search"] { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; padding: 8px 0 !important; min-height: 0 !important; }
+.settings-content input::placeholder,
+.settings-content textarea::placeholder,
+.textbox-input::placeholder { color: var(--muted); }
+.settings-content input[type="number"] { font-variant-numeric: tabular-nums; }
+.settings-content input[type="number"]::-webkit-inner-spin-button,
+.settings-content input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.settings-content input[type="search"]::-webkit-search-cancel-button { appearance: none; }
+
+/* Native file pickers never render: callers use a button that opens the
+   operating system dialog through the main process instead. */
+input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Range — a filled gradient rail with a knob that lifts on hover. ---------- */
+.settings-content input[type="range"],
+.ui-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  --range-progress: 0%;
+}
+.settings-content input[type="range"]::-webkit-slider-runnable-track,
+.ui-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  /* Both the empty rail and the filled amount stay legible at either extreme. */
+  background: linear-gradient(var(--range-fill), var(--range-fill)) left center / var(--range-progress, 0%) 100% no-repeat, var(--range-track);
+  box-shadow: none;
+  transition: background-size .12s linear;
+}
+.settings-content input[type="range"]::-webkit-slider-thumb,
+.ui-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 2px solid var(--range-edge);
+  border-radius: 50%;
+  background: var(--range-knob);
+  box-shadow: 0 0 0 1px var(--range-track);
+  transition: transform .14s var(--ease-out), box-shadow .14s var(--ease-out);
+}
+.settings-content input[type="range"]:hover::-webkit-slider-thumb,
+.ui-range:hover::-webkit-slider-thumb { transform: scale(1.12); box-shadow: 0 1px 3px rgb(0 0 0 / .4), 0 0 0 5px var(--control-active); }
+.settings-content input[type="range"]:active::-webkit-slider-thumb,
+.ui-range:active::-webkit-slider-thumb { transform: scale(1.04); box-shadow: 0 1px 3px rgb(0 0 0 / .4), 0 0 0 7px var(--control-active); }
+.settings-content input[type="range"]:focus-visible, .ui-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+
+/* The older settings range rule painted a flat rail; keep this kit's rail
+   but preserve the compact row geometry the settings surface relies on. */
+.range-setting input[type="range"] { height: 20px; align-self: center; }
+
+/* Switch — a track and knob drawn from a real checkbox. -------------------- */
+.switch i {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--control-active);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
+  transition: background .2s var(--ease-std), box-shadow .2s var(--ease-std);
+}
+.switch i::after {
+  top: 3px; left: 3px;
+  width: 16px; height: 16px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .35), 0 0 0 .5px rgb(0 0 0 / .08);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), width .16s var(--ease-out);
+}
+.switch:active i::after { width: 19px; }
+.switch input:checked + i { background: var(--settings-toggle, var(--accent-solid)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); }
+.switch input:checked + i::after { background: var(--on-brand); transform: translateX(16px); }
+.switch:active input:checked + i::after { transform: translateX(13px); }
+.switch:hover i { background: color-mix(in srgb, var(--control-active) 60%, var(--line-strong)); }
+.switch input:checked:hover + i { background: color-mix(in srgb, var(--settings-toggle, var(--accent-solid)) 88%, #ffffff); }
+
+/* Menus ------------------------------------------------------------------- */
+.select-menu {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: var(--menu-shadow), 0 12px 40px rgb(0 0 0 / .22);
+}
+.popover, .approval-menu, .ui-menu {
+  border-radius: 12px;
+  box-shadow: var(--menu-shadow), 0 12px 40px rgb(0 0 0 / .2);
+}
+.popover button, .ui-menu button { transition: background .12s var(--ease-std), color .12s var(--ease-std); }
+
+/* Settings section typography and spacing. --------------------------------- */
+.settings-section > header { gap: 9px; }
+.settings-section > header strong { font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+
+/* Composer text field ----------------------------------------------------- */
+.composer textarea {
+  font-family: var(--composer-font, var(--font-ui));
+  font-size: var(--composer-size, 14px);
+}
+.composer textarea::selection,
+.settings-content ::selection { background: color-mix(in srgb, var(--text) 22%, transparent); }
+:is(.app.light, body.light) ::selection {
+  color: var(--text);
+  background-color: color-mix(in srgb, var(--surface) 82%, var(--text));
+}
+
+/* ---------------------------------------------------------------------------
+   Icon optics.
+
+   One stroke weight across every glyph, and a fixed size ladder so icons line
+   up optically with the text beside them. Lucide's inline stroke attribute is
+   overridden here, which is what removes the heavy/light mix between the stock
+   fallbacks and the redrawn set.
+--------------------------------------------------------------------------- */
+svg { stroke-width: var(--icon-stroke, 1.65); }
+.icon-btn svg { width: var(--icon-row); height: var(--icon-row); }
+.icon-btn:hover svg { stroke-width: 1.75; }
+.window-actions .close svg { stroke-width: 1.6; }
+.settings-nav .settings-tab svg { width: var(--icon-row); height: var(--icon-row); stroke-width: var(--icon-stroke); }
+.sidebar-command svg, #newSession svg, #settingsBtn svg { width: var(--icon-row); height: var(--icon-row); stroke-width: var(--icon-stroke); }
+.session-leading svg { width: var(--icon-dense); height: var(--icon-dense); stroke-width: var(--icon-stroke); }
+.message-actions .icon-btn svg, .response-block summary > svg:first-child { width: var(--icon-dense); height: var(--icon-dense); }
+.response-block summary > svg:last-child,
+.markdown-code-header .icon-btn svg { width: 13px; height: 13px; stroke-width: 1.8; }
+.approval-control svg, .skills-command svg, .capture-button svg { width: 15px; height: 15px; stroke-width: var(--icon-stroke); }
+.select-chevron svg { width: 14px; height: 14px; stroke-width: 1.8; }
+
+
+
+/* Keep the press response while hover colours fade back to the live surface. */
+.command, .settings-action, .editor-dock-button, .context-compact {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 80ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .command, .settings-action, .editor-dock-button, .context-compact { transition: none; }
+}

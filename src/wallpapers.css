@@ -1,0 +1,89 @@
+#wallpaperLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+/* One continuous mat wraps the content card. Its fill follows the drawer so
+   the sidebar, gutters and notches never form a separate-opacity seam. */
+#wallpaperMat { position: absolute; inset: 0; pointer-events: none; z-index: 0; display: none; background: color-mix(in srgb, var(--titlebar) var(--sidebar-opacity, 100%), transparent); }
+#app.has-wallpaper #wallpaperMat { display: block; }
+/* Renderer alpha variables are solid-fill percentages: 0% clear, 100% opaque.
+   These rules only apply while a wallpaper element is present. */
+#app.has-wallpaper .drawer { background: transparent; }
+#app.has-wallpaper .main-pane { background: color-mix(in srgb, var(--bg) var(--home-pane-alpha, 0%), transparent); }
+/* Keep the nested panel chrome clear so its shared alpha is composited once,
+   rather than stacking opaque fills into a pale overlay. */
+#app.has-wallpaper .work-panel {
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--workspace-bg) var(--home-pane-alpha, 0%), transparent);
+}
+#app.has-wallpaper .work-panel > :is(.work-header, .work-content, #workspaceChatHost),
+#app.has-wallpaper .work-panel :is(.work-topbar, .work-browser-stage, .work-terminal-toolbar) { background: transparent; }
+/* The composer uses one alpha-controlled glass layer above its transparent
+   base. Cover both the home composer and the composer docked in the workspace. */
+#app.has-wallpaper :is(.main-pane, #workspaceChatHost) .composer { background: transparent; }
+#app.has-wallpaper :is(.main-pane, #workspaceChatHost) .composer::before { display: none; }
+#app.has-wallpaper :is(.main-pane, #workspaceChatHost) .composer::after {
+  border: 0;
+  box-shadow: none;
+  background: color-mix(in srgb, light-dark(rgb(244 244 245), rgb(36 36 37)) var(--composer-glass-alpha, 0%), transparent);
+}
+#app:not(.has-wallpaper) :is(.main-pane, #workspaceChatHost) .composer::after {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#app.has-wallpaper :is(.main-pane, #workspaceChatHost) .composer:focus-within::after {
+  background: color-mix(in srgb, light-dark(rgb(244 244 245), rgb(36 36 37)) var(--composer-glass-alpha, 0%), transparent);
+}
+.wallpaper-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--wallpaper-x,50%) var(--wallpaper-y,50%); border: 0; filter: blur(var(--wallpaper-blur,0px)) brightness(var(--wallpaper-brightness,70%)); pointer-events: none; }
+[data-fit=contain] > .wallpaper-media { object-fit: contain; }
+[data-fit=fill] > .wallpaper-media { object-fit: fill; }
+.wallpaper-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.wallpaper-toolbar h4 { font-size: 17px; font-weight: 500; margin: 0; }
+.wallpaper-kinds { display: flex; padding: 3px; border: 0; border-radius: var(--radius-sm); background: var(--field); box-shadow: var(--control-shadow); }
+.wallpaper-kinds .icon-btn { border-radius: var(--radius-xs); }
+.wallpaper-kinds [aria-pressed=true] { background: var(--brand-soft); color: var(--brand); }
+.wallpaper-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: stretch; }
+.wallpaper-tile { display: flex; flex-direction: column; min-width: 0; aspect-ratio: 4/3; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--field); }
+.wallpaper-tile.selected,.wallpaper-tile[aria-pressed=true] { outline: 2px solid var(--brand); outline-offset: 2px; }
+.wallpaper-thumbnail { display: grid; place-items: center; width: 100%; height: calc(100% - 36px); min-height: 0; overflow: hidden; color: var(--muted); }
+.wallpaper-tile-footer { display: flex; align-items: center; padding: 0 4px 0 10px; min-height: 36px; background: var(--surface); }
+.wallpaper-tile-footer > span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.wallpaper-tile-footer .icon-btn { width: 26px; height: 30px; }.wallpaper-tile-footer svg { width: 14px; height: 14px; }
+.plain-wallpaper,.add-wallpaper { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); }
+.plain-wallpaper span { font-size: 12px; }.add-wallpaper { border-style: dashed; }.add-wallpaper svg { width: 24px; height: 24px; }
+.wallpaper-appearance { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 18px; }
+.wallpaper-appearance h4 { font-weight: 500; margin: 0 0 16px; }.wallpaper-appearance .mode-row { max-width: 250px; }
+.wallpaper-editor-top { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 24px; align-items: start; }
+.wallpaper-preview { display: grid; place-items: center; width: 100%; aspect-ratio: 16/10; overflow: hidden; background: var(--field); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--muted); margin-bottom: 8px; }
+.wallpaper-preview > svg { width: 32px; height: 32px; }.wallpaper-editor-top .field:first-child { margin-top: 0; }
+.wallpaper-editor-top .field { margin: 0 0 12px; gap: 5px; }.wallpaper-editor-top input { padding: 7px 10px; }
+.wallpaper-adjustments .setting-row { padding: 12px 0; }.wallpaper-adjustments .range-setting { grid-template-columns: minmax(0,1fr) minmax(70px,45%) 48px; }
+#wallpaperForm > .form-actions { position: sticky; bottom: -28px; background: var(--surface); padding: 12px 0; border-top: 1px solid var(--line); z-index: 2; }
+@media (max-width: 760px) { .wallpaper-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.wallpaper-editor-top { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 540px) { .wallpaper-toolbar { flex-wrap: wrap; gap: 12px; }.wallpaper-grid { gap: 10px; }.wallpaper-tile { aspect-ratio: 1; }.wallpaper-tile-footer { padding-left: 5px; }.wallpaper-tile-footer .icon-btn { width: 22px; } }
+
+/* Blur only static image wallpapers. Motion mode is not a transparency
+   preference; lite mode should not silently disable the requested material. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #app.has-wallpaper.sidebar-frosted[data-wallpaper-kind="image"] #wallpaperMat {
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+  #app.has-wallpaper[data-wallpaper-kind="image"] .main-pane,
+  #app.has-wallpaper[data-wallpaper-kind="image"] .work-panel {
+    -webkit-backdrop-filter: blur(8px) saturate(115%);
+    backdrop-filter: blur(8px) saturate(115%);
+  }
+  #app.has-wallpaper[data-wallpaper-kind="image"] :is(.main-pane, #workspaceChatHost) .composer::after {
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #app.has-wallpaper.sidebar-frosted[data-wallpaper-kind="image"] #wallpaperMat,
+  #app.has-wallpaper[data-wallpaper-kind="image"] .main-pane,
+  #app.has-wallpaper[data-wallpaper-kind="image"] .work-panel,
+  #app.has-wallpaper[data-wallpaper-kind="image"] :is(.main-pane, #workspaceChatHost) .composer::after {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,64 @@
+/* Astryx keeps its own component styles. Revert the renderer's unlayered
+   native-control reset inside islands so the published CSS can do its work. */
+.astryx-surface :where(.xds-button, .xds-badge, .xds-kbd, .xds-status-dot, .xds-card, svg) { all: revert-layer; }
+.astryx-surface { color: var(--text); font-family: var(--font-ui); }
+.light .astryx-surface {
+  --color-overlay-hover: var(--control-hover);
+  --color-overlay-pressed: var(--control-active);
+}
+.astryx-control { display: inline-flex; align-items: center; flex: none; }
+.astryx-surface .xds-button { font-family: var(--font-ui); font-size: 13px; line-height: 20px; cursor: pointer; }
+.astryx-surface .xds-button:disabled { cursor: default; }
+.astryx-surface .xds-button svg { width: 16px; height: 16px; flex: none; }
+.astryx-surface .xds-button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.astryx-surface .xds-badge { font-family: var(--font-ui); font-size: 11px; line-height: 18px; }
+.astryx-surface .xds-kbd { font-family: var(--font-ui); font-size: 11px; }
+.home-actions { order: 4; width: min(760px,100%); margin-top: 0; }
+.has-messages .home-actions, #workspaceChatHost .home-actions { display: none; }
+.home-actions-body { display: grid; gap: 20px; }
+.home-shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.astryx-surface .home-shortcut { min-height: 32px; height: auto; gap: 8px; padding: 7px 11px; color: var(--soft); background: var(--control-hover); border: 0; border-radius: 8px; box-shadow: none; transition: background-color var(--dur-1), color var(--dur-1); }
+.astryx-surface .home-shortcut:hover { background: var(--control-active); color: var(--text); }
+.astryx-surface .home-shortcut:active { background: color-mix(in srgb, var(--control-active), var(--text) 12%); }
+.light .astryx-surface .home-shortcut:active { background: color-mix(in srgb, var(--control-active), var(--text) 4%); }
+.home-shortcut-copy { display: inline-flex; gap: 5px; align-items: center; }
+.home-shortcut-copy strong { font-size: 12px; font-weight: 400; }
+.home-shortcut-copy small, .home-shortcut .home-shortcut-copy + svg { display: none; }
+.home-composer-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; margin: 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+.home-shortcut-keys { display: inline-flex; align-items: center; gap: 6px; padding-left: 18px; border-left: 1px solid var(--line); }
+/* Space the two key groups apart so "Shift" and its second arrow never read
+   as one glyph: Enter 发送 · Shift+Enter 换行. */
+.home-shortcut-keys > .xds-kbd + span + .xds-kbd { margin-left: 10px; }
+.astryx-surface .home-shortcut-keys .xds-kbd { min-height: 18px; padding: 0 5px; border-radius: 4px; color: var(--soft); font-size: 10.5px; line-height: 16px; }
+.astryx-surface .home-shortcut-keys .xds-kbd kbd { font-family: var(--font-code); font-size: 10.5px; }
+/* Match the reference's compact type and neutral, low-noise transcript. */
+.message.assistant { color: var(--text); font-size: 16px; line-height: 1.75; }
+.message.assistant .message-text, .message.assistant .markdown-body { font-family: var(--font-ui); font-size: 16px; line-height: 1.75; font-weight: 400; }
+.message.assistant .markdown-body p { margin-block: 0 14px; }
+.message.assistant .markdown-body strong { font-weight: 600; }
+.message.assistant header { color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 12px; }
+.result-artifact, .change-summary { border: 0; background: var(--field); border-radius: var(--radius-lg); box-shadow: none; }
+.change-summary > .change-file-list { background: transparent; }
+.change-summary strong, .result-artifact strong { font-weight: 500; }
+.result-artifact-actions { display: flex; gap: 4px; flex: none; }
+.result-artifact-actions .command, .change-detail-actions .command { white-space: nowrap; }
+.change-detail-actions { gap: 6px; }
+.change-summary .diff-preview-note { margin-top: 8px; color: var(--muted); font: 11px/1.45 var(--font-ui); }
+.response-status .thinking-label { background: none; color: var(--soft); animation: none; }
+.response-status .thinking-label.flip, .response-status .thinking-label.slide-in { animation: status-slide 180ms var(--ease-out); }
+.response-status time { margin-left: 2px; color: var(--muted); font-size: 11px; }
+.turn-process > summary { width: 100%; gap: 8px; }
+.turn-process > summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.turn-process.is-live > summary .process-count { color: var(--soft); }
+.turn-process-body { padding-left: 16px; }
+@container (max-width: 500px) {
+  .home-shortcuts { gap: 6px; }
+  .home-composer-hint > span:first-child { display: none; }
+  .astryx-surface .home-shortcut { padding-inline: 9px; }
+}
+@media (max-height: 700px) { .home-actions-body { gap: 10px; }.home-composer-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .response-status .thinking-label, .response-status .thinking-label.flip,
+  .response-status .thinking-label.slide-in, .turn-process,
+  .is-running > summary .tool-state svg { animation: none !important; transition: none !important; }
+}

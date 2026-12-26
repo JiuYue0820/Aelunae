@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Twin moons, drawn from the original Chaser avatar. -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #35373e; }
+      g { fill: #e3e4e9; }
+      svg > circle { fill: #26272d; }
+      svg > path { fill: #9396a2; }
+    }
+  </style>
+  <rect width="160" height="160" fill="#d9d9d9"/>
+  <g fill="#393939">
+    <path d="M75 31.6A40 40 0 1 0 105 86A29 29 0 1 1 75 31.6Z"/>
+    <circle cx="118" cy="48" r="4.5"/>
+  </g>
+  <circle cx="101" cy="97" r="27" fill="#f6f6f6"/>
+  <path d="M101 70a27 27 0 0 0 0 54Z" fill="#838383"/>
+</svg>

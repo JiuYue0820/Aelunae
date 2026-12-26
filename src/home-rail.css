@@ -1,0 +1,202 @@
+/* One reading column for shortcuts, unfiled conversations and project folders. */
+.app :is(#drawer .drawer-inner, #sidebarProfileMenu) {
+  --rail-ink: var(--text);
+  --rail-muted: light-dark(#626367, #aeafb2);
+  --rail-line: var(--line);
+  --rail-hover: var(--control-hover);
+  --rail-current: var(--control-active);
+  --rail-inset: 10px;
+  color: var(--rail-ink);
+}
+/* Let the illustration continue under the transparent resize gutter. */
+#drawer.open { overflow: clip; overflow-clip-margin: var(--sidebar-gutter); }
+#drawer .drawer-inner { padding: 0 10px 8px 12px; letter-spacing: 0; }
+#drawer .sidebar-head { margin-top: var(--rail-top, 47px); padding: 0; }
+#drawer .sidebar-head-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) fit-content(48%);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+#drawer #newSession,
+#drawer :is(:where(.sidebar-shortcuts) > .sidebar-command, .sidebar-search, .group-label, .session-open) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  height: 35px;
+  padding: 0 var(--rail-inset);
+  margin: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rail-ink);
+  font: 500 13px/20px var(--font-ui);
+  text-align: start;
+}
+#drawer #newSession { font-weight: 600; }
+#drawer #newSession span, #drawer #sidebarMode .mode-word,
+#drawer .sidebar-shortcuts button > span:last-child {
+  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#drawer .sidebar-mode-slot { min-width: 0; }
+#drawer #sidebarMode {
+  width: 100%; min-width: 0; height: 29px; padding: 0 8px; gap: 4px;
+  color: var(--rail-muted); background: transparent; border-radius: 7px;
+  font: 600 12px/18px var(--font-ui);
+}
+#drawer #sidebarMode .mode-word { max-width: none; font: inherit; }
+#drawer #sidebarMode > svg { width: 12px; height: 12px; flex: none; }
+#drawer #sidebarMode:disabled > svg { display: none; }
+#drawer #newSession:enabled:hover, #drawer #sidebarMode:enabled:hover,
+#drawer #sidebarMode[aria-expanded=true] { background: var(--rail-hover); }
+#drawer .sidebar-shortcuts { gap: 0; margin: 0 0 10px; padding: 0; }
+#drawer .sidebar-shortcuts::after {
+  content: ''; display: block; height: 1px; margin: 11px var(--rail-inset) 0;
+  background: var(--rail-line);
+}
+#drawer .rail-glyph, #drawer #sidebarMarketplace .extension-art,
+#app #sidebarMarketplace .extension-art > svg.rail-glyph {
+  width: 18px; height: 18px; flex: none; color: var(--rail-muted);
+}
+#drawer #sidebarSearch kbd {
+  margin-inline-start: auto; white-space: nowrap;
+  color: var(--rail-muted); font: 500 11px/17px var(--font-ui);
+}
+#drawer .sidebar-search:focus-within { background: var(--rail-hover); outline: 1px solid var(--nav-focus); outline-offset: -1px; }
+#drawer .sidebar-search input { min-width: 0; flex: 1; font: inherit; color: inherit; padding: 0; }
+#drawer #sidebarSearchClose { width: 22px; height: 24px; flex: none; }
+#drawer #sidebarSearchClose > svg { width: 14px; height: 14px; }
+#drawer .rail-zh-prefix:not(:lang(zh)) { display: none; }
+
+/* Art occupies only unused list space. Extra conversations take precedence. */
+#drawer #sessionList { flex: 0 1 auto; overflow-x: hidden; }
+#drawer .rail-sky {
+  position: relative; flex: 1 0 0; min-height: 0; container-type: size;
+  margin-inline: -12px -10px; pointer-events: none;
+}
+#drawer .rail-sky::before {
+  content: ''; position: absolute; inset: 0 calc(-1 * var(--sidebar-gutter)) -10px 0;
+  background: url('assets/home/moon-lake.svg') center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent, black min(60%, 72px));
+  opacity: .68;
+}
+@container (max-height: 90px) {
+  #drawer .rail-sky::before { display: none; }
+}
+.light #drawer .rail-sky::before { opacity: .52; }
+#app.has-wallpaper .rail-sky::before, #drawer:has(#sessionList[hidden]) .rail-sky { display: none; }
+#drawer .session-section + .session-section { margin-top: 12px; }
+#drawer .session-section-toggle {
+  width: 100%; height: 28px; margin: 0 0 2px;
+  padding: 0 var(--rail-inset); border-radius: 7px; gap: 6px;
+  color: var(--rail-muted); font: 500 12px/18px var(--font-ui);
+  letter-spacing: 0; background: transparent;
+}
+#drawer .session-section-toggle span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#drawer .session-section-toggle svg { flex: none; opacity: .72; }
+#drawer .session-group + .session-group { margin-top: 3px; }
+#drawer .group-label { height: 32px; gap: 8px; }
+#drawer .group-label small { margin-inline-start: auto; font: 500 11px var(--font-ui); color: var(--rail-muted); }
+#drawer .group-label[aria-expanded=false] .rail-glyph { opacity: .7; }
+#drawer .group-label:is(:hover,:focus-visible) small { display: none; }
+#drawer .group-label:is(:hover,:focus-visible)::after {
+  content: ''; flex: none; width: 6px; height: 6px; margin-inline: auto 3px;
+  border-inline-end: 1.5px solid var(--rail-muted); border-bottom: 1.5px solid var(--rail-muted);
+  transform: rotate(45deg);
+}
+#drawer .group-label[aria-expanded=false]::after { transform: rotate(-45deg); }
+#drawer .session-row, #drawer .session-row.current { height: 32px; border-radius: 8px; background: transparent; }
+#drawer .session-row .session-open { height: 32px; gap: 8px; font-weight: 400; }
+#drawer .session-leading { width: 16px; height: 16px; flex: none; color: var(--rail-muted); }
+#drawer .session-title { padding: 0; font: inherit; color: inherit; }
+#drawer .session-tree .session-open { margin-inline-start: 26px; padding-inline-start: 10px; }
+#drawer .session-tree .session-row::before {
+  content: ''; position: absolute; inset: 0 auto 0 17px; width: 1px; background: var(--rail-line); pointer-events: none;
+}
+#drawer .session-tree .session-row:last-child::before { bottom: 50%; }
+#drawer .session-row:is(:hover,:focus-within,.menu-open) .session-open { padding-inline-end: 76px; }
+#drawer .session-empty { color: var(--rail-muted); margin: 10px var(--rail-inset); }
+#drawer :is(.group-label,.session-section-toggle,.sidebar-command):is(:hover,:focus-visible),
+#drawer .session-row:is(:hover,:focus-within,.menu-open) .session-open { background: var(--rail-hover); }
+#drawer .session-row .session-open[aria-current=page],
+#drawer .sidebar-command[aria-current=page],
+#app:has(#sidebarChannels[aria-current=page]) #sidebarProfile {
+  background: var(--rail-current); color: var(--rail-ink);
+}
+#drawer .session-open[aria-current=page] .session-title { font-weight: 500; }
+#drawer .session-tree .session-open[aria-current=page]::before {
+  content: ''; position: absolute; inset-inline-start: 16px;
+  width: 2px; height: 14px; border-radius: 2px; background: var(--rail-muted);
+}
+
+/* Keep profile and overflow as separate actions inside one shared hover target. */
+#drawer .drawer-inner > #sidebarMore { display: none; }
+#drawer .sidebar-footer { display: block; padding: 0; border: 0; height: 46px; }
+#drawer .sidebar-profile-actions {
+  display: flex; align-items: center; width: 100%; height: 46px; padding: 0 4px 0 8px;
+  border-radius: 9px; transition: background-color .16s ease;
+}
+#drawer .sidebar-profile-actions:hover,
+#drawer .sidebar-profile-actions:has(> [aria-expanded=true]) { background: var(--rail-hover); }
+#drawer #sidebarProfile {
+  position: relative; flex: 1 1 auto; min-width: 0; width: auto; height: 46px; padding: 0; gap: 9px;
+  border-radius: 0; color: var(--rail-ink); font: 600 15px/20px var(--font-ui);
+}
+#drawer #sidebarProfile:hover, #drawer #sidebarProfile:focus-visible,
+#drawer #sidebarMore:hover, #drawer #sidebarMore:focus-visible { background: transparent; }
+#drawer #sidebarProfile .profile-avatar { width: 30px; height: 30px; flex: none; }
+#drawer #sidebarMore { flex: 0 0 34px; width: 34px; justify-content: center; padding: 0; height: 34px; border-radius: 7px; }
+#drawer #sidebarMore > svg { width: 18px; height: 18px; flex: none; color: var(--rail-muted); }
+#app:has(#sidebarChannels[data-attention=true]) #sidebarProfile::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 31px;
+  width: 7px;
+  height: 7px;
+  background: var(--approval);
+  border-radius: 50%;
+}
+/* Shared glass-menus.css supplies the blur and reduced-transparency fallback. */
+#sidebarProfileMenu, #sidebarMoreMenu {
+  max-height: calc(100vh - 72px);
+  border-radius: 12px;
+  box-shadow: var(--menu-shadow);
+  overscroll-behavior: contain;
+}
+#sidebarProfileMenu:popover-open, #sidebarMoreMenu:popover-open { animation: sidebar-popup-enter .15s var(--ease); }
+#sidebarProfileMenu[data-placement="top"]:popover-open, #sidebarMoreMenu[data-placement="top"]:popover-open { animation-name: sidebar-popup-enter-up; }
+#sidebarProfileMenu[data-placement="top"], #sidebarMoreMenu[data-placement="top"] { transform-origin: bottom left; }
+#sidebarMoreMenu[data-placement="top"][data-align="end"] { transform-origin: bottom right; }
+#sidebarProfileMenu[data-placement="bottom"][data-align="end"],
+#sidebarMoreMenu[data-placement="bottom"][data-align="end"] { transform-origin: top right; }
+@keyframes sidebar-popup-enter {
+  from { opacity: 0; transform: translateY(4px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sidebar-popup-enter-up {
+  from { opacity: 0; transform: translateY(-4px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+#sidebarProfileMenu .sidebar-command, #sidebarMoreMenu button {
+  margin: 0;
+  height: 35px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font: 500 14px/20px var(--font-ui);
+  color: var(--rail-ink);
+}
+#sidebarProfileMenu .sidebar-command > svg, #sidebarMoreMenu button > svg { color: var(--rail-muted); }
+#sidebarProfileMenu .sidebar-command:hover, #sidebarMoreMenu button:hover { background: var(--rail-hover); }
+
+
+@container (max-width: 189px) {
+  #drawer #sidebarSearch kbd { display: none; }
+}
+@media (forced-colors: active) {
+  #drawer .rail-sky::before { display:none; }
+  #drawer :is(.session-open,.sidebar-command)[aria-current=page] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 166" fill="none">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9c92cf" stop-opacity=".15"/><stop offset="1" stop-color="#9389bc" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="crescent">
+      <circle cx="467" cy="45" r="18" fill="white"/><circle cx="474" cy="38" r="18" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="467" cy="45" r="18" fill="#c7bce8" mask="url(#crescent)"/>
+  <g stroke="#a297c7" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+    <path opacity=".38" d="M0 68l36 9 31-6 16 4 19-3 74 25 57-20 16 3 21-5 17 5 56-23 18 11 8-2 49 27 31-4 17 9 40-13 60-13 74 8"/>
+    <path opacity=".65" fill="url(#fade)" d="M0 89l49-6 26 8 29-3 28 6 31-1 10 5 21 1 85-16 22 9 18-3 49 13 34-6 42 10 37-4 42 10 117-22v76H0Z" stroke="none"/>
+    <path opacity=".8" d="M0 89l49-6 26 8 29-3 28 6 31-1 10 5 21 1 85-16 22 9 18-3 49 13 34-6 42 10"/>
+    <path d="M640 46l-32 5-25 15-21 2-29 19-25 2-17 9-24 1-38 11-49 2m260-36-22 6-26 1-37 14-13 1-27 11-50 1M0 52l52 17 34 18 17 1 36 15 61 12 92 1m-292-26 44 7 51 14 64 7"/>
+    <path opacity=".46" d="M194 125h114m-53 6h69m-10-11h64m43 9h73m-139 9h68m-38 6h17m57-24h93m-511 8h74m-42 8h95m350-7h65m-107 12h21"/>
+  </g>
+</svg>

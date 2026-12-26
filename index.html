@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN" class="booting">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; img-src 'self' file: data: blob:; media-src 'self' file: data: blob:; font-src 'self' file: data:; worker-src 'self' file: blob:; connect-src 'self' file: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' file:; frame-src https: file: blob: data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Aelunae</title>
+  <link rel="icon" type="image/png" href="src/assets/app-icon.png">
+
+  <link rel="stylesheet" href="src/boot.css">
+  <link rel="stylesheet" href="src/brand.css">
+</head>
+<body>
+<section id="bootSkeleton" aria-label="Aelunae 启动界面">
+  <header class="boot-titlebar"><span class="boot-brand brand-word brand-wordmark" translate="no">Aelunae</span><div class="boot-window-actions">
+    <button type="button" data-boot-action="minimize" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <button type="button" data-boot-action="maximize" aria-label="最大化或还原"><svg data-maximize-glyph viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx=".5"/></svg><svg data-restore-glyph viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V3.5A.5.5 0 0 1 5.5 3h7a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5H11M3 6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z"/></svg></button>
+    <button type="button" data-boot-action="close" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.25 4.25 7.5 7.5m0-7.5-7.5 7.5"/></svg></button>
+  </div></header>
+  <div class="boot-rail" aria-hidden="true"><div class="bar head"></div><div class="bar"></div><div class="bar short"></div><div class="bar"></div><div class="bar short"></div></div>
+  <div class="boot-main"><div class="bar hero" aria-hidden="true"></div><div class="bar sub" aria-hidden="true"></div><div class="bar boot-composer" aria-hidden="true"></div>
+    <p id="bootStatus" role="status">正在启动 Aelunae…</p><p id="bootError" role="alert" hidden></p>
+  </div>
+</section>
+<div class="app" id="app" inert>
+  <div class="titlebar">
+    <div class="titlebar-drag-space"></div>
+  </div>
+  <div class="window-actions">
+    <button data-window-action="minimize" title="最小化" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <button data-window-action="maximize" title="最大化或还原" aria-label="最大化或还原"><svg data-maximize-glyph viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx=".5"/></svg><svg data-restore-glyph viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V3.5A.5.5 0 0 1 5.5 3h7a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5H11M3 6.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z"/></svg></button>
+    <button data-window-action="close" class="close" title="关闭" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.25 4.25 7.5 7.5m0-7.5-7.5 7.5"/></svg></button>
+  </div>
+  <div class="workspace-shell" id="workspaceShell">
+  <aside class="drawer" id="drawer" aria-label="会话记录"><div class="drawer-inner"></div></aside>
+  <main id="marketplace" aria-labelledby="marketplace-title" hidden></main>
+  <div class="sidebar-resizer" id="sidebarResizer" role="separator" tabindex="0" aria-label="调整会话栏宽度" aria-orientation="vertical" aria-controls="drawer"></div>
+  <div class="main-pane">
+  <header class="app-toolbar">
+    <button class="icon-btn nav-toggle" id="navToggle" title="会话记录" aria-label="会话记录"><i data-lucide="toggle-pane"></i><span>会话</span></button>
+    <div class="pane-title" id="paneTitle" hidden><i data-lucide="folder"></i><span id="paneTitleText"></span></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsBtn" title="设置" aria-label="设置"><i data-lucide="settings"></i></button>
+    </div>
+  </header>
+  <main class="main">
+    <section class="workspace">
+      <section id="welcome" class="welcome" aria-labelledby="homeGreeting">
+        <div class="home-summary">
+          <div class="home-update"><div class="welcome-title" data-editor-text="welcome-title"></div></div>
+          <h1 class="home-greeting" id="homeGreeting" translate="no"><span class="home-greeting-copy">Welcome back </span><span class="home-greeting-name"><bdi id="homeName"></bdi></span><span class="home-greeting-copy"> !</span></h1>
+          <article id="homeDashboard" aria-labelledby="homeHistoryTitle" translate="no">
+            <header class="login-history-heading">
+              <h2 id="homeHistoryTitle">Login history</h2>
+              <div class="login-history-modes" role="group" aria-label="Chart type">
+                <button type="button" data-chart="bars" aria-label="Bar chart · Last 30 days" aria-pressed="true"></button>
+                <button type="button" data-chart="calendar" aria-label="Calendar heatmap · Year to date" aria-pressed="false"></button>
+                <button type="button" data-chart="line" aria-label="Line chart · Last 30 days" aria-pressed="false"></button>
+              </div>
+            </header>
+            <dl class="login-history-stats" aria-live="polite">
+              <div><dt>App launches</dt><dd></dd></div>
+              <div><dt>Active days</dt><dd></dd></div>
+              <div><dt>Daily average</dt><dd></dd></div>
+            </dl>
+            <div class="login-history-plot" role="group" aria-label="Application launch history, use the arrow keys to explore"></div>
+            <footer class="login-history-footer"><span class="login-history-range"></span><span>Recorded on this device</span></footer>
+            <div class="login-history-tooltip" role="tooltip" hidden></div>
+          </article>
+        </div>
+      </section>
+      <div class="conversation-stage">
+        <section id="messages" aria-label="会话消息"></section>
+      </div>
+      <div id="taskPromptLayer" role="region" aria-label="等待你处理的任务" aria-live="polite" hidden></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <div class="attachment-strip" id="attachmentStrip"></div>
+          <textarea id="prompt" aria-label="消息" placeholder="让思维发散…" rows="1"></textarea>
+          <div class="composer-controls">
+            <div class="control-left">
+              <button type="button" id="composerAdd" class="icon-btn" popovertarget="composerTools" aria-label="添加" title="添加"><i class="home-symbol home-plus" aria-hidden="true"></i></button>
+              <div id="composerTools" popover="auto">
+                <button type="button" class="icon-btn" id="uploadFiles" title="添加附件" aria-label="添加附件"><i class="home-symbol home-clip" aria-hidden="true"></i><span>添加附件</span></button>
+                <button type="button" class="icon-btn" id="folderBtn" title="选择项目文件夹" aria-label="选择项目文件夹"><i data-lucide="folder" aria-hidden="true"></i><span>选择项目文件夹</span></button>
+                <button type="button" class="composer-hook" id="composerHook" title="引用上一条回复" aria-label="引用上一条回复"><i class="home-symbol home-hook" aria-hidden="true"></i><span>引用上一条回复</span></button>
+              </div>
+              <button type="button" class="approval-control" id="approvalBtn" aria-haspopup="menu" aria-controls="approvalMenu" aria-expanded="false"><i class="home-symbol home-shield" aria-hidden="true"></i><span>审批设置</span><i class="home-symbol home-down" aria-hidden="true"></i></button>
+            </div>
+            <div class="control-right">
+              <select id="modelChoice" aria-label="对话模型" data-grouped="true" data-searchable="true"></select>
+              <select id="reasoningChoice" data-native-select aria-label="推理强度" hidden tabindex="-1" aria-hidden="true"><option value="">服务默认</option></select>
+              <span class="context-ring" id="contextRing" tabindex="0" aria-label="上下文用量"><svg viewBox="0 0 18 18" aria-hidden="true"><circle class="ring-track" cx="9" cy="9" r="7.5"/><circle class="ring-value" cx="9" cy="9" r="7.5"/></svg></span>
+              <button type="button" class="icon-btn" id="sendMessage" title="发送" aria-label="发送">
+                <i class="home-symbol home-send" aria-hidden="true"></i>
+                <svg class="share-start" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path d="M2 8v4"/><path d="M6 3v14"/><path d="M10 6v8"/><path d="M14 4v12"/><path d="M18 8v4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="composerCaption" translate="no" hidden></div>
+        <div class="project-strip">
+          <button type="button" class="project-line" id="projectLine" popovertarget="recentProjects" aria-controls="recentProjects" aria-haspopup="menu" aria-expanded="false">
+            <i class="home-symbol home-folder" aria-hidden="true"></i><span id="projectName" translate="no"></span><span class="project-placeholder">选择工作区</span><i class="home-symbol home-down" aria-hidden="true"></i>
+          </button>
+          <button class="project-git-chip" id="projectGitChip" type="button" aria-haspopup="dialog" aria-controls="projectGitMenu" hidden></button>
+          <button type="button" id="shareText" title="结束语音，返回文本" aria-label="结束语音，返回文本" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true">
+              <rect x="1.8" y="5" width="20.4" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.3h8"/>
+            </svg>
+          </button>
+        </div>
+        <div id="shareWave" role="img" aria-label="Share 实时语音" hidden><svg aria-hidden="true"><path/></svg></div>
+        <div class="approval-menu" id="approvalMenu" role="menu" hidden>
+          <button role="menuitemradio" data-approval="ask"><i data-lucide="shield-question"></i><span><strong>逐项确认</strong><small>工具执行前逐项询问</small></span></button>
+          <button role="menuitemradio" data-approval="cmd"><i data-lucide="terminal"></i><span><strong>只读命令</strong><small>常用只读命令免确认，其他操作仍询问</small></span></button>
+          <button role="menuitemradio" data-approval="computer"><i data-lucide="monitor"></i><span><strong>电脑操作</strong><small>电脑操控免确认，其他工具仍询问</small></span></button>
+          <button role="menuitemradio" data-approval="all"><i data-lucide="shield-check"></i><span><strong>自动执行</strong><small>工具调用无需逐项确认</small></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+  </div>
+  <div id="recentProjects" class="recent-projects" popover="auto" role="menu" aria-label="工作区文件夹"></div>
+  <div id="projectGitMenu" class="project-git-menu" popover="auto" role="dialog" aria-label="仓库与更改" tabindex="-1"></div>
+  <section class="settings" id="settings" aria-label="设置">
+    <div class="settings-card">
+      <nav class="settings-nav" aria-label="设置">
+        <div class="settings-nav-top">
+          <div class="settings-brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkFlbHVuYWUiPg0KICA8IS0tIFN1cGVyZWxsaXBzZSB8KHgtMTI4KS8xMjh8XjQuNSArIHwoeS0xMjgpLzEyOHxeNC41ID0gMSAtLT4NCiAgPHBhdGggaWQ9InN1cGVyZWxsaXBzZSIgZmlsbD0iI0ZGRkZGRiIgZD0iTTEyOCAwQzEzNi4wNDY3IDAgMTQ0LjA5MzMgLTAuMDA3OCAxNTIuMTQgMC4wMTU2QzE1OS40NTUxIDAuMDM2OSAxNjYuNzcwMyAwLjA4MTUgMTc0LjA4NTQgMC4yODc5QzE4MC4zMDMzIDAuNDYzNCAxODYuNTIxMiAwLjc1NDYgMTkyLjczOTEgMS4zNDg0QzE5OC4yMjU0IDEuODcyMyAyMDMuNzExOCAyLjYyNjIgMjA5LjE5ODIgMy44NjgyQzIxMy4yMjE1IDQuNzc4OSAyMTcuMjQ0OCA1Ljk0OTMgMjIxLjI2ODEgNy41OTUyQzIyNC4zNzcxIDguODY3MSAyMjcuNDg2IDEwLjQxODMgMjMwLjU5NSAxMi40NzAxQzIzMi45NzI0IDE0LjAzOSAyMzUuMzQ5OCAxNS44OTUzIDIzNy43MjcyIDE4LjI3MjhDMjQwLjEwNDcgMjAuNjUwMiAyNDEuOTYxIDIzLjAyNzYgMjQzLjUyOTkgMjUuNDA1QzI0NS41ODE3IDI4LjUxNCAyNDcuMTMyOSAzMS42MjI5IDI0OC40MDQ4IDM0LjczMTlDMjUwLjA1MDcgMzguNzU1MiAyNTEuMjIxMSA0Mi43Nzg1IDI1Mi4xMzE4IDQ2LjgwMThDMjUzLjM3MzggNTIuMjg4MiAyNTQuMTI3NyA1Ny43NzQ2IDI1NC42NTE2IDYzLjI2MDlDMjU1LjI0NTQgNjkuNDc4OCAyNTUuNTM2NiA3NS42OTY3IDI1NS43MTIxIDgxLjkxNDZDMjU1LjkxODUgODkuMjI5NyAyNTUuOTYzMSA5Ni41NDQ5IDI1NS45ODQ0IDEwMy44NkMyNTYuMDA3OCAxMTEuOTA2NyAyNTYgMTE5Ljk1MzMgMjU2IDEyOEMyNTYgMTM2LjA0NjcgMjU2LjAwNzggMTQ0LjA5MzMgMjU1Ljk4NDQgMTUyLjE0QzI1NS45NjMxIDE1OS40NTUxIDI1NS45MTg1IDE2Ni43NzAzIDI1NS43MTIxIDE3NC4wODU0QzI1NS41MzY2IDE4MC4zMDMzIDI1NS4yNDU0IDE4Ni41MjEyIDI1NC42NTE2IDE5Mi43MzkxQzI1NC4xMjc3IDE5OC4yMjU0IDI1My4zNzM4IDIwMy43MTE4IDI1Mi4xMzE4IDIwOS4xOTgyQzI1MS4yMjExIDIxMy4yMjE1IDI1MC4wNTA3IDIxNy4yNDQ4IDI0OC40MDQ4IDIyMS4yNjgxQzI0Ny4xMzI5IDIyNC4zNzcxIDI0NS41ODE3IDIyNy40ODYgMjQzLjUyOTkgMjMwLjU5NUMyNDEuOTYxIDIzMi45NzI0IDI0MC4xMDQ3IDIzNS4zNDk4IDIzNy43MjcyIDIzNy43MjcyQzIzNS4zNDk4IDI0MC4xMDQ3IDIzMi45NzI0IDI0MS45NjEgMjMwLjU5NSAyNDMuNTI5OUMyMjcuNDg2IDI0NS41ODE3IDIyNC4zNzcxIDI0Ny4xMzI5IDIyMS4yNjgxIDI0OC40MDQ4QzIxNy4yNDQ4IDI1MC4wNTA3IDIxMy4yMjE1IDI1MS4yMjExIDIwOS4xOTgyIDI1Mi4xMzE4QzIwMy43MTE4IDI1My4zNzM4IDE5OC4yMjU0IDI1NC4xMjc3IDE5Mi43MzkxIDI1NC42NTE2QzE4Ni41MjEyIDI1NS4yNDU0IDE4MC4zMDMzIDI1NS41MzY2IDE3NC4wODU0IDI1NS43MTIxQzE2Ni43NzAzIDI1NS45MTg1IDE1OS40NTUxIDI1NS45NjMxIDE1Mi4xNCAyNTUuOTg0NEMxNDQuMDkzMyAyNTYuMDA3OCAxMzYuMDQ2NyAyNTYgMTI4IDI1NkMxMTkuOTUzMyAyNTYgMTExLjkwNjcgMjU2LjAwNzggMTAzLjg2IDI1NS45ODQ0Qzk2LjU0NDkgMjU1Ljk2MzEgODkuMjI5NyAyNTUuOTE4NSA4MS45MTQ2IDI1NS43MTIxQzc1LjY5NjcgMjU1LjUzNjYgNjkuNDc4OCAyNTUuMjQ1NCA2My4yNjA5IDI1NC42NTE2QzU3Ljc3NDYgMjU0LjEyNzcgNTIuMjg4MiAyNTMuMzczOCA0Ni44MDE4IDI1Mi4xMzE4QzQyLjc3ODUgMjUxLjIyMTEgMzguNzU1MiAyNTAuMDUwNyAzNC43MzE5IDI0OC40MDQ4QzMxLjYyMjkgMjQ3LjEzMjkgMjguNTE0IDI0NS41ODE3IDI1LjQwNSAyNDMuNTI5OUMyMy4wMjc2IDI0MS45NjEgMjAuNjUwMiAyNDAuMTA0NyAxOC4yNzI4IDIzNy43MjcyQzE1Ljg5NTMgMjM1LjM0OTggMTQuMDM5IDIzMi45NzI0IDEyLjQ3MDEgMjMwLjU5NUMxMC40MTgzIDIyNy40ODYgOC44NjcxIDIyNC4zNzcxIDcuNTk1MiAyMjEuMjY4MUM1Ljk0OTMgMjE3LjI0NDggNC43Nzg5IDIxMy4yMjE1IDMuODY4MiAyMDkuMTk4MkMyLjYyNjIgMjAzLjcxMTggMS44NzIzIDE5OC4yMjU0IDEuMzQ4NCAxOTIuNzM5MUMwLjc1NDYgMTg2LjUyMTIgMC40NjM0IDE4MC4zMDMzIDAuMjg3OSAxNzQuMDg1NEMwLjA4MTUgMTY2Ljc3MDMgMC4wMzY5IDE1OS40NTUxIDAuMDE1NiAxNTIuMTRDLTAuMDA3OCAxNDQuMDkzMyAwIDEzNi4wNDY3IDAgMTI4QzAgMTE5Ljk1MzMgLTAuMDA3OCAxMTEuOTA2NyAwLjAxNTYgMTAzLjg2QzAuMDM2OSA5Ni41NDQ5IDAuMDgxNSA4OS4yMjk3IDAuMjg3OSA4MS45MTQ2QzAuNDYzNCA3NS42OTY3IDAuNzU0NiA2OS40Nzg4IDEuMzQ4NCA2My4yNjA5QzEuODcyMyA1Ny43NzQ2IDIuNjI2MiA1Mi4yODgyIDMuODY4MiA0Ni44MDE4QzQuNzc4OSA0Mi43Nzg1IDUuOTQ5MyAzOC43NTUyIDcuNTk1MiAzNC43MzE5QzguODY3MSAzMS42MjI5IDEwLjQxODMgMjguNTE0IDEyLjQ3MDEgMjUuNDA1QzE0LjAzOSAyMy4wMjc2IDE1Ljg5NTMgMjAuNjUwMiAxOC4yNzI4IDE4LjI3MjhDMjAuNjUwMiAxNS44OTUzIDIzLjAyNzYgMTQuMDM5IDI1LjQwNSAxMi40NzAxQzI4LjUxNCAxMC40MTgzIDMxLjYyMjkgOC44NjcxIDM0LjczMTkgNy41OTUyQzM4Ljc1NTIgNS45NDkzIDQyLjc3ODUgNC43Nzg5IDQ2LjgwMTggMy44NjgyQzUyLjI4ODIgMi42MjYyIDU3Ljc3NDYgMS44NzIzIDYzLjI2MDkgMS4zNDg0QzY5LjQ3ODggMC43NTQ2IDc1LjY5NjcgMC40NjM0IDgxLjkxNDYgMC4yODc5Qzg5LjIyOTcgMC4wODE1IDk2LjU0NDkgMC4wMzY5IDEwMy44NiAwLjAxNTZDMTExLjkwNjcgLTAuMDA3OCAxMTkuOTUzMyAwIDEyOCAwWiIvPg0KICA8cGF0aCBmaWxsPSIjMzMyNjUzIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zNyAxOThMMTAwLjUgNjRDMTA5LjUgNDUgMTM2LjUgNDUgMTQ1LjUgNjRMMTgxLjUgMTQwLjVDMTcyIDE0Ni4zIDE2MS41IDE0OSAxNTAuNSAxNDlMMTIzIDg5TDc5LjUgMTg1UTczLjYgMTk4IDYwIDE5OFoiLz4NCiAgPHBhdGggZmlsbD0iIzk0NzVERSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTA2IDE0MUMxNDMuOSAxNzUuNiAyMDQuMSAxNTcuMyAyMTcgMTA3QzIxOSAxNTggMTg3IDE5OSAxNDggMTk5QzExOCAxOTkgMTAzIDE3MyAxMDYgMTQxWiIvPg0KPC9zdmc+DQo="><strong>Aelunae</strong><button id="settingsFold" class="icon-btn" aria-label="折叠侧边栏" title="折叠侧边栏" aria-expanded="true"><i data-lucide="panel-left"></i></button></div>
+          <div class="settings-search" role="search">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input type="search" id="settingsSearch" placeholder="搜索设置…" aria-label="搜索设置" aria-controls="settingsSearchResults" autocomplete="off" spellcheck="false">
+            <kbd>Ctrl K</kbd><button class="settings-search-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden><i data-lucide="x" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div class="settings-nav-scroll">
+          <div class="settings-nav-tabs"></div>
+          <div id="settingsSearchResults" class="settings-search-results" hidden></div>
+        </div>
+        <button id="settingsAccount" title="自定义资料"></button>
+      </nav>
+      <div class="settings-main">
+        <svg class="moon-haze" aria-hidden="true" viewBox="0 0 550 238" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="haze"><stop stop-color="currentColor" stop-opacity=".51"/><stop offset=".72" stop-color="currentColor" stop-opacity=".19"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+ <linearGradient id="mistfade" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".84" stop-color="currentColor" stop-opacity=".38"/></linearGradient>
+ <filter id="drift" x="-25%" y="-80%" width="150%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="487" cy="151" rx="254" ry="155" fill="url(#haze)"/>
+<path class="moon" fill="#fffef8" d="M491 94.37A34 34 0 1 0 529.63 133A30 30 0 0 1 491 94.37Z"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"><path d="M393 117q6 0 8 4 2-5 8-6m-36 15q4-1 6 2 2-4 5-4m28-25q4 0 6 3 1-3 5-4"/></g>
+<g fill="currentColor"><path opacity=".27" d="M50 221Q159 193 208 183T288 167C313 163 335 148 351 150S389 167 415 156Q453 134 475 139T550 110V238H0Z"/>
+<path opacity=".32" d="M47 235C112 211 136 210 203 202S293 160 336 171S374 186 418 169S456 161 485 154S519 134 550 143V238H10Z"/></g>
+<g fill="var(--paper)" opacity=".66" filter="url(#drift)"><path d="M80 203L550 139V166L218 213Z"/><path d="M205 159L515 128L290 171Z"/></g>
+<path fill="url(#mistfade)" d="M0 238Q100 209 151 213T248 195C279 181 314 213 354 192S429 167 461 177S514 153 550 158V238Z"/>
+<path fill="currentColor" opacity=".24" d="M15 238Q198 207 219 215C258 226 284 192 324 208S383 190 421 193S491 169 550 175V238Z"/>
+<path fill="currentColor" opacity=".24" d="M119 238Q289 223 328 228C357 232 394 199 432 210S507 187 550 192V238Z"/></svg>
+        <div class="settings-crumb"><button id="closeSettings" class="icon-btn" title="返回工作区" aria-label="返回工作区"><i data-lucide="arrow-left"></i></button><button id="launchDesigner" title="打开 UI Designer"><i data-lucide="palette"></i><span>UI Designer</span></button></div>
+        <div class="settings-content"></div>
+      </div>
+
+    </div>
+  </section>
+</div>
+<template id="appResources">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/400.css">
+  <link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/500.css">
+  <link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/600.css">
+  <link rel="stylesheet" href="src/vendor/astryx-ui.css">
+  <link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/chinese-simplified-400.css">
+  <link rel="stylesheet" href="src/theme.css">
+  <link rel="stylesheet" href="src/renderer.css">
+  <link rel="stylesheet" href="src/session-summary.css">
+  <link rel="stylesheet" href="src/task-panel.css">
+  <link rel="stylesheet" href="src/select-controls.css">
+  <link rel="stylesheet" href="src/slash-menu.css">
+  <link rel="stylesheet" href="src/agent-hub.css">
+  <link rel="stylesheet" href="src/appointment-ui.css">
+  <link rel="stylesheet" href="node_modules/@fontsource-variable/inter/index.css">
+  <link rel="stylesheet" href="src/background-tasks.css">
+  <link rel="stylesheet" href="src/plugin-market.css">
+  <link rel="stylesheet" href="src/marketplace.css">
+  <link rel="stylesheet" href="src/plugin-manager.css">
+  <link rel="stylesheet" href="src/extension-art.css">
+  <link rel="stylesheet" href="src/settings.css">
+  <link rel="stylesheet" href="src/usage-settings.css">
+  <link rel="stylesheet" href="src/controls.css">
+  <link rel="stylesheet" href="src/reasoning-control.css">
+  <link rel="stylesheet" href="src/wallpapers.css">
+  <link rel="stylesheet" href="src/composer-glass.css">
+  <link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="src/markdown.css">
+  <link rel="stylesheet" href="src/response.css">
+  <link rel="stylesheet" href="node_modules/cropperjs/dist/cropper.min.css">
+  <link rel="stylesheet" href="src/avatar-editor.css">
+  <link rel="stylesheet" href="src/workspace-panel.css">
+  <link rel="stylesheet" href="src/image-viewer.css">
+<link rel="stylesheet" href="src/dialogs.css">
+  <link rel="stylesheet" href="src/welcome.css">
+  <link rel="stylesheet" href="src/astryx-surfaces.css">
+  <link rel="stylesheet" href="src/release-update.css">
+  <link rel="stylesheet" href="src/sidebar.css">
+  <link rel="stylesheet" href="src/extensions-settings.css">
+  <link rel="stylesheet" href="src/skills-settings.css">
+  <link rel="stylesheet" href="src/computer-panel.css">
+  <link rel="stylesheet" href="src/icon-optics.css">
+  <link rel="stylesheet" href="src/editor-mode.css">
+  <link rel="stylesheet" href="src/home-rail.css">
+  <link rel="stylesheet" href="src/home-titlebar.css">
+  <link rel="stylesheet" href="src/home-dashboard.css">
+  <link rel="stylesheet" href="src/home-composer.css">
+  <link rel="stylesheet" href="src/glass-menus.css">
+<link rel="stylesheet" href="node_modules/@fontsource-variable/nunito-sans/index.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/500.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-jp/600.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/500.css"><link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/600.css"><link rel="stylesheet" href="src/language-picker.css">
+<script src="src/motion-budget.js"></script>
+<script src="src/vendor/astryx-ui.js"></script>
+<script src="node_modules/lucide/dist/umd/lucide.js"></script>
+<script src="src/icon-set.js"></script>
+<script src="src/vendor/fluent-icons.js"></script>
+<script src="node_modules/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+<script src="node_modules/katex/dist/katex.min.js"></script>
+<script src="node_modules/markdown-it-texmath/texmath.js"></script>
+<script src="node_modules/dompurify/dist/purify.min.js"></script>
+<script src="src/message-file-links.js"></script>
+<script src="src/artifact-media.js"></script>
+<script src="src/message-visuals.js"></script>
+<script src="src/message-artifacts.js"></script>
+<script src="src/markdown.js"></script>
+<script src="src/select-controls.js"></script>
+<script src="src/rules.js"></script>
+<script src="src/reasoning.js"></script>
+<script src="src/model-modes.js"></script>
+<script src="src/reasoning-editor.js"></script>
+<script src="src/provider-formats.js"></script>
+<script src="src/model-settings.js"></script>
+<script src="src/dialogs.js"></script>
+<script src="src/computer-panel.js"></script>
+<script src="src/preferences.js"></script>
+<script src="node_modules/cropperjs/dist/cropper.min.js"></script>
+<script src="src/avatar-editor.js"></script>
+<script src="src/wallpapers.js"></script>
+
+<script src="src/file-types.js"></script>
+<script src="src/file-browser.js"></script>
+<script src="src/vendor/workspace-editor.js"></script>
+<script src="src/terminal-format.js"></script>
+<script src="src/session-schedules.js"></script>
+<script src="src/workspace-panel.js"></script>
+<script src="src/conversation-history.js"></script>
+<script src="src/context-resources.js"></script>
+<script src="src/session-eligibility.js"></script>
+<script src="src/sidebar-popup.js"></script>
+<script src="src/session-sidebar.js"></script>
+<script src="src/response-state.js"></script>
+<script src="src/latest-turn.js"></script>
+<script src="src/question-pages.js"></script>
+<script src="src/user-profile.js"></script>
+<script src="src/profile-menu.js"></script>
+<script src="src/response-view.js"></script>
+<script src="src/change-summary.js"></script>
+<script src="src/titlebar.js"></script>
+<script src="src/brand.js"></script>
+<script src="src/lifetime-mode.js"></script>
+<script src="src/task-modes.js"></script>
+<script src="src/home-dashboard.js"></script>
+<script src="src/mode-switcher.js"></script>
+<script src="src/background-tasks.js"></script>
+<script src="src/plugin-profiles.js"></script>
+<script src="src/plugin-artwork.js"></script>
+<script src="src/plugin-manager.js"></script>
+<script src="src/plugin-details.js"></script>
+<script src="src/plugin-market.js"></script>
+<script src="src/extension-art.js"></script>
+<script src="src/marketplace.js"></script>
+<script src="src/image-viewer.js"></script>
+<script src="src/file-drop.js"></script>
+<script src="src/settings-ui.js"></script>
+<script src="src/runtime-settings.js"></script>
+<script src="src/runtime-settings-ui.js"></script>
+<script src="src/settings-library.js"></script>
+<script src="src/session-groups-page.js"></script>
+<script src="src/rules-page.js"></script>
+<script src="src/extensions-ui.js"></script>
+<script src="src/skills-settings.js"></script>
+<script src="src/i18n-extra.js"></script><script src="src/i18n-ui.js"></script><script src="src/i18n.js"></script><script src="src/language-picker.js"></script>
+
+<!-- Later scripts use the renderer’s shared helpers. -->
+<script src="src/release-update.js"></script>
+<script src="src/reasoning-control.js"></script>
+<script src="src/agent-roster.js"></script>
+<script src="src/agent-portraits.js"></script>
+<script src="src/task-review.js"></script>
+<script src="src/task-panel.js"></script>
+<script src="src/session-summary.js"></script>
+<script src="src/usage-settings.js"></script>
+<script src="src/appointment-ui.js"></script>
+<script src="src/typography.js"></script>
+<script src="src/lunadeus/desktop.js"></script>
+<script src="src/share-composer.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/agent-commands.js"></script>
+<script src="src/slash-menu.js"></script>
+<script src="src/editor-mode.js"></script>
+<script src="src/agent-hub.js"></script>
+<script type="module" src="src/continuous-corners.js"></script>
+</template>
+<script src="src/locales.js"></script>
+<script src="src/appearance.js"></script>
+<script src="src/boot-locale.js"></script>
+<script src="src/boot.js"></script>
+</body>
+</html>

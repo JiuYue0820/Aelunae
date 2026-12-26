@@ -1,0 +1,152 @@
+/* Shared neutral tokens for the desktop shell and the Astryx theme.
+ * Content stays on a quiet canvas; neutral fills distinguish controls.
+ * Semantic color is reserved for success, warnings and errors. */
+@font-face {
+  font-family: "Aelunae Mono";
+  src: local("Iosevka Term SS06"), local("Cascadia Mono"), local("Consolas");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+/* 中文正文用 Noto Sans SC（思源黑体的 Google 发行版，SIL OFL 1.1，可免费商用、
+   可随软件分发）。它由 @fontsource 按 unicode-range 切成子集，浏览器只下载
+   页面实际用到的字形区间，首屏不会因一个字库拖慢。 */
+:root {
+  /* Latin first (Segoe UI Variable is what Windows 11 ships and what Astryx
+     renders with), then the bundled Chinese serif. The unicode-range on the
+     face keeps Latin glyphs off it, so neither script borrows the other's
+     metrics. */
+  /* Latin: Inter (variable). Its rounded, slightly firmer forms are what
+     professional desktop tools ship; Noto Sans SC carries the Han glyphs. */
+  --font-ui: "Nunito Sans Variable", "Inter Variable", "Inter", "Segoe UI Variable Text", "Segoe UI", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-display: "Nunito Sans Variable", "Inter Variable", "Inter", "Segoe UI Variable Display", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --font-code: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  /* Tracking: a hair of positive space at UI sizes is what keeps 14px Han
+     characters from reading like a wall of ink. */
+  --tracking-ui: .006em; --tracking-heading: -.01em; --leading-ui: 1.5;
+  color-scheme: dark;
+
+  /* The titlebar and sidebar form one shell around the darker canvas. */
+  --bg: #141314; --titlebar: #191819; --surface: #1b1a1b; --raised: #252425; --field: #232223; --composer-bg: #141314;
+  --panel: var(--surface);
+
+  /* Text — a Codex-like hierarchy: near-white primary, readable secondary,
+     clearly dimmer tertiary. The old soft/muted pair sat too close together
+     and read as one faint grey. */
+  --text: #ececec; --soft: #c5c5c5; --muted: #999999;
+  --line: #ffffff1a; --line-strong: #ffffff39; --composer-line: #ffffff1c;
+  --sidebar-bg: var(--titlebar); --sidebar-line: #ffffff1a;
+  --term-text: #d0d0d0; --term-meta: #999999; --term-error: #e99b9b; --term-warn: #dac58e; --term-success: #99c39b; --term-command: #ededed;
+
+  /* Overlay states — Astryx overlay-hover / overlay-pressed. */
+  --light-control-hover: #0000000a; --light-control-active: #00000014;
+  --control-hover: #ffffff0b; --control-active: #ffffff16;
+  --nav-ink: #ededed; --nav-secondary: #a3a3a3;
+  --nav-hover: #222; --nav-selected: #303030; --nav-selected-hover: #373737; --nav-focus: #b5b5b5;
+
+  /* Accent is monochrome: near-white on dark, near-black on light. */
+  --accent: #f1f1f1; --accent-solid: #f1f1f1; --accent-soft: #ffffff1a;
+  --brand: #f1f1f1; --brand-strong: #ffffff; --brand-soft: #ffffff14; --brand-line: #ffffff33;
+  --on-brand: #111111;
+
+  /* State — Astryx text-success / text-warning / text-error. */
+  --approval: #eec448; --danger: #ffaea7; --success: #90ca90;
+  --syntax-keyword: #e6c4a7; --syntax-string: #90ca90; --syntax-number: #eec448; --syntax-function: #ffb37e; --syntax-comment: #9e9e9e;
+  --ring-track: #5c5c5c; --ring-used: var(--text);
+  --resize-rest: #757575; --resize-line: #b3b3b3;
+  --range-track: #757575; --range-fill: #e6e6e6; --range-knob: #f5f5f5; --range-edge: #2c2c2c;
+
+  /* Astryx shadow-low / shadow-med / shadow-high, dark variants. */
+  /* Measured from @astryxdesign/core 0.7.15: popover and dialog elevations. */
+  --menu-shadow: 0 1px 1px rgb(0 0 0 / .2), 0 2px 8px rgb(0 0 0 / .2);
+  --dialog-shadow: 0 2px 2px rgb(0 0 0 / .2), 0 8px 24px rgb(0 0 0 / .3);
+  --control-shadow: none; --surface-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 2px 12px rgb(0 0 0 / .2);
+  --error-strong: #f5394f; --on-error: #0a1317;
+
+  /* Icon scale: one box ladder (dense 15, row 16, primary 18) and a single
+     optical stroke that keeps small glyphs from reading heavy. */
+  --icon-dense: 15px; --icon-row: 16px; --icon-lead: 18px; --icon-stroke: 1.65;
+
+  /* Astryx radius-inner / element / container / page. */
+  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 10px; --radius-lg: 12px; --radius-shell: 16px;
+
+  /* Astryx duration-fast / medium / slow. */
+  --ease-out: cubic-bezier(.16,1,.3,1); --ease-in: cubic-bezier(.4,0,1,1); --ease-std: cubic-bezier(.2,0,0,1);
+  --dur-1: 125ms; --dur-2: 300ms; --dur-3: 700ms;
+}
+/* Keep the dark rail continuous even when the example sidebar tint is enabled. */
+.app:not(.light) .drawer-inner { background-color: transparent; }
+:root[data-theme-mode="light"], .app.light, body.light {
+  color-scheme: light;
+
+  --bg: #fff; --titlebar: #fafafa; --surface: #fff; --raised: #fff; --field: #efefef; --composer-bg: #eeeeee;
+  --panel: var(--surface);
+
+  --text: #202020; --soft: #505050; --muted: #626262;
+  --line: #00000014; --line-strong: #d4d4d4; --composer-line: #00000014;
+  --sidebar-bg: var(--titlebar); --sidebar-line: #e7e7e7;
+  --term-text: #2c2c2c; --term-meta: #666666; --term-error: #b3261e; --term-warn: #7a5a00; --term-success: #216e39; --term-command: #111111;
+
+  --control-hover: var(--light-control-hover); --control-active: var(--light-control-active);
+  --nav-ink: #242424; --nav-secondary: #666;
+  --nav-hover: #f0f0f0; --nav-selected: #e5e5e5; --nav-selected-hover: #dedede; --nav-focus: #5e5e5e;
+
+  --accent: #1b1b1b; --accent-solid: #1b1b1b; --accent-soft: #00000014;
+  --brand: #1b1b1b; --brand-strong: #000000; --brand-soft: #0000000d; --brand-line: #00000033;
+  --on-brand: #ffffff;
+
+  --approval: #836700; --danger: #c0262c; --success: #2f7d33;
+  --syntax-keyword: #694529; --syntax-string: #00490b; --syntax-number: #836700; --syntax-function: #622700; --syntax-comment: #474747;
+  --ring-track: #c4c4c4; --ring-used: var(--text);
+  --resize-rest: #929292; --resize-line: #4c4c4c;
+  --range-track: #858585; --range-fill: #242424; --range-knob: #242424; --range-edge: #fff;
+
+  --menu-shadow: 0 1px 1px rgb(0 0 0 / .12), 0 2px 8px rgb(0 0 0 / .12);
+  --dialog-shadow: 0 2px 2px rgb(0 0 0 / .12), 0 8px 24px rgb(0 0 0 / .18);
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 2px 12px rgb(0 0 0 / .08);
+  --error-strong: #e3193b; --on-error: #ffffff;
+}
+/* Resolve the blends in every theme scope: inherited custom properties
+   have already substituted their inputs in the scope that declared them. */
+:root, .app.light, body.light {
+  --field-hover: color-mix(in srgb, var(--field) 93%, var(--text));
+  --composer-focus: color-mix(in srgb, var(--composer-bg) 96%, var(--text));
+}
+/* Native continuous corners are used when the embedded Chromium supports them. */
+*, *::before, *::after { corner-shape: superellipse(1.25); }
+.toggle, .toggle i, .switch i, .switch i::after,
+.context-ring::before, .thinking-balls i::after, .loader::before, .loader::after { corner-shape: round; }
+
+
+:root { --font-weight-ui: 500; --field-border: #555555; }
+html:lang(ja) { --font-ui: "Nunito Sans Variable", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+html:lang(ko) { --font-ui: "Nunito Sans Variable", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+body, button, input, textarea, select { font-weight: var(--font-weight-ui); font-optical-sizing: auto; }
+:where(button, [role=button], .session-row, .window-row, .select-option) { transition: background-color var(--dur-1) var(--ease-std), color var(--dur-1) var(--ease-std); }
+@media (prefers-reduced-motion: reduce) { :where(button, [role=button], .session-row, .window-row, .select-option) { transition: none; } }
+
+
+:root[data-theme-mode="light"], .app.light, body.light { --field-border: #b5b5b5; }
+/* Shared main/Quick Ask neutrals. Only fixed selector values can choose ink. */
+.app[data-ui-accent="#d4d4d4"] { --brand: light-dark(#474747, #d4d4d4); --accent: var(--brand); --accent-solid: var(--brand); }
+.app[data-ui-accent="#ffffff"] { --brand: light-dark(#000000, #ffffff); --accent: var(--brand); --accent-solid: var(--brand); }
+
+/* Keep only low-cost motion in the constrained tiers. No hidden-window
+   paint loops; a visible running status can still use a stepped indicator. */
+[data-motion="balanced"] .wallpaper-media { filter: blur(calc(var(--wallpaper-blur,0px) * .6)) brightness(var(--wallpaper-brightness,70%)); }
+[data-motion="lite"] .wallpaper-media { filter: brightness(var(--wallpaper-brightness,70%)); }
+[data-motion]:not([data-motion="full"]) .work-follow[aria-pressed=true] .work-follow-mark::after { animation: none; }
+[data-motion]:not([data-motion="full"]) :is(.computer-status-dot, .activity-clock) { animation: none; }
+[data-motion="lite"] :is(.glow, .wallpaper-layer)::after,
+[data-motion="lite"] :is(.message, .chat-summary, .title-menu, .select-menu, #notice),
+[data-motion="lite"] [data-custom="true"] > .textbox-custom-art { animation: none !important; }
+[data-motion="lite"] .settings { transition: none; }
+[data-motion="lite"] .textbox-stage-caret { animation-duration: 1.4s; }
+[data-motion="lite"] :is(.session-leading.session-running svg,
+  .hub-agent-row[data-state="running"] .hub-agent-status svg, .background-task-spin svg,
+  .computer-panel [aria-busy=true] > svg, .is-running .tool-state svg,
+  .response-plan .in_progress svg, .composer-plan.is-running .in_progress svg),
+[data-motion="lite"] .loader::before { animation-duration: 1.6s; animation-timing-function: steps(8, end); }
+
+[data-window-hidden="true"] #app,
+[data-window-hidden="true"] #app *,
+[data-window-hidden="true"] #app *::before,
+[data-window-hidden="true"] #app *::after { animation-play-state: paused !important; }

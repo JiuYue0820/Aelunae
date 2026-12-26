@@ -1,0 +1,90 @@
+/* Skills use the settings Neutral surfaces; all selectors are local to this feature. */
+.skills-home, .skills-editor { display: grid; min-width: 0; gap: 22px; }
+.skills-home h5 { margin: 0; font: 650 15px/21px var(--font-ui); color: var(--text); }
+.skills-upload, .skills-upload-copy, .skills-actions, .skills-library-header { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.skills-upload { justify-content: space-between; flex-wrap: wrap; min-height: 60px; gap: 9px 16px; }
+.skills-upload-copy { flex: 1 1 200px; }
+.skills-upload-copy p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 18px; }
+.skills-upload-icon, .skills-symbol { display: grid; place-items: center; width: 38px; height: 38px; flex: none; color: var(--soft); }
+.skills-upload-icon { width: 42px; height: 42px; }
+.skills-symbol > svg { width: 22px; height: 22px; }
+.skills-upload-icon > svg { width: 24px; height: 24px; }
+.skills-actions { gap: 7px; margin-inline-start: auto; }
+.skills-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--field); font: 550 13px/20px var(--font-ui); white-space: nowrap; }
+.skills-button svg { width: 15px; height: 15px; }
+.skills-button:not(:disabled):hover { background: var(--control-hover); }
+.skills-button.is-primary { border-color: transparent; color: var(--on-brand); background: var(--brand); font-weight: 650; }
+.skills-button.is-primary:not(:disabled):hover { background: var(--brand-strong); }
+.skills-market-entry { display: flex; width: 100%; min-width: 0; min-height: 54px; padding: 6px 2px; gap: 10px; align-items: center; border: 0; border-radius: 0; background: transparent; text-align: start; }
+.skills-market-entry .skills-symbol { background: transparent; }
+.skills-market-entry .skills-symbol .extension-art { width: 34px; height: 34px; }
+.skills-market-entry .skills-symbol .extension-art svg { width: 100%; height: 100%; }
+.skills-editor-title .extension-card-copy { min-width: 0; }
+.skills-market-entry:hover { background: transparent; color: var(--text); }
+.skills-market-chevron { display: grid; place-items: center; color: var(--muted); }
+.skills-market-chevron svg { width: 17px; height: 17px; }
+
+.skills-library { min-width: 0; }
+.skills-library-header { justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 7px; }
+.skills-count { margin-inline-start: 5px; font-size: 12px; color: var(--muted); font-weight: 400; }
+.skills-search { display: flex; align-items: center; gap: 8px; width: min(100%, 218px); height: 34px; padding: 0 9px; margin: 0; border-radius: 8px; background: var(--field); color: var(--muted); }
+.skills-search svg { flex: none; width: 15px; height: 15px; }
+#skillHome .skills-search input { width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--text); font: 13px/20px var(--font-ui); }
+.skills-search:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.skills-copy { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.skills-copy strong, .skills-copy small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skills-copy strong { color: var(--text); font-size: 13px; font-weight: 630; line-height: 19px; }
+.skills-copy small { color: var(--muted); font-size: 12px; line-height: 17px; }
+.skills-row-actions { display: flex; gap: 3px; flex: none; }
+.skills-toggle { min-height: 27px; padding: 3px 5px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font: 600 12px/18px var(--font-ui); white-space: nowrap; }
+.skills-toggle[data-enabled="true"] { color: var(--text); }
+.skills-toggle[data-enabled="false"] { color: var(--muted); }
+.skills-toggle:not(:disabled):hover { background: transparent; color: var(--text); }
+.skills-toggle:disabled { opacity: .55; }
+.skills-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skills-icon-button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; color: var(--soft); }
+.skills-icon-button svg { width: 15px; height: 15px; }
+.skills-icon-button:not(:disabled):hover { background: transparent; color: var(--text); }
+.skills-icon-button.is-danger:not(:disabled):hover { color: var(--danger); }
+.skills-message { margin: 0; padding: 7px 0; color: var(--muted); font-size: 12px; line-height: 19px; overflow-wrap: anywhere; }
+.skills-message.is-error { color: var(--danger); }
+.skills-market-items > .skills-message { grid-column: 1 / -1; }
+.skills-market-items > [data-market-retry] { justify-self: start; }
+
+.skills-editor { gap: 16px; }
+.skills-editor-header, .skills-editor-form { display: grid; justify-items: start; gap: 12px; min-width: 0; }
+.skills-editor-title { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; }
+.skills-editor-title .skills-copy strong { font-size: 17px; line-height: 23px; }
+.skills-editor-mode { color: var(--muted); font-size: 12px; }
+.skills-editor-form label { display: grid; gap: 3px; font-size: 13px; }
+.skills-editor-form label small { color: var(--muted); font-size: 12px; }
+.settings-content .skills-editor textarea { display: block; width: 100%; min-height: 180px; height: min(380px, 46vh); padding: 12px 13px; resize: vertical; border-radius: 9px; background: var(--field-fill, var(--field)); font: 13px/1.6 var(--font-code); tab-size: 2; }
+.skills-editor-form footer { display: flex; justify-content: flex-end; gap: 8px; width: 100%; }
+.skills-editor-resources { width: 100%; font-size: 12px; color: var(--muted); }
+.skills-editor-resources summary { cursor: pointer; }
+.skills-editor-resources ul { max-height: 130px; overflow: auto; padding-inline-start: 22px; overflow-wrap: anywhere; }
+
+.skill-creation { position: absolute; z-index: 7; inset: var(--titlebar-height) 0 0; display: grid; grid-template-rows: 44px minmax(0, 1fr) auto; gap: 0; background: var(--surface); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.skill-creation-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 44px; padding-inline: 15px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.skill-creation-bar .skills-button { min-height: 30px; }
+.skill-creation-mode, .skill-creation-model { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font: 600 12px/18px var(--font-ui); }
+.skill-creation-mode svg, .skill-creation-model svg { width: 15px; height: 15px; }
+.skill-creation-heading { display: grid; place-items: center; padding: 28px 20px; min-height: 140px; }
+.skill-creation h1 { margin: 0; text-align: center; font: 680 clamp(25px, 4vw, 42px)/1.23 var(--font-display); letter-spacing: -.035em; }
+.skill-creation-composer { justify-self: center; width: min(670px, calc(100% - 42px)); padding: 12px 0 clamp(18px, 6vh, 65px); }
+.skill-creation-field { display: grid; gap: 9px; padding: 12px; border: 1px solid var(--field-border); border-radius: 12px; background: var(--field); }
+.skill-creation-field:focus-within { border-color: var(--line-strong); }
+.skill-creation-field textarea { width: 100%; padding: 2px 3px; min-height: 62px; max-height: min(240px, 33vh); resize: vertical; outline: 0; border: 0; color: var(--text); background: transparent; font: 14px/21px var(--font-ui); }
+.skill-creation-field textarea::placeholder { color: var(--muted); }
+.skill-creation-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.skill-creation-composer .skills-message { min-height: 27px; }
+@media (max-width: 550px) {
+  .skills-home { gap: 16px; }
+  .skills-row-actions { gap: 1px; }
+  .skills-icon-button { width: 29px; }
+  .skills-search { width: 100%; }
+  .skill-creation-bar { padding-inline: 10px; }
+}
+
+/* Settings artwork is a bare glyph; row actions and search retain their controls. */
+#skillHome .extension-art { border: 0; border-radius: 0; background: transparent; }
