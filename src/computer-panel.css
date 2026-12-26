@@ -3,27 +3,13 @@
 .computer-panel .subpage-header{margin-bottom:20px;color:var(--text);font-size:15px;font-weight:600}
 .computer-panel .subpage-header .icon-btn{width:28px;height:28px;border:1px solid var(--line);border-radius:var(--radius-sm)}
 .computer-section-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
-.computer-live-card{margin:0 0 20px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.computer-live-card{margin:0 0 20px;padding:0 0 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
 .computer-status-line{display:flex;align-items:center;gap:9px;min-width:0}
 .computer-status-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--muted)}
 .computer-live-card.is-active .computer-status-dot{background:var(--soft);animation:computer-status-pulse 1.7s ease-in-out infinite}
 .computer-panel .computer-compact-status{flex:1;min-width:0;margin:0;overflow-wrap:anywhere;color:var(--text);font-size:13px;line-height:20px;font-weight:550}
 .computer-status-line kbd{flex:none;padding:2px 5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;font:10px/14px var(--font-code)}
 .computer-status-caption{margin:4px 0 8px 16px;color:var(--muted);font-size:12px;line-height:1.6}
-.computer-trace{border:0}
-.computer-trace summary{display:flex;align-items:center;gap:7px;padding:11px 3px 11px 0;color:var(--muted);font-size:11px;cursor:pointer;list-style:none}
-.computer-trace summary::-webkit-details-marker{display:none}
-.computer-trace summary>svg{width:13px;height:13px}
-.computer-trace summary>svg:last-child{margin-left:auto;transition:transform 125ms ease}
-.computer-trace[open] summary>svg:last-child{transform:rotate(180deg)}
-#computerTraceCount{padding:0 5px;border-radius:4px;background:var(--control-hover);font:10px/16px var(--font-code)}
-.computer-trace ol{display:grid;gap:0;max-height:220px;margin:0 0 12px;padding:0;overflow-y:auto;overscroll-behavior:contain;list-style:none}
-.computer-trace li{display:flex;align-items:baseline;gap:9px;padding:7px 0;color:var(--soft);font-size:11px;line-height:1.6}
-.computer-trace li>span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
-.computer-trace li small{display:block;color:var(--muted);font-size:10px}
-.computer-trace time{margin-left:auto;flex:none;color:var(--muted);font:10px/16px var(--font-code);font-variant-numeric:tabular-nums}
-.computer-trace-mark{width:4px;height:4px;flex:none;border-radius:50%;background:var(--muted)}
-.computer-trace li:last-child .computer-trace-mark{background:var(--text)}
 .computer-section{margin:0 0 22px;min-width:0}
 .computer-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px}
 .computer-section-heading>div{min-width:0}
@@ -95,7 +81,7 @@
 .computer-memory-row>div{min-width:0;flex:1}
 .computer-memory-row strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft);font-size:12px;font-weight:500}
 .computer-memory-row small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
-.computer-panel button:focus-visible,.computer-trace summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.computer-panel button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .computer-panel button:disabled{cursor:default;opacity:.5}
 .computer-panel [aria-busy=true]>svg{animation:computer-busy-spin 1s linear infinite}
 @keyframes computer-status-pulse{50%{opacity:.4}}

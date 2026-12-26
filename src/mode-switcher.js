@@ -23,7 +23,7 @@ window.modeSwitcher = (() => {
     state.settings.taskMode = mode.id; state.settings.modeSessions ||= {};
     state.settings.modeSessions[mode.id] = active().id;
     if (!temporary) paintMode();
-    $('#prompt').placeholder = window.shareComposer?.prepared(active().id)
+    $('#prompt').placeholder = window.shareComposer?.canStart(active().id)
       ? '您还可以通过enter发送消息...' : mode.custom || mode.id === lifetimeMode.id ? mode.placeholder
       : active().messages?.length ? '继续对话…' : '让思维发散…';
     $('#app').dataset.taskMode = mode.id;

@@ -10,22 +10,22 @@
 <p align="center">A desktop AI assistant for working with files, using apps and scheduling follow-ups.</p>
 
 <p align="center">
-  <strong>Crescent Test · 0.7.0 R2</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-Setup-0.7.0.exe"><strong>Download for Windows x64</strong></a>
+  <strong>Crescent Test · 0.7.0 R3</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-Setup-0.7.0.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64 · R2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon</strong></a>
   <br>
   <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
   <a href="https://jiuyue0820.github.io/Aelunae/">Website</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r2">Release notes</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r3">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">Windows / Linux SHA-256</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/SHA256SUMS.txt">SHA-256 checksums</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
   <a href="#support">Support</a>
 </p>
@@ -41,7 +41,8 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 ## Features
 
 - **Work in a project folder.** Browse files, edit code, preview documents and use the terminal alongside chat. Review tracked edits and undo individual file changes.
-- **Use desktop apps with MonthShare.** Authorize a window, follow the actions in the control panel and use **Stop** or the [emergency shortcut](#keyboard-shortcuts) to end control. For example, ask Aelunae to fill out a form and leave it open for review.
+- **Use desktop apps with MonthShare.** Authorize a window, follow the actions in the control panel and use **Stop** or the [emergency shortcut](#keyboard-shortcuts) to end control. For example, ask Aelunae to fill out a form and leave it open for review. With Share voice enabled, answer a question by saying the option number or name.
+- **Ask without leaving an app.** Open [Quick Ask](#keyboard-shortcuts) and drag the handle to move it. Replies expand above the input. Queue a follow-up or remove it before it sends.
 - **Keep talking with Lunadeus.** Hand off a task and continue the conversation while it runs. Lunadeus reports the result separately. Ask for a walkthrough when you want to do the steps yourself.
 - **Schedule follow-ups.** Set a one-time reminder or a recurring task. Confirm the schedule and find the result in the original conversation. Keep the desktop app running for scheduled work.
 - **Research and create.** Collect sources with Web Search, then ask Selenodesigner to turn the notes into a presentation. Enable the plugins, Skills and MCP servers you need.
@@ -65,7 +66,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 
 > Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
 
-**Upgrading from 0.7.0?** R2 has a new build ID and keeps the same version number. One update prompt is expected on the first build. Windows asks before downloading and again before installing. On Linux, download and replace the AppImage. If your client still checks the retired release repository, install this build manually once. Back up important data before upgrading.
+**Already on 0.7.0?** The original Windows build and R2 can detect R3 by its build ID. Confirm the download and installation separately. On Mac, replace the app manually. Linux stays on R2. Clients that still check the retired repository need one manual upgrade. Back up important data before testing.
 
 ## What works with Aelunae
 

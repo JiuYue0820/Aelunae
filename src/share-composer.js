@@ -12,7 +12,15 @@ window.shareComposer = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const history = new Float32Array(80);
   let link, visible = false, raf = 0, stamp = 0, starting;
-  const prepared = id => !!link?.prepared && link.sessionId === id;
+  // Esc can release the session while an interrupted run is still draining.
+  // Keep the wave available even if the next local worker cannot warm yet.
+  const enabled = () => state?.settings?.computerUse?.shareAutoPrepare === true;
+  function canStart(id) {
+    if (!id) return false;
+    if (!link) return enabled();
+    if (link.prepared) return link.sessionId === id || enabled();
+    return enabled() && link.interactive && link.opening && !link.connecting && link.sessionId === id;
+  }
 
   // Propagate the latest measured level from the centre, in 50 ms steps.
   // Interpolate between samples without running an idle animation loop.
@@ -46,7 +54,7 @@ window.shareComposer = (() => {
     if (!raf && (history.some(Boolean) || !quiet)) raf = requestAnimationFrame(draw);
   }
   function sync(id) {
-    const ready = prepared(id);
+    const ready = canStart(id);
     const show = Boolean(link?.interactive && link.sessionId === id && (link.active || link.connecting));
     const title = ready ? '开始 Share 语音对话' : '发送';
     send.classList.toggle('voice-ready', ready);
@@ -79,17 +87,26 @@ window.shareComposer = (() => {
   back.onclick = () => {
     if (visible) api.monthShareSession('text', link.id).catch(showError);
   };
-  return { prepared, sync, meter,
-    update(value, id) { link = value.id ? value : null; sync(id); },
+  return { canStart, sync, meter,
+    update(value, id) {
+      link = value.id ? value : null;
+      if (!link) starting = null;
+      sync(id);
+    },
     async activate(sessionId) {
-      if (!prepared(sessionId) || starting === link.id) return;
-      const id = starting = link.id;
+      if (starting || !canStart(sessionId)) return;
+      const attempt = starting = {};
+      const current = () => starting === attempt && active()?.id === sessionId && canStart(sessionId);
       try {
         await persist(true);
-        if (prepared(sessionId) && link.id === id && active()?.id === sessionId)
-          await api.monthShareSession('activate', { sessionId, id });
-      } catch (error) { showError(error); }
-      finally { if (starting === id) starting = null; }
+        if (!current()) return;
+        // A busy Esc, microphone failure or cancelled startup leaves no worker.
+        // Always repeat the normal model and permission checks in that case.
+        const ready = link?.prepared && link.sessionId === sessionId ? link : await api.monthShareSession('prepare', sessionId);
+        if (current() && ready.prepared && ready.id === link?.id && ready.sessionId === sessionId)
+          await api.monthShareSession('activate', { sessionId, id: ready.id });
+      } catch (error) { if (starting === attempt) showError(error); }
+      finally { if (starting === attempt) starting = null; }
     },
   };
 })();

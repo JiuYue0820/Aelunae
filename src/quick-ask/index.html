@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Ask Aelunae</title>
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-sc/400.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-sc/500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-sc/600.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../renderer.css">
+  <link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../markdown.css">
+  <link rel="stylesheet" href="../astryx-surfaces.css">
+  <link rel="stylesheet" href="../icon-optics.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/nunito-sans/index.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-jp/500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-jp/600.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-kr/500.css">
+  <link rel="stylesheet" href="../../node_modules/@fontsource/noto-sans-kr/600.css">
+  <link rel="stylesheet" href="index.css">
+  <script src="../../node_modules/lucide/dist/umd/lucide.js" defer></script>
+  <script src="../icon-set.js" defer></script>
+  <script src="../vendor/fluent-icons.js" defer></script>
+  <script src="../../node_modules/markdown-it/dist/browser/markdown-it.umd.min.js" defer></script>
+  <script src="../../node_modules/katex/dist/katex.min.js" defer></script>
+  <script src="../../node_modules/markdown-it-texmath/texmath.js" defer></script>
+  <script src="../../node_modules/dompurify/dist/purify.min.js" defer></script>
+  <script src="../message-file-links.js" defer></script>
+  <script src="../markdown.js" defer></script>
+  <script src="../locales.js" defer></script>
+  <script src="../appearance.js" defer></script>
+  <script src="../i18n-extra.js" defer></script>
+  <script src="../i18n.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <main class="app quick-ask" id="app" aria-label="Ask Aelunae">
+    <header class="titlebar">
+      <h1 id="title" class="ask-caption">
+        <span id="screenTitle" hidden><i data-lucide="monitor"></i><span id="screenLabel"></span></span>
+      </h1>
+    </header>
+    <div class="window-actions">
+      <button id="close" class="close" type="button" aria-label="关闭窗口" title="关闭窗口 (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.25 4.25 7.5 7.5m0-7.5-7.5 7.5"/></svg></button>
+    </div>
+    <div class="ask-surface">
+      <section class="ask-preview" id="preview" aria-labelledby="previewLabel" hidden>
+        <header class="preview-header">
+          <h2 id="previewLabel"></h2>
+          <p id="previewNote"></p>
+        </header>
+        <div class="screen-image"><img id="snapshot" alt="" draggable="false"></div>
+      </section>
+      <div class="question-area">
+        <form id="questionForm" class="composer" autocomplete="off">
+          <div id="reference" class="reference" hidden>
+            <i data-lucide="quote" class="reference-icon" id="referenceIcon"></i>
+            <details id="referenceDetails">
+              <summary><span id="referenceLabel"></span><bdi id="referenceSummary" translate="no"></bdi><i data-lucide="chevron-down"></i></summary>
+              <div class="reference-text" dir="auto" tabindex="0"><span id="referenceText" translate="no"></span><span id="referenceNote" hidden></span></div>
+            </details>
+            <button id="removeReference" class="icon-btn" type="button" aria-label="移除引用" title="移除引用"><i data-lucide="x"></i></button>
+          </div>
+          <div class="ask-tools">
+            <span id="grip" aria-hidden="true"><i data-lucide="grip-vertical"></i></span>
+            <button id="historyToggle" type="button" aria-controls="answerDrawer" aria-expanded="false" hidden>
+              <i data-lucide="chevron-up"></i><span id="queueCount" hidden></span>
+            </button>
+          </div>
+          <textarea id="prompt" maxlength="4000" rows="1" spellcheck="false"></textarea>
+          <div class="composer-controls">
+            <div class="control-left model-info" id="modelInfo" hidden>
+              <i data-lucide="cpu"></i><span id="modelLabel" translate="no"></span>
+            </div>
+            <div class="control-right">
+              <button id="send" type="submit" class="icon-btn" disabled aria-label="发送" aria-keyshortcuts="Enter">
+                <span id="sendIcon"><i data-lucide="arrow-up"></i></span><span id="stopIcon" hidden><i data-lucide="square"></i></span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="answer-drawer" id="answerDrawer" hidden>
+          <header id="logHeader">
+            <i data-lucide="history"></i><strong id="logTitle"></strong>
+            <button type="button" id="stop" class="icon-btn" hidden><i data-lucide="square"></i></button>
+            <button type="button" id="escape" aria-keyshortcuts="Escape">Esc</button>
+          </header>
+          <div id="logScroll" tabindex="0" aria-labelledby="logTitle">
+            <div id="logContents">
+              <div id="history"></div>
+              <div class="ask-question" id="currentQuestion" translate="no" dir="auto" hidden></div>
+              <p id="status" role="status" hidden></p>
+              <section id="reply" class="message assistant" aria-labelledby="replyLabel" hidden>
+                <header><h2 id="replyLabel"></h2></header>
+                <div id="answer" class="message-text markdown-body" translate="no" dir="auto" tabindex="0"></div>
+                <div class="message-actions">
+                  <button id="copy" class="icon-btn" type="button" aria-label="复制回复" title="复制回复" hidden><i data-lucide="copy"></i></button>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div id="pending" hidden></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

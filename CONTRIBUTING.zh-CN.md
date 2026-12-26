@@ -19,6 +19,7 @@ npm start
 | 想改什么 | 从哪里开始 |
 | --- | --- |
 | 对话、工作区与设置 | [入口](index.html) · [渲染](src/renderer.js) · [预览宿主](preview/main.js) |
+| 快速提问 | [窗口](src/quick-ask/index.html) · [历史记录与待发消息](src/quick-ask/index.js) · [样式](src/quick-ask/index.css) · [请求处理](src/services/quick-ask.js) · [测试](tests/quick-ask.test.js) |
 | Lunadeus 对话与后台任务 | [窗口界面](src/lunadeus/ui.js) · [请求分派](src/lunadeus/dialogue.js) · [任务交接](src/lunadeus/desktop.js) · [测试](tests/lunadeus-public.test.js) |
 | 压缩长对话与保留进度 | [上下文处理](src/services/agent-core.js) · [任务记录](src/services/task-checkpoint.js) |
 | 模型请求及中断恢复 | [模型服务](src/services/providers.js) · [重试](src/services/chat-recovery.js) |

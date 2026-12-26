@@ -21,6 +21,7 @@ The main window uses in-memory data and demo replies. Closing the window clears 
 | Area | Starting points |
 | --- | --- |
 | Chat and workspace | [Main page](index.html) · [Renderer](src/renderer.js) · [Preview host](preview/main.js) |
+| Quick Ask | [Window](src/quick-ask/index.html) · [History and queue](src/quick-ask/index.js) · [Styles](src/quick-ask/index.css) · [Request handling](src/services/quick-ask.js) · [Tests](tests/quick-ask.test.js) |
 | Lunadeus | [Interface](src/lunadeus/ui.js) · [Conversation routing](src/lunadeus/dialogue.js) · [Task handoff](src/lunadeus/desktop.js) · [Tests](tests/lunadeus-public.test.js) |
 | Long conversations | [Context handling](src/services/agent-core.js) · [Task checkpoints](src/services/task-checkpoint.js) |
 | Model connections | [Providers](src/services/providers.js) · [Recovery](src/services/chat-recovery.js) |

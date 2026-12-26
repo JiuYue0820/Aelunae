@@ -1708,7 +1708,7 @@ async function send(resume = null) {
     return;
   }
   let s = resume ? state.sessions.find(item => item.id === resume.sessionId) : active();
-  if (!s || !loaded || (resume && !voice && !queuedList(s).includes(resume.item))) {
+  if (!s || !loaded || (voice && s.archivedAt) || (resume && !voice && !queuedList(s).includes(resume.item))) {
     if (voice) rejectShareCommand(resume);
     return;
   }
@@ -2144,7 +2144,7 @@ async function initialize(initialState) {
     hookReply(session.id, responseState.presentation(reply, responseState.timeline(reply), false).answer);
   };
   $('#sendMessage').onclick = () => {
-    if (window.shareComposer.prepared(active()?.id)) {
+    if (window.shareComposer.canStart(active()?.id)) {
       if (!preparingSend && !turnHistoryBusy && !runs.has(active().id)) window.shareComposer.activate(active().id);
     } else send().catch(showError);
   };
@@ -2212,7 +2212,6 @@ async function initialize(initialState) {
     if (event.type === 'usage') { message.usage = event.usage; if (event.turnUsage) message.turnUsage = event.turnUsage; }
     if (event.type === 'provider_retry') label(`连接重试 ${event.attempt}/${event.limit} · ${(event.waitMs / 1000).toFixed(1)} 秒后继续`);
     if (event.type === 'computer_stage' && foreground) updateComputerStage(event.step, event.detail);
-    if (event.type === 'tool_result' && foreground && event.desktopTiming) recordComputerTiming(event.desktopTiming);
     if (event.type === 'computer_reasoning' && foreground) updateComputerReasoning(event);
     if (event.type === 'provider_switched') { label('已切换模型 · ' + event.modelId + (event.reasoningLevel ? ' · 思考 ' + event.reasoningLevel : '')); if (foreground) notice('后续请求将使用 ' + event.modelId); }
     if (event.type === 'session_continued') {

@@ -10,22 +10,22 @@
 <p align="center">能读写项目文件、操作桌面应用、按时跟进任务的 AI 助手。</p>
 
 <p align="center">
-  <strong>Crescent Test · 0.7.0 R2</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-Setup-0.7.0.exe"><strong>下载 Windows x64 版</strong></a>
+  <strong>Crescent Test · 0.7.0 R3</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-Setup-0.7.0.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · R2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片</strong></a>
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
   <a href="https://jiuyue0820.github.io/Aelunae/">官网</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r2">更新说明</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r3">更新说明</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">Windows / Linux 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/SHA256SUMS.txt">SHA-256 校验值</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -41,7 +41,8 @@
 ## 特色功能
 
 - **对话和文件并排看。** 在工作区浏览项目、编辑代码、预览文档、使用终端。对有记录的修改，可以逐个文件检查和撤销。
-- **让 MonthShare 操作桌面。** 授权选定窗口后，让它填写表单，停在提交前交给你复核。控制面板会显示进度，随时点击「停止」或使用[紧急停止快捷键](#常用快捷键)结束操控。
+- **让 MonthShare 操作桌面。** 授权选定窗口后，让它填写表单，停在提交前交给你复核。控制面板会显示进度，随时点击「停止」或使用[紧急停止快捷键](#常用快捷键)结束操控。 开启 Share 语音后，遇到选择题可以直接说序号或选项名称。
+- **随手快问。** 从[快捷键](#常用快捷键)打开小窗，拖动手柄调整位置。回复会向上展开，生成时可以继续提问，也可以移除待发消息。
 - **和 Lunadeus 边做边聊。** 任务交给 Aelunae 后可以继续说话，完成时会单独收到结果。想自己动手时，说「一步一步教我」，它会留在对话里讲解。
 - **让任务按时回来。** 设置一次性提醒或周期任务，确认时间后，结果会回到原会话。需要执行定时任务时，请保持桌面端运行。
 - **从查资料到做演示。** 用网页搜索收集来源，再让 Selenodesigner 把笔记整理成演示文稿。插件、Skills 和 MCP 服务可以按需启用。
@@ -65,7 +66,7 @@
 
 > 用已经确认的信息写一份邀请函，保存到 `invite.md`。不确定的地方留空。
 
-**已经装过 0.7.0？** R2 沿用版本号，使用新的构建标识。首版收到一次同版本更新提示是正常的。Windows 会分别询问是否下载、是否安装，Linux 需要下载并替换 AppImage。仍连接旧发布仓库的客户端需要手动升级一次。测试前请备份重要数据。
+**已经装过 0.7.0？** Windows 首版和 R2 会提示更新到 R3，版本号仍为 0.7.0。下载与安装分别确认。Mac 请手动替换应用。Linux 仍为 R2，已安装 R2 的用户无需更新。旧客户端若仍连接已停用的发布仓库，请手动升级一次。测试前请备份重要数据。
 
 ## 支持范围
 

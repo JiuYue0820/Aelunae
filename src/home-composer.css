@@ -261,7 +261,7 @@
   width: 100%;
   height: 58px;
   pointer-events: none;
-  color: color-mix(in srgb, var(--home-ink) 72%, var(--accent));
+  color: var(--home-ink);
 }
 #shareWave svg { width: 100%; height: 100%; display: block; }
 #shareWave path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 3.6; }

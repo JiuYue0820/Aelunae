@@ -10,7 +10,7 @@
 
 ## 版本维护
 
-当前下载版本为 Aelunae Crescent Test 0.7.0 R2，发布标签为 desktop-v0.7.0-r2。Windows 安装包在首屏和下载中心各有一处，Linux AppImage 和 macOS DMG 在下载中心。Mac 浏览器的首屏按钮会读取下载中心的 DMG 链接，并注明 Apple 芯片、临时签名及未公证。新版本发布时更新标签、三个平台的文件名、中英文版本标识与签名状态。GitHub Pages 使用主分支 docs 目录，部署时保留 .nojekyll。
+Windows 和 macOS 为 Aelunae Crescent Test 0.7.0 R3，Linux 沿用 R2 的 AppImage 和更新清单，发布标签为 desktop-v0.7.0-r3。Windows 安装包在首屏和下载中心各有一处，Linux AppImage 和 macOS DMG 在下载中心。Mac 浏览器的首屏按钮会读取下载中心的 DMG 链接，并注明 Apple 芯片、临时签名及未公证。新版本发布时更新标签、三个平台的文件名、中英文版本标识与签名状态。GitHub Pages 使用主分支 docs 目录，部署时保留 .nojekyll。
 
 ## 视觉与交互
 

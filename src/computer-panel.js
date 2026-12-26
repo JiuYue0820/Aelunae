@@ -1,7 +1,6 @@
 'use strict';
 let computerStage = 'idle', computerStageDetail = '', computerThinking = 'smart', computerReasoningState = null;
-const computerStageHistory = [];
-const COMPUTER_STAGE_LABELS = { timing: '本轮耗时', idle: '等待桌面任务', windows: '识别应用窗口', focus: '切换目标窗口', desktop: '读取桌面图标', launch: '启动目标应用', observe: '观察屏幕', uia: '检测界面控件', ax: '读取 macOS 辅助功能控件', 'at-spi': '读取 Linux AT-SPI 控件', win32: '检测原生控件', coordinate: '辅助识别坐标', act: '正在执行操作', verify: '复核操作结果', stream: '观察窗口视频流', stream_decide: '分析画面变化', stream_key: '执行游戏按键', stream_track: '本地跟踪游戏目标' };
+const COMPUTER_STAGE_LABELS = { idle: '等待桌面任务', windows: '识别应用窗口', focus: '切换目标窗口', desktop: '读取桌面图标', launch: '启动目标应用', observe: '观察屏幕', uia: '检测界面控件', ax: '读取 macOS 辅助功能控件', 'at-spi': '读取 Linux AT-SPI 控件', win32: '检测原生控件', coordinate: '辅助识别坐标', act: '正在执行操作', verify: '复核操作结果', stream: '观察窗口视频流', stream_decide: '分析画面变化', stream_key: '执行游戏按键', stream_track: '本地跟踪游戏目标' };
 const COMPUTER_THINKING_OPTIONS = [['smart', '智能'], ['off', '关闭'], ['on', '启用']];
 
 function monthSharePluginName(platform = api.platform) {
@@ -147,22 +146,23 @@ function renderShareSwitch(section) {
     const message = meter.quiet ? '未检测到声音，请检查静音或切换麦克风' : '结束 Share 后可切换';
     if (hint.textContent !== message) hint.textContent = message;
   };
-  let revision = 0, installed, gateInstalled, lastStatus;
+  let revision = 0, installed, gateInstalled, lastStatus, disabling = false;
   section.updateShare = value => {
     lastStatus = value;
     revision++;
     installed = value.installed ?? installed;
     gateInstalled = value.gateInstalled ?? gateInstalled;
     const enabled = Boolean(value.active || value.opening || value.prepared);
+    const remembered = state.settings.computerUse?.shareAutoPrepare === true;
     deploy.hidden = gateInstalled !== false || enabled;
     setMicBusy(enabled);
-    input.disabled = false;
-    input.checked = enabled;
+    input.disabled = disabling;
+    input.checked = !disabling && (remembered || enabled);
     level.hidden = !value.active;
     if (level.hidden) level.value = 0;
     input.setAttribute('aria-busy', String(Boolean(value.opening)));
     status.classList.toggle('computer-error', Boolean(value.error));
-    status.textContent = value.error || (value.prepared ? (state.settings.computerUse?.shareAutoPrepare === true
+    status.textContent = value.error || (value.prepared ? (remembered
       ? '模型已就绪，下次启动会自动准备 Share。点击对话框的波浪键开始语音。'
       : '模型已就绪，点击对话框的波浪键开始语音。麦克风尚未开启。')
       : value.connecting ? '正在开启麦克风和桌面控制…'
@@ -170,6 +170,7 @@ function renderShareSwitch(section) {
       : value.active ? '正在监听 · 仅将通过本地修正的文字发送到开启时的对话。'
       : installed === false ? '请先部署本地 X-ASR 语音识别模型。点击开关查看说明。'
       : gateInstalled === false ? '还需要本地语音修正模型，用于过滤杂音、判断新指令和打断。可离线部署。'
+      : remembered ? 'Share 已开启，麦克风已关闭。点击对话框的波浪键重新开始语音。'
       : '本机已部署 X-ASR 和语音修正模型 · 开启前会自检。');
   };
   deploy.onclick = async () => {
@@ -187,7 +188,8 @@ function renderShareSwitch(section) {
     const start = input.getAttribute('aria-busy') !== 'true' && input.checked;
     const sessionId = active()?.id;
     input.disabled = true;
-    input.checked = !start;
+    disabling = !start;
+    input.checked = start;
     setMicBusy(true);
     try {
       if (start) await persist(true);
@@ -199,13 +201,18 @@ function renderShareSwitch(section) {
       // the panel but only a newer user toggle can supersede this preference.
       if (!start || result.prepared || result.active) {
         state.settings.computerUse = { ...state.settings.computerUse, shareAutoPrepare: start };
+        // A stop event can arrive before the updated preference is persisted.
+        window.shareComposer.sync(active()?.id);
+        if (active()) window.modeSwitcher.sync();
         await persist(true);
       }
+      disabling = false;
       if (attempt === shareSwitchAttempt) section.updateShare(ticket === revision ? result : lastStatus);
     } catch (error) {
       if (attempt !== shareSwitchAttempt) return;
-      input.disabled = false;
-      setMicBusy(!start);
+      disabling = input.disabled = false;
+      input.checked = state.settings.computerUse?.shareAutoPrepare === true;
+      setMicBusy(Boolean(lastStatus?.id));
       status.textContent = error.message;
       status.classList.add('computer-error');
     }
@@ -293,7 +300,7 @@ function renderWindowsFeedback(section, settings, saveSetting) {
 
 function renderComputerPanel(pane, back) {
   const windowsOnly = api.platform === 'win32';
-  pane.innerHTML = `<div class="computer-panel"><div class="subpage-header"><button class="icon-btn" id="pluginBack" title="返回插件列表" aria-label="返回插件列表">${icon('arrow-left')}</button><span id="computerPluginTitle" translate="no">${monthSharePluginName()}</span></div><section class="computer-live-card" aria-label="电脑操作状态"><div class="computer-status-line"><span class="computer-status-dot" aria-hidden="true"></span><p id="computerStage" class="computer-compact-status" role="status" aria-live="polite"></p><kbd>Esc / Ctrl+Alt+Esc</kbd></div><p class="computer-status-caption">观察不接管电脑；Esc / Ctrl+Alt+Esc 退出操控。</p>${windowsOnly ? '' : '<p id="computerPlatformStatus" class="computer-status-caption" role="status">正在检查桌面控制…</p>'}<details class="computer-trace"><summary>${icon('list-tree')}<span>执行记录</span><span id="computerTraceCount">0</span>${icon('chevron-down')}</summary><ol id="computerTraceList"></ol></details></section><section class="computer-section" id="monthShareSection"></section><section class="computer-section" id="computerFeedbackSection"></section>${windowsOnly ? `<section class="computer-section computer-thinking"><div class="computer-section-heading"><div><h4>执行思考</h4><p>独立于通用思考强度；对后续模型请求生效。</p></div>${icon('sliders-horizontal')}</div><div class="computer-strategy" role="radiogroup" aria-label="执行思考模式">${COMPUTER_THINKING_OPTIONS.map(([id,label]) => `<button class="computer-strategy-option" type="button" role="radio" data-computer-thinking="${id}" aria-checked="false"><span>${label}${icon('check')}</span></button>`).join('')}</div><p id="computerThinkingFeedback" class="computer-policy-feedback" role="status"></p></section><section class="computer-section" id="computerCoordinateSection"></section>` : ''}<section class="computer-section"><div class="computer-section-heading"><div><h4>当前应用窗口 <span id="computerWindowCount"></span></h4><p>${windowsOnly ? '点击窗口查看截图，不会切换焦点或操作应用。' : '查看当前可见画面，不会切换焦点。'}</p></div><button class="icon-btn" id="refreshWindows" title="刷新窗口" aria-label="刷新窗口">${icon('refresh-cw')}</button></div><label class="computer-window-search">${icon('search')}<input id="computerWindowSearch" type="search" data-field-shell placeholder="查找应用窗口…" aria-label="查找应用窗口" autocomplete="off"></label><div id="windowList" class="computer-window-list" aria-live="polite"></div></section>${windowsOnly ? `<section class="computer-section"><div class="computer-section-heading"><div><h4>程序记忆</h4><p>复用有效定位方式；界面变化后重新验证控件。</p></div><button class="settings-action danger" id="clearComputerMemory">${icon('trash-2')}<span>全部清除</span></button></div><div id="computerMemoryList" class="computer-memory-list" aria-live="polite"><p class="computer-empty">正在读取程序记忆…</p></div></section>` : ''}</div>`;
+  pane.innerHTML = `<div class="computer-panel"><div class="subpage-header"><button class="icon-btn" id="pluginBack" title="返回插件列表" aria-label="返回插件列表">${icon('arrow-left')}</button><span id="computerPluginTitle" translate="no">${monthSharePluginName()}</span></div><section class="computer-live-card" aria-label="电脑操作状态"><div class="computer-status-line"><span class="computer-status-dot" aria-hidden="true"></span><p id="computerStage" class="computer-compact-status" role="status" aria-live="polite"></p><kbd>Esc / Ctrl+Alt+Esc</kbd></div><p class="computer-status-caption">观察不接管电脑；Esc / Ctrl+Alt+Esc 退出操控。</p>${windowsOnly ? '' : '<p id="computerPlatformStatus" class="computer-status-caption" role="status">正在检查桌面控制…</p>'}</section><section class="computer-section" id="monthShareSection"></section><section class="computer-section" id="computerFeedbackSection"></section>${windowsOnly ? `<section class="computer-section computer-thinking"><div class="computer-section-heading"><div><h4>执行思考</h4><p>独立于通用思考强度；对后续模型请求生效。</p></div>${icon('sliders-horizontal')}</div><div class="computer-strategy" role="radiogroup" aria-label="执行思考模式">${COMPUTER_THINKING_OPTIONS.map(([id,label]) => `<button class="computer-strategy-option" type="button" role="radio" data-computer-thinking="${id}" aria-checked="false"><span>${label}${icon('check')}</span></button>`).join('')}</div><p id="computerThinkingFeedback" class="computer-policy-feedback" role="status"></p></section><section class="computer-section" id="computerCoordinateSection"></section>` : ''}<section class="computer-section"><div class="computer-section-heading"><div><h4>当前应用窗口 <span id="computerWindowCount"></span></h4><p>${windowsOnly ? '点击窗口查看截图，不会切换焦点或操作应用。' : '查看当前可见画面，不会切换焦点。'}</p></div><button class="icon-btn" id="refreshWindows" title="刷新窗口" aria-label="刷新窗口">${icon('refresh-cw')}</button></div><label class="computer-window-search">${icon('search')}<input id="computerWindowSearch" type="search" data-field-shell placeholder="查找应用窗口…" aria-label="查找应用窗口" autocomplete="off"></label><div id="windowList" class="computer-window-list" aria-live="polite"></div></section>${windowsOnly ? `<section class="computer-section"><div class="computer-section-heading"><div><h4>程序记忆</h4><p>复用有效定位方式；界面变化后重新验证控件。</p></div><button class="settings-action danger" id="clearComputerMemory">${icon('trash-2')}<span>全部清除</span></button></div><div id="computerMemoryList" class="computer-memory-list" aria-live="polite"><p class="computer-empty">正在读取程序记忆…</p></div></section>` : ''}</div>`;
   const panel = pane.querySelector('.computer-panel');
   panel.querySelector('#pluginBack').onclick = back;
   renderComputerFeedbackSettings(panel.querySelector('#computerFeedbackSection'), windowsOnly);
@@ -377,32 +384,14 @@ function renderComputerStage() {
     }
     label.closest('.computer-live-card')?.classList.toggle('is-active', computerStage !== 'idle');
   }
-  const list = $('#computerTraceList'), count = $('#computerTraceCount'); if(count) count.textContent = String(computerStageHistory.length);
-  if(list) list.innerHTML = computerStageHistory.length ? computerStageHistory.map(item => `<li><span class="computer-trace-mark" aria-hidden="true"></span><span>${escape(COMPUTER_STAGE_LABELS[item.step]||item.step)}${item.detail ? `<small>${escape(item.detail)}</small>` : ''}</span><time>${escape(new Date(item.at).toLocaleTimeString([], { hour:'2-digit',minute:'2-digit',second:'2-digit' }))}</time></li>`).join('') : '<li class="computer-empty">任务开始后显示实际执行步骤。</li>';
 }
 function resetComputerStage() {
   if (computerStage === 'idle') return;
   computerStage = 'idle'; computerStageDetail = '';
   renderComputerStage();
 }
-function recordComputerTiming(timing) {
-  const parts = timing.localDecision ? ['本地执行'] : ['第 ' + timing.round + ' 轮', '模型 ' + timing.modelMs + ' ms'];
-  parts.push('工具 ' + timing.toolMs + ' ms');
-  if (timing.visualSource === 'stream') parts.push(timing.streamReused ? '复用窗口流' : '窗口视频流');
-  else if (timing.visualSource === 'screenshot') parts.push(timing.streamFallback ? '视频回退截图' : '截图');
-  else if (timing.windowMotion) parts.push('控件 + 视频 ' + timing.windowMotion.samples + ' 帧');
-  if (timing.asrTailMs != null) parts.push('首字 ' + timing.asrFirstMs + ' ms', '停口后约 ' + timing.asrTailMs + ' ms',
-    '指令启动 ' + (timing.voiceDispatchMs ?? timing.voiceQueueMs) + ' ms');
-  if (timing.frameAgeMs != null) parts.push('帧龄 ' + timing.frameAgeMs + ' ms');
-  appendComputerTrace('timing', parts.join(' · '));
-}
 function updateComputerStage(step, detail = '') {
   computerStage = step;
   computerStageDetail = String(detail || '');
-  appendComputerTrace(step, computerStageDetail);
-}
-function appendComputerTrace(step, detail) {
-  computerStageHistory.push({step,detail,at:Date.now()});
-  // Display records only; never remove model context, messages or tool results.
-  if(computerStageHistory.length >= 150) computerStageHistory.splice(0,100); renderComputerStage();
+  renderComputerStage();
 }

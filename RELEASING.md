@@ -6,9 +6,9 @@ Windows and Linux check this repository for releases about 12 seconds after laun
 
 ## Publish a build
 
-1. Build Windows x64, Linux x86_64 and macOS arm64 from a single snapshot in the full desktop project. The public preview does not include the production packaging environment. Keep the Windows and Linux build IDs, UTC timestamps and generated manifests. Build the DMG on Apple silicon. Verify the mounted app, its nested signatures and the native helper. State the signing and notarization status in the release notes.
-2. Create a draft with a new tag. A normal version can use `v0.7.0`. To rebuild the same app version, use a distinct tag such as `desktop-v0.7.0-r2` with new build IDs. The updater skips drafts and GitHub prereleases.
-3. Upload the matching files to the same draft.
+1. Build the platforms being updated from a single snapshot in the full desktop project. The public preview does not include the production packaging environment. Keep the Windows and Linux build IDs, UTC timestamps and generated manifests. Build the DMG on Apple silicon. Verify the mounted app, its nested signatures and the native helper. State the signing and notarization status in the release notes.
+2. Create a draft with a new tag. A normal version can use `v0.7.0`. To rebuild the same app version, use a distinct tag such as `desktop-v0.7.0-r2` with a new build ID for each rebuilt Windows or Linux package. The updater skips drafts and GitHub prereleases.
+3. Upload the matching files to the same draft. For an unchanged platform, carry over its exact package and companion files from the last release. Check the digests and build ID and label the original revision on the download page. This keeps the Latest manifest available during API rate limits.
 
 | Target | Assets |
 | --- | --- |
