@@ -18,11 +18,24 @@ const language = document.querySelector('#language');
 const options = document.querySelector('#options');
 const description = document.querySelector('meta[name="description"]');
 const titles = [document.title, 'Aelunae Crescent Test · Desktop AI assistant | Download'];
-const descriptions = [description.content, 'Explore desktop control, scheduling, memory and extensions in Aelunae. Download Crescent Test for Windows or Linux.'];
+const descriptions = [description.content, 'Explore desktop control, scheduling, memory and extensions in Aelunae. Download Crescent Test for Windows, macOS or Linux.'];
 const canvas = hero.querySelector('canvas');
 let water;
 let paused = reducedMotion.matches;
 let currentFeature = choices[0];
+
+// The browser may mask the CPU. Show the architecture alongside the Mac download.
+if (/^Mac/.test(navigator.platform) && navigator.maxTouchPoints < 2) {
+  const primary = hero.querySelector('.primary');
+  const label = primary.querySelector('span');
+  primary.href = document.querySelector('#macos .button').href;
+  primary.querySelector('use').setAttribute('href', '#apple');
+  label.textContent = '下载 Mac 测试版';
+  label.dataset.en = 'Download for Mac';
+  const notice = document.querySelector('#macos-notice');
+  notice.hidden = false;
+  primary.setAttribute('aria-describedby', notice.id);
+}
 
 // Keep the Chinese document readable without JS. Translate only text leaves
 // so links, SVGs and focus survive runtime locale changes.

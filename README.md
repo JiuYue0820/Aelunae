@@ -14,12 +14,18 @@
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-Setup-0.7.0.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon</strong></a>
+  <br>
+  <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
   <a href="https://jiuyue0820.github.io/Aelunae/">Website</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r2">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">Windows / Linux SHA-256</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
   <a href="#support">Support</a>
 </p>
@@ -35,7 +41,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 ## Features
 
 - **Work in a project folder.** Browse files, edit code, preview documents and use the terminal alongside chat. Review tracked edits and undo individual file changes.
-- **Use desktop apps with MonthShare.** Authorize a window, follow the actions in the control panel and stop with **Ctrl + Alt + Esc**. For example, ask Aelunae to fill out a form and leave it open for review.
+- **Use desktop apps with MonthShare.** Authorize a window, follow the actions in the control panel and use **Stop** or the [emergency shortcut](#keyboard-shortcuts) to end control. For example, ask Aelunae to fill out a form and leave it open for review.
 - **Keep talking with Lunadeus.** Hand off a task and continue the conversation while it runs. Lunadeus reports the result separately. Ask for a walkthrough when you want to do the steps yourself.
 - **Schedule follow-ups.** Set a one-time reminder or a recurring task. Confirm the schedule and find the result in the original conversation. Keep the desktop app running for scheduled work.
 - **Research and create.** Collect sources with Web Search, then ask Selenodesigner to turn the notes into a presentation. Enable the plugins, Skills and MCP servers you need.
@@ -47,7 +53,9 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 | --- | --- | --- |
 | Windows 10 version 1809 or later, x64 | Run the `.exe` installer. This test build is unsigned. | Available with permission |
 | Linux x86_64 | Allow the AppImage to run as a program, then open it. | Local X11 only. Unavailable on Wayland and XWayland. |
-| macOS | No package for this release | — |
+| macOS 13 or later, Apple silicon | Open the DMG and drag Aelunae to Applications. | Window control requires Accessibility. Screenshots also require Screen Recording. |
+
+**The Mac test build** runs on Apple silicon only. macOS may block the first launch because this build lacks a Developer ID signature and Apple notarization. To update, quit Aelunae and replace it with the app from the new DMG.
 
 1. Open **Settings → Model**. Choose a provider preset or add your own endpoint. Enter the model ID and the API key if required.
 2. Select the model, start a new chat and choose a project folder. Start with a copy of a small project.
@@ -74,11 +82,11 @@ Model capabilities vary. Choose a vision model for screenshots and a model with 
 
 ### Keyboard shortcuts
 
-| Shortcut | Action |
-| --- | --- |
-| **Ctrl + Shift + Space** | Open Quick Ask |
-| **Ctrl + Shift + F9** | Ask about the screen |
-| **Ctrl + Alt + Esc** | Stop desktop control |
+| Windows and Linux | macOS | Action |
+| --- | --- | --- |
+| Ctrl + Shift + Space | ⌘ + Shift + Space | Open Quick Ask |
+| Ctrl + Shift + F9 | ⌘ + Shift + F9 | Ask about the screen |
+| Ctrl + Alt + Esc | Control + Option + Esc | Stop desktop control |
 
 ## Support
 

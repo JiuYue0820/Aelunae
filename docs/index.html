@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06060e">
   <title>Aelunae Crescent Test · AI 桌面助手 | 官方下载</title>
-  <meta name="description" content="Aelunae 可以在你的授权下操作桌面、安排任务、调用扩展。了解各项功能，下载 Windows 与 Linux Crescent 测试版。">
+  <meta name="description" content="Aelunae 可以在你的授权下操作桌面、安排任务、调用扩展。了解各项功能，下载适用于 Windows、macOS 和 Linux 的 Crescent 测试版。">
   <link rel="icon" href="./assets/app-icon.svg">
   <link rel="preload" as="image" href="./assets/luna.webp">
   <link rel="stylesheet" href="./site.css">
@@ -76,6 +76,7 @@
           <a class="primary" href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-Setup-0.7.0.exe"><svg><use href="#win"/></svg><span data-en="Download for Windows">下载 Windows 版</span></a>
           <a class="secondary" href="#download-center"><span data-en="All platforms">其他平台</span><svg><use href="#arrow"/></svg></a>
         </div>
+        <p id="macos-notice" hidden data-en="Apple silicon · Ad hoc signed · Not notarized by Apple">Apple 芯片 · 临时签名 · 未经 Apple 公证</p>
       </div>
       <div class="controls">
         <div class="transport">
@@ -139,9 +140,10 @@
             <p data-en="x86_64 · Desktop control requires X11">x86_64 · 桌面操控需要 X11</p>
             <a class="button" aria-label="下载 Linux AppImage" data-label="Download for Linux" href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-linux-x86_64.AppImage"><svg><use href="#download"/></svg><span data-en="Download AppImage">下载 AppImage</span></a>
           </div>
-          <div class="platform unavailable">
+          <div class="platform" id="macos">
             <h3><svg><use href="#apple"/></svg>macOS</h3>
-            <p data-en="macOS 13 or later · Apple silicon">macOS 13 及以上 · Apple Silicon</p><span data-en="Coming later">暂未发布</span>
+            <p id="macos-requirements"><span data-en="macOS 13+ · Apple silicon">macOS 13 及以上 · Apple 芯片</span><br><span data-en="Ad hoc signed · Not notarized by Apple">临时签名 · 未经 Apple 公证</span></p>
+            <a class="button" aria-label="下载适用于 Apple 芯片的 Mac 测试版" data-label="Download the Mac test build for Apple silicon" aria-describedby="macos-requirements" href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg"><svg><use href="#download"/></svg><span data-en="Download .dmg">下载 .dmg</span></a>
           </div>
         </div>
 
@@ -152,11 +154,13 @@
         <details><summary><span data-en="How do I start my first chat?">安装后，怎么开始第一次对话？</span><svg><use href="#plus"/></svg></summary>
           <p data-en="Open Settings, select Model and add your provider. Enter the service URL and API key, choose a model, then open a new chat.">打开「设置」里的「模型」，添加你使用的模型服务，填写相应的服务地址和密钥。选择模型后，回到「新对话」就能发送消息。</p></details>
         <details><summary><span data-en="How do I stop desktop control?">如何停止正在进行的桌面操作？</span><svg><use href="#plus"/></svg></summary>
-          <p data-en="Click Stop in the control panel or press Ctrl + Alt + Esc. Other conversations can continue.">在控制面板里点击停止，或按下 Ctrl + Alt + Esc 紧急停止当前桌面操控。其他会话可以继续运行。</p></details>
+          <p data-en="Click Stop in the control panel or press Ctrl + Alt + Esc (Control + Option + Esc on Mac). Other conversations can continue.">在控制面板里点击停止，或按下 Ctrl + Alt + Esc（Mac 上按 Control + Option + Esc）紧急停止当前桌面操控。其他会话可以继续运行。</p></details>
         <details><summary><span data-en="How do I run the AppImage on Linux?">Linux 上如何运行 AppImage？</span><svg><use href="#plus"/></svg></summary>
           <p data-en="In the file permissions, allow the AppImage to run as a program, then double-click it. Desktop control requires a local X11 session and is disabled on Wayland and XWayland.">下载后，在文件属性的权限设置中允许作为程序执行，再双击打开。桌面操控需要本地 X11 会话，Wayland 和 XWayland 下会停用这项功能。</p></details>
+        <details><summary><span data-en="What should I know before installing on a Mac?">在 Mac 上安装前需要了解什么？</span><svg><use href="#plus"/></svg></summary>
+          <p data-en="This test build requires an Apple silicon Mac running macOS 13 or later. Open the DMG and drag Aelunae into Applications. The app has an ad hoc signature and no Apple notarization, so macOS may block it. Desktop control needs Accessibility permission. Screenshots also need Screen Recording permission.">测试版适用于搭载 Apple 芯片并运行 macOS 13 及以上系统的 Mac。打开 DMG，将 Aelunae 拖入「应用程序」。应用使用临时签名，未经 Apple 公证，系统可能阻止打开。操控窗口需要辅助功能权限，截图还需屏幕录制权限。</p></details>
         <details><summary><span data-en="How do I update Aelunae?">如何获取版本更新？</span><svg><use href="#plus"/></svg></summary>
-          <p data-en="Crescent Test checks for updates on Windows and Linux. Confirm the Windows download and installation separately. On Linux, open the download and replace your AppImage. Older editions that used the retired repository need one manual upgrade.">Crescent Test 在 Windows 和 Linux 上自动检查更新。Windows 分别确认下载和安装，Linux 点击下载后手动替换 AppImage。仍使用旧发布仓库的版本需先手动升级一次。</p></details>
+          <p data-en="Crescent Test checks for updates on Windows and Linux. Confirm the Windows download and installation separately. On Linux, open the download and replace your AppImage. On Mac, quit Aelunae and replace it with the app from the new DMG. Older editions that used the retired repository need one manual upgrade.">Crescent Test 在 Windows 和 Linux 上自动检查更新。Windows 分别确认下载和安装，Linux 点击下载后手动替换 AppImage。Mac 请退出应用，下载新版 DMG 并替换旧版。仍使用旧发布仓库的版本需先手动升级一次。</p></details>
       </div>
     </section>
   </main>

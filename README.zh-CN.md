@@ -14,12 +14,18 @@
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-Setup-0.7.0.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片</strong></a>
+  <br>
+  <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
   <a href="https://jiuyue0820.github.io/Aelunae/">官网</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.7.0-r2">更新说明</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">SHA-256 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/SHA256SUMS.txt">Windows / Linux 校验值</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r2/Aelunae-0.7.0-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -35,7 +41,7 @@
 ## 特色功能
 
 - **对话和文件并排看。** 在工作区浏览项目、编辑代码、预览文档、使用终端。对有记录的修改，可以逐个文件检查和撤销。
-- **让 MonthShare 操作桌面。** 授权选定窗口后，让它填写表单，停在提交前交给你复核。控制面板会显示进度，随时按 **Ctrl + Alt + Esc** 停止操控。
+- **让 MonthShare 操作桌面。** 授权选定窗口后，让它填写表单，停在提交前交给你复核。控制面板会显示进度，随时点击「停止」或使用[紧急停止快捷键](#常用快捷键)结束操控。
 - **和 Lunadeus 边做边聊。** 任务交给 Aelunae 后可以继续说话，完成时会单独收到结果。想自己动手时，说「一步一步教我」，它会留在对话里讲解。
 - **让任务按时回来。** 设置一次性提醒或周期任务，确认时间后，结果会回到原会话。需要执行定时任务时，请保持桌面端运行。
 - **从查资料到做演示。** 用网页搜索收集来源，再让 Selenodesigner 把笔记整理成演示文稿。插件、Skills 和 MCP 服务可以按需启用。
@@ -47,7 +53,9 @@
 | --- | --- | --- |
 | Windows 10 1809 及以上，x64 | 运行 `.exe` 安装包。当前测试版未签名。 | 授权后可用 |
 | Linux x86_64 | 在文件属性中允许 AppImage 作为程序执行，再双击打开。 | 仅支持本地 X11。Wayland 和 XWayland 下不可用。 |
-| macOS | 本次暂未发布 | — |
+| macOS 13 及以上，Apple 芯片 | 打开 DMG，将 Aelunae 拖入「应用程序」。 | 窗口操控需要辅助功能权限，截图还需屏幕录制权限。 |
+
+**Mac 测试版** 仅适用于 Apple 芯片。由于未使用 Developer ID 签名，也未经过 Apple 公证，macOS 可能会阻止首次打开。更新时请退出应用，下载新的 DMG 并替换旧版。
 
 1. 打开 **设置 → 模型**，选择预设服务商或自行填写接口地址，输入模型 ID 和服务商要求的密钥。
 2. 选好模型，新建对话，选择一个项目文件夹。第一次体验可以先用小项目的副本。
@@ -74,11 +82,11 @@
 
 ### 常用快捷键
 
-| 快捷键 | 功能 |
-| --- | --- |
-| **Ctrl + Shift + Space** | 打开快速提问 |
-| **Ctrl + Shift + F9** | 针对屏幕内容提问 |
-| **Ctrl + Alt + Esc** | 紧急停止桌面操控 |
+| Windows 和 Linux | macOS | 功能 |
+| --- | --- | --- |
+| Ctrl + Shift + Space | ⌘ + Shift + Space | 打开快速提问 |
+| Ctrl + Shift + F9 | ⌘ + Shift + F9 | 针对屏幕内容提问 |
+| Ctrl + Alt + Esc | Control + Option + Esc | 紧急停止桌面操控 |
 
 ## 帮助与支持
 
