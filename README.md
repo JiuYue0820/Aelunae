@@ -10,22 +10,22 @@
 <p align="center">A desktop AI you can redirect by voice.</p>
 
 <p align="center">
-  <strong>Crescent · 0.8.1 Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/Aelunae-Setup-0.8.1.exe"><strong>Download for Windows x64</strong></a>
+  <strong>Crescent · 0.9.0 Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-Setup-0.9.0.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.7.0 R2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.8.0</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.9.0</strong></a>
   <br>
   <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
   <a href="https://aelunae.com/">Website</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.8.1">Release notes</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.0">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/SHA256SUMS.txt">SHA-256 checksums</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
   <a href="#support">Support</a>
 </p>
@@ -34,7 +34,7 @@
 
 The screening has moved. When Aelunae asks which files need the new address, say **“first and third”** to pick the poster and the invitation. Leave the signup form alone. If you change your mind during a desktop task, give a new instruction by voice. Permission requests still need manual confirmation.
 
-[**Try the two-question demo →**](https://aelunae.com/try/) · Click through sample replies without a microphone or installation. The desktop app needs a separate local speech model for MonthShare. Multi-select voice answers are available on Windows and Mac.
+[**Try the two-question demo →**](https://aelunae.com/try/) · Click through sample replies without a microphone or installation. Install local speech recognition in Settings → Plugins → MonthShare → Share with **一键部署**. Multi-select voice answers are available on Windows and Mac.
 
 ### From a brief to a finished draft
 
@@ -72,7 +72,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 
 > Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
 
-**Install pre-releases manually.** Windows 0.8.1 guards against repeated input during screen transitions. Mac stays on 0.8.0 and Linux on 0.7.0 R2. Back up important work first.
+**Coming from an earlier build?** Install 0.9.0 manually. Windows and Mac now check for new previews on startup and every six hours. Downloads require confirmation. Replace the app manually on Mac. Linux stays on 0.7.0 R2.
 
 ## What works with Aelunae
 
@@ -81,7 +81,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 | Model APIs | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Google Gemini |
 | Provider presets | Examples include DeepSeek, Kimi, MiniMax, Qwen, Z.ai, OpenRouter and SiliconFlow. |
 | Local models | Connect to Ollama or use a compatible local model file with your own `llama-server` installation. |
-| Voice | Lunadeus needs its own main model and speech recognition service. Speech synthesis is optional. MonthShare voice control requires additional local speech models. |
+| Voice | Lunadeus needs its own main model and speech recognition service. Speech synthesis is optional. MonthShare setup downloads the local recognizer and runtime. The setup button hides once installed. |
 | Messaging | Built-in adapters for Telegram, Discord and Slack. WeChat, Feishu, Teams, Matrix and other supported channels require a separate bridge. |
 | Interface languages | English, Simplified Chinese, Japanese, Korean, German, French, Spanish, Italian, Brazilian Portuguese and Russian |
 

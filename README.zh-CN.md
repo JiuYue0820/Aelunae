@@ -10,22 +10,22 @@
 <p align="center">能听你改主意的 AI 桌面助手。</p>
 
 <p align="center">
-  <strong>Crescent · 0.8.1 Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/Aelunae-Setup-0.8.1.exe"><strong>下载 Windows x64 版</strong></a>
+  <strong>Crescent · 0.9.0 Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-Setup-0.9.0.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.7.0 R2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.8.0</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.0</strong></a>
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
   <a href="https://aelunae.com/">官网</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.8.1">更新说明</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.0">更新说明</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.1/SHA256SUMS.txt">SHA-256 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/SHA256SUMS.txt">SHA-256 校验值</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.8.0/Aelunae-0.8.0-macos-arm64.dmg.sha256">Mac 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -34,7 +34,7 @@
 
 电影快开场了，临时换了场地。Aelunae 问你要改海报、报名表还是邀请函。说一句 **「第一个和第三个」**，就选好了海报和邀请函，报名表照旧。操作窗口时也能开口纠正下一步，涉及权限仍需手动确认。
 
-[**点两下试试语音问答 →**](https://aelunae.com/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。桌面端的 MonthShare 语音需要另配本地语音模型，语音多选适用于 Windows 和 Mac 测试版。
+[**点两下试试语音问答 →**](https://aelunae.com/try/zh/) 网页用点击模拟回答，无需安装或开启麦克风。在「设置 → 插件 → MonthShare → Share」点击「一键部署」安装本地语音模型，语音多选适用于 Windows 和 Mac 测试版。
 
 ### 从一份策划稿到一场露天电影
 
@@ -72,7 +72,7 @@
 
 > 用已经确认的信息写一份邀请函，保存到 `invite.md`。不确定的地方留空。
 
-**预发布版请手动安装。** Windows 0.8.1 修复共享画面切换时的重复输入问题。Mac 保留 0.8.0，Linux 为 0.7.0 R2。测试前请备份重要数据。
+**旧版用户请先手动安装 0.9.0。** Windows 和 Mac 启动后及每六小时自动检查后续预发布更新，下载前需要确认。Mac 请手动替换应用。Linux 保持 0.7.0 R2。
 
 ## 支持范围
 
@@ -81,7 +81,7 @@
 | 模型接口 | OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Google Gemini |
 | 服务商预设 | 包括 DeepSeek、Kimi、MiniMax、通义千问、Z.ai、OpenRouter 和硅基流动等。 |
 | 本地模型 | 连接 Ollama，或使用自行安装的 `llama-server` 加载兼容的本地模型文件。 |
-| 语音 | Lunadeus 需要单独配置主模型和语音识别服务，语音合成可选。MonthShare 语音操控需要额外部署本地语音模型。 |
+| 语音 | Lunadeus 需要单独配置主模型和语音识别服务，语音合成可选。MonthShare 首次部署需要联网，完成后安装按钮会自动隐藏。 |
 | 消息渠道 | 内置 Telegram、Discord、Slack 适配器。微信、飞书、Teams、Matrix 等渠道需要另行部署桥接服务。 |
 | 界面语言 | 简体中文、英语、日语、韩语、德语、法语、西班牙语、意大利语、巴西葡萄牙语、俄语 |
 
