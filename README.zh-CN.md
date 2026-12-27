@@ -13,9 +13,9 @@
   <strong>Crescent · 0.9.2 Pre-release</strong><br>
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-Setup-0.9.2.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.7.0 R2</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-0.9.2-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.9.2</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.0</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-0.9.2-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.2</strong></a>
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
@@ -25,7 +25,7 @@
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/SHA256SUMS.txt">Windows SHA-256 校验值</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg.sha256">Mac 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-0.9.2-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -72,7 +72,7 @@
 
 > 用已经确认的信息写一份邀请函，保存到 `invite.md`。不确定的地方留空。
 
-**Windows 0.9.2** 改进了 MonthShare 在 3D 场景中的连续移动和靠近障碍物时的提前松键。Windows 0.9.2 会在启动时及每六小时检查预发布更新，更早版本请手动下载安装。Mac 保持 0.9.0，Linux 保持 0.7.0 R2。
+**Windows 0.9.2** 改进了 MonthShare 在 3D 场景中的连续移动和靠近障碍物时的提前松键。Windows 0.9.2 会在启动时及每六小时检查预发布更新，更早版本请手动下载安装。Mac 保持 0.9.2，Linux 保持 0.9.2。
 
 ## 支持范围
 
