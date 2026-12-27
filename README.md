@@ -10,8 +10,8 @@
 <p align="center">A desktop AI you can redirect by voice.</p>
 
 <p align="center">
-  <strong>Crescent · 0.9.1 Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.1/Aelunae-Setup-0.9.1.exe"><strong>Download for Windows x64</strong></a>
+  <strong>Crescent · 0.9.2 Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-Setup-0.9.2.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.7.0-r3/Aelunae-0.7.0-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.7.0 R2</strong></a>
   &nbsp; · &nbsp;
@@ -21,9 +21,9 @@
   <br>
   <a href="https://aelunae.com/">Website</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.1">Release notes</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.2">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.1/SHA256SUMS.txt">Windows SHA-256</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/SHA256SUMS.txt">Windows SHA-256</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.0/Aelunae-0.9.0-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
@@ -72,7 +72,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 
 > Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
 
-**MonthShare on Windows 0.9.1** supports longer continuous movement and early braking near obstacles in 3D scenes. Windows 0.9.0 checks for previews at startup and every six hours. On older versions, use the installer above. Mac remains on 0.9.0 and Linux on 0.7.0 R2.
+**MonthShare on Windows 0.9.2** supports longer continuous movement and early braking near obstacles in 3D scenes. Windows 0.9.2 checks for previews at startup and every six hours. On older versions, use the installer above. Mac remains on 0.9.0 and Linux on 0.7.0 R2.
 
 ## What works with Aelunae
 
