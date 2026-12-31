@@ -10,22 +10,22 @@
 <p align="center">在你的电脑上查资料、写代码、做设计、操作软件的通用 AI 智能体。</p>
 
 <p align="center">
-  <strong>Crescent · 0.9.2-fix Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-Setup-0.9.2-fix.exe"><strong>下载 Windows x64 版</strong></a>
+  <strong>Crescent · 0.9.3 Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3/Aelunae-Setup-0.9.3.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-0.9.2-fix-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.9.2-fix</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3/Aelunae-0.9.3-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.9.3</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-0.9.2-fix-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.2-fix</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3/Aelunae-0.9.3-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.3</strong></a>
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
   <a href="https://aelunae.com/">官网</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.2-fix">更新说明</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.3">更新说明</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/SHA256SUMS.txt">SHA-256 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3/SHA256SUMS.txt">SHA-256 校验值</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-0.9.2-fix-macos-arm64.dmg.sha256">Mac 校验值</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3/Aelunae-0.9.3-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -79,7 +79,7 @@ Aelunae 可以在同一个项目里使用网页、文件、终端和你授权的
 
 > 根据刚才读到的内容，写一份给新同事的上手指南，保存为 `START.md`。没验证过的步骤请标出来。
 
-**0.9.2-fix 更新** · Ultracode 能指出错误的任务字段，并将并行工具调用的参数分开处理。单击停止会等待本轮完成，双击可立即结束。macOS 0.9.2 及更早版本请手动下载上方的 DMG。
+**0.9.3 更新** · 支持用常见中文关键词查找技能和插件。MonthShare 改进了画面过期后的恢复流程，连续目标确认上限提高到 50 次，并保留重复输入保护。
 
 ## 支持范围
 
