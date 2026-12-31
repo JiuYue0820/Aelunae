@@ -10,22 +10,22 @@
 <p align="center">A desktop AI you can redirect by voice.</p>
 
 <p align="center">
-  <strong>Crescent · 0.9.2 Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-Setup-0.9.2.exe"><strong>Download for Windows x64</strong></a>
+  <strong>Crescent · 0.9.2-fix Pre-release</strong><br>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-Setup-0.9.2-fix.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-0.9.2-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.9.2</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-0.9.2-fix-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.9.2-fix</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-0.9.2-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.9.2</strong></a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-0.9.2-fix-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.9.2-fix</strong></a>
   <br>
   <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
   <a href="https://aelunae.com/">Website</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.2">Release notes</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.2-fix">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/SHA256SUMS.txt">SHA-256 checksums</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2/Aelunae-0.9.2-macos-arm64.dmg.sha256">Mac SHA-256</a>
+  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.2-fix/Aelunae-0.9.2-fix-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
   <a href="#support">Support</a>
 </p>
@@ -72,7 +72,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 
 > Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
 
-**MonthShare on Windows 0.9.2** supports longer continuous movement and early braking near obstacles in 3D scenes. Windows 0.9.2 checks for previews at startup and every six hours. On older versions, use the installer above. Mac and Linux are now also on 0.9.2.
+**New in 0.9.2-fix** · Ultracode identifies invalid task fields and keeps parallel tool calls separate. Click Stop to finish the round or double-click to cancel immediately. On macOS 0.9.2 or earlier, download the DMG above manually.
 
 ## What works with Aelunae
 
