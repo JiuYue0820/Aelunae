@@ -17,8 +17,8 @@ const largeImage = dialog.querySelector('img');
 const language = document.querySelector('#language');
 const options = document.querySelector('#options');
 const description = document.querySelector('meta[name="description"]');
-const titles = [document.title, 'Aelunae · A desktop AI you can redirect by voice | Download'];
-const descriptions = [description.content, 'Guide Aelunae in a window you choose, keep chatting during background tasks and review file changes. Download the test build for Windows, Apple silicon Mac or Linux.'];
+const titles = [document.title, 'Aelunae · A general-purpose desktop AI agent | Download'];
+const descriptions = [description.content, 'Research, analyze data, code, design and work in your apps with Aelunae. Split projects across multiple agents on Windows, macOS and Linux.'];
 const canvas = hero.querySelector('canvas');
 let water;
 let paused = reducedMotion.matches;
@@ -57,7 +57,9 @@ function updateMotionLabel() {
 function updatePreview() {
   const id = currentFeature.dataset.screen;
   image.src = './assets/' + id + (english ? '-en' : '') + '.webp';
-  image.alt = 'Aelunae · ' + currentFeature.textContent;
+  image.alt = id === 'ultracode'
+    ? (english ? 'Ultracode example · Three agents prepare study guides before a read-only review' : 'Ultracode 流程示意图 · 三位智能体分科制作讲义，再交给只读智能体复核')
+    : 'Aelunae · ' + currentFeature.textContent;
   if (dialog.open) {
     largeImage.src = image.src;
     largeImage.alt = image.alt;

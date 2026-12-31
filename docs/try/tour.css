@@ -15,17 +15,27 @@ main { display: grid; grid-template-columns: .98fr 1.02fr; align-items: center; 
 h1,h2,p,ol { margin: 0 }
 h1 { font-size: clamp(42px,5vw,69px); line-height: 1.18; font-weight: 610; letter-spacing: -.055em; margin: 24px 0 }
 h1:lang(en) { font-size: clamp(40px,4.3vw,60px) }
+h1:lang(zh-CN) { letter-spacing: -.025em }
 h1 span, .kicker { color: #cdb4ff }
 .kicker { font-weight: 570; font-size: 13px; letter-spacing: .15em }
 .brief { font-size: clamp(18px,1.5vw,22px); max-width: 23em; line-height: 1.6; text-wrap: pretty }
 .note, .more .note { color: #b5b2c9; font-size: 14px; margin-top: 15px }
-.stage { position: relative; isolation: isolate; padding: 84px 16px 30px; min-height: 490px; display: grid; align-content: center; justify-items: center }
-.scene { position: absolute; inset: 0; background: url('../assets/luna.webp') center 10% / min(96%,460px) auto no-repeat, url('../assets/stars.webp') center/cover, url('../assets/space.webp') center/cover; mask-image: radial-gradient(ellipse 69% 65%, black 46%,transparent 90%); z-index: -1 }
-.card { width: min(100%,390px); border-radius: 18px; background: linear-gradient(125deg,#242135f7,#12111bfa); border: 1px solid #ffffff26; padding: 24px 26px; box-shadow: 0 18px 55px #02021070 }
+.stage { position: relative; isolation: isolate; padding: 72px 16px 30px; min-height: 490px; display: grid; align-content: center; justify-items: center }
+.scene { position: absolute; inset: 0; background: url('../assets/luna.webp') center 2% / min(105%,520px) auto no-repeat, url('../assets/stars.webp') center/cover, url('../assets/space.webp') center/cover; mask-image: radial-gradient(ellipse 69% 65%, black 46%,transparent 90%); z-index: -1 }
+.card { width: min(100%,430px); border-radius: 18px; background: linear-gradient(125deg,#242135f7,#12111bfa); border: 1px solid #ffffff26; padding: 24px 26px; box-shadow: 0 18px 55px #02021070 }
 .status,#hint { font-size: 14px; color: #cac6df }
 #count { margin-left: auto; font-variant-numeric: tabular-nums }
 .status i { height: 16px; width: 20px; background: repeating-linear-gradient(90deg,#cfbeff 0 2px, transparent 2px 4px); clip-path: polygon(0 38%,20% 38%,20% 19%,40% 19%,40% 0,60% 0,60% 25%,80% 25%,80% 39%,100% 39%,100% 61%,80% 61%,80% 75%,60% 75%,60% 100%,40% 100%,40% 81%,20% 81%,20% 62%,0 62%) }
 #question { font-size: 20px; font-weight: 580; line-height: 1.4; margin: 18px 0; outline: 0 }
+#replies:empty { display: none }
+#choices button {
+  width: 100%; text-align: left; padding: 9px 30px 9px 12px; position: relative;
+  color: #f7f6ff; background: #ffffff0a; border-radius: 10px; font-weight: 450;
+}
+#choices button::after { content: '→'; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #cdb4ff }
+#choices button:hover, #choices button:focus-visible { background: #b99bff26 }
+#choices li:has(button)::before { display: none }
+#hint { text-wrap: pretty }
 ol { display: grid; gap: 8px; padding: 0; margin-bottom: 18px; counter-reset: item }
 li::before { counter-increment: item; content: counter(item); border-radius: 8px; background: #ffffff14; font-size: 14px; width: 26px; text-align: center; flex: none }
 #replies { justify-content: center; margin-top: 22px; flex-wrap: wrap; font-size: 14px; gap: 9px }
@@ -46,6 +56,8 @@ li::before { counter-increment: item; content: counter(item); border-radius: 8px
   h1, h1:lang(en) { font-size: clamp(33px,9vw,54px); margin: 12px auto 14px }
   .stage { min-height: 0; padding: 32px 0 20px }
   .card { padding: 18px 20px }
+  #choices button { font-size: 15px }
+  .status, #hint { font-size: 13px }
   .note, .more .note { font-size: 13px; margin-top: 10px }
   .more { font-size: 16px }
   .link, button { padding: 9px 12px }

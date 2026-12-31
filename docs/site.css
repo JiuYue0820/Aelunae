@@ -272,7 +272,10 @@ footer a { gap: 5px }
 #try { display: inline-flex; align-items: center; gap: .55em; margin-top: 1.2em; color: #e1d4ff; font-size: clamp(14px,1.06vw,19px) }
 #try:hover { text-decoration: underline; text-underline-offset: 5px }
 #try svg { width: 1em; height: 1em }
-.slide p { max-width: 90vw; text-wrap: balance }
+.slide p { max-width: min(44vw, 23em); text-wrap: balance }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .slide p { max-width: min(89vw, 24em) }
+}
 .choices { flex-wrap: wrap }
 @media (max-width: 500px) {
   .choices, :lang(en) .choices { justify-content: center; gap: 6px 18px; font-size: 14px }

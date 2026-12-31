@@ -7,7 +7,7 @@
 
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-<p align="center">A desktop AI you can redirect by voice.</p>
+<p align="center">A desktop AI agent that researches, writes code, builds prototypes and works in your apps.</p>
 
 <p align="center">
   <strong>Crescent · 0.9.2-fix Pre-release</strong><br>
@@ -30,29 +30,36 @@
   <a href="#support">Support</a>
 </p>
 
-## Change of plan? Just say so.
+## What would you like to get done?
 
-The screening has moved. When Aelunae asks which files need the new address, say **“first and third”** to pick the poster and the invitation. Leave the signup form alone. If you change your mind during a desktop task, give a new instruction by voice. Permission requests still need manual confirmation.
+Aelunae can use the web, project files, a terminal and apps you authorize in the same conversation. Ask a quick question about your screen, hand off a project to several agents or schedule a weekly follow-up.
 
-[**Try the two-question demo →**](https://aelunae.com/try/) · Click through sample replies without a microphone or installation. Install local speech recognition in Settings → Plugins → MonthShare → Share with **一键部署**. Multi-select voice answers are available on Windows and Mac.
+[**Explore five interactive examples →**](https://aelunae.com/try/) Pick a goal and see how Aelunae could approach it. The walkthrough uses sample data and runs in your browser.
 
-### From a brief to a finished draft
+| Start with a request | What you can review |
+| --- | --- |
+| “Which of these three open source projects would fit our stack?” | A comparison of features and deployment requirements, with links to the original documentation and open questions. |
+| “Why did returns rise last month?” | An Excel breakdown of your CSV by month and product, with charts, outliers and a distinction between evidence and possible explanations. |
+| “Exporting an empty table crashes the app. Fix it.” | A reproduction, a patch, a regression test and the results of running it. |
+| “Turn my class notes into printable study guides.” | Worked examples and typeset equations in a PDF, plus the editable Markdown source. |
+| “Let me try this product idea.” | A clickable HTML prototype, an SVG diagram or an interactive preview of a parametric 3D model. |
+| “Fill in the application from these notes. Stop before submitting.” | A draft in the authorized window, with missing details left for you to confirm. |
 
-Open a folder, ask Aelunae to read the brief and preview the result beside the conversation. If the event moves to a different venue, ask for the poster and invitation to be updated together. Review the changes file by file before deciding what to keep.
+## How several agents work on one project
 
-![A sample Moon Room project in Aelunae. A chat about an outdoor film night sits beside the poster preview and project files.](brand/workspace-en.webp)
+> Make study guides for math, physics and chemistry. Include worked examples and a printable copy of each. Have a separate reviewer check for omissions without editing the files.
 
-*The Windows app showing a sample conversation and poster.*
+With **Ultracode**, three agents can work in parallel, each writing only to the files assigned to its subject. Once the writing stage ends, a read-only agent can check all three drafts and their PDFs. The lead agent brings the reports together so you can follow up on just the subject that needs attention. You can adjust concurrency.
 
-## Features
+## Keep the work in view
 
-- **Work in a project folder.** Browse files, edit code, preview documents and use the terminal alongside chat. Review tracked edits and undo individual file changes.
-- **Use desktop apps with MonthShare.** Authorize a window, follow the actions in the control panel and use **Stop** or the [emergency shortcut](#keyboard-shortcuts) to end control. For example, ask Aelunae to fill out a form and leave it open for review. With Share voice enabled, answer a question by saying the option number or name.
-- **Ask without leaving an app.** Open [Quick Ask](#keyboard-shortcuts) and drag the handle to move it. Replies expand above the input. Queue a follow-up or remove it before it sends.
-- **Keep talking with Lunadeus.** Hand off a task and continue the conversation while it runs. Lunadeus reports the result separately. Ask for a walkthrough when you want to do the steps yourself.
-- **Schedule follow-ups.** Set a one-time reminder or a recurring task. Confirm the schedule and find the result in the original conversation. Keep the desktop app running for scheduled work.
-- **Research and create.** Collect sources with Web Search, then ask Selenodesigner to turn the notes into a presentation. Enable the plugins, Skills and MCP servers you need.
-- **Connect conversations.** Manage message channels in Lunadeus. Channel conversations have separate histories by default. Restrict access to approved senders and review sensitive requests on your computer.
+![A sample project in the Windows app with the conversation, poster preview and project files side by side.](brand/workspace-en.webp)
+
+- **Inspect the changes.** Preview files, run commands and check Git changes beside the chat. Review and undo tracked edits one file at a time.
+- **Combine tools.** Collect sources with Web Search, build slides with Selenodesigner or turn the findings into an editable Word document. Add plugins, Skills and MCP servers for your own workflow.
+- **Ask or take over.** Open [Quick Ask](#keyboard-shortcuts) from another app to ask about your screen. Let MonthShare work in a window you authorize, guide it by voice or stop control at any time. Permission prompts still require manual approval.
+- **Keep talking with Lunadeus.** Delegate a task and get its result separately, or ask for a step-by-step walkthrough. Connect messaging channels with separate histories by default and restrict who can send requests.
+- **Follow up on a schedule.** Set a reminder or ask for a weekly project recap. Confirm the schedule and keep the desktop app running to get results in the original conversation.
 
 ## Get started
 
@@ -68,9 +75,9 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 2. Select the model, start a new chat and choose a project folder. Start with a copy of a small project.
 3. Try a read-only request first. Then ask for one edit and review the change in the workspace.
 
-> Read the brief and list any missing details. Leave the files untouched.
+> Look through the project folder. What does this project do, and where should I start reading? Leave the files untouched.
 
-> Draft an invitation in `invite.md` using only confirmed details. Leave a blank for anything missing.
+> Write a getting-started guide for a new teammate in `START.md`. Flag any steps you haven’t verified.
 
 **New in 0.9.2-fix** · Ultracode identifies invalid task fields and keeps parallel tool calls separate. Click Stop to finish the round or double-click to cancel immediately. On macOS 0.9.2 or earlier, download the DMG above manually.
 
@@ -81,7 +88,7 @@ Open a folder, ask Aelunae to read the brief and preview the result beside the c
 | Model APIs | OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Google Gemini |
 | Provider presets | Examples include DeepSeek, Kimi, MiniMax, Qwen, Z.ai, OpenRouter and SiliconFlow. |
 | Local models | Connect to Ollama or use a compatible local model file with your own `llama-server` installation. |
-| Voice | Lunadeus needs its own main model and speech recognition service. Speech synthesis is optional. MonthShare setup downloads the local recognizer and runtime. The setup button hides once installed. |
+| Voice | Lunadeus needs its own main model and speech recognition service. Speech synthesis is optional. Use one-click setup in Plugins → MonthShare → Share to download the local speech model. Voice multi-select is available on Windows and Mac. |
 | Messaging | Built-in adapters for Telegram, Discord and Slack. WeChat, Feishu, Teams, Matrix and other supported channels require a separate bridge. |
 | Interface languages | English, Simplified Chinese, Japanese, Korean, German, French, Spanish, Italian, Brazilian Portuguese and Russian |
 
