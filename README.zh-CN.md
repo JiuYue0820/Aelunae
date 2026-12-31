@@ -10,12 +10,12 @@
 <p align="center">在你的电脑上查资料、写代码、做设计、操作软件的通用 AI 智能体。</p>
 
 <p align="center">
-  <strong>Crescent · 0.9.3-fix Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-Setup-0.9.3-fix.exe"><strong>下载 Windows x64 版</strong></a>
+  <strong>Crescent · 0.9.3-fix</strong><br>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-Setup-0.9.3-fix.exe"><strong>下载 Windows x64 版</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.9.3-fix</strong></a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-linux-x86_64.AppImage"><strong>下载 Linux x64 版 · 0.9.3-fix</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.3-fix</strong></a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg"><strong>下载 Mac 版 · Apple 芯片 · 0.9.3-fix</strong></a>
   <br>
   <em>Mac 测试版采用临时签名，未经 Apple 公证。</em>
   <br>
@@ -23,9 +23,9 @@
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.3-fix">更新说明</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/SHA256SUMS.txt">SHA-256 校验值</a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/SHA256SUMS.txt">SHA-256 校验值</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg.sha256">Mac 校验值</a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg.sha256">Mac 校验值</a>
   &nbsp; · &nbsp;
   <a href="#帮助与支持">帮助与支持</a>
 </p>
@@ -123,3 +123,4 @@ npm start
 预览版使用内存数据和演示回复，不会连接模型、操作桌面或加载官方扩展。需要完整功能请使用页面顶部的安装包。
 
 [MIT 许可](LICENSE)仅适用于公开的原创源码。官方插件和 Skills 的实现暂未开源。安装包内的私有组件、品牌和图像素材不在授权范围内。[第三方资源](THIRD_PARTY_NOTICES.md)遵循各自许可。
+

@@ -10,12 +10,12 @@
 <p align="center">A desktop AI agent that researches, writes code, builds prototypes and works in your apps.</p>
 
 <p align="center">
-  <strong>Crescent · 0.9.3-fix Pre-release</strong><br>
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-Setup-0.9.3-fix.exe"><strong>Download for Windows x64</strong></a>
+  <strong>Crescent · 0.9.3-fix</strong><br>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-Setup-0.9.3-fix.exe"><strong>Download for Windows x64</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.9.3-fix</strong></a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-linux-x86_64.AppImage"><strong>Download for Linux x64 · 0.9.3-fix</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.9.3-fix</strong></a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg"><strong>Download for Mac · Apple silicon · 0.9.3-fix</strong></a>
   <br>
   <em>The Mac test build is ad hoc signed and has not been notarized by Apple.</em>
   <br>
@@ -23,9 +23,9 @@
   &nbsp; · &nbsp;
   <a href="https://github.com/JiuYue0820/Aelunae/releases/tag/desktop-v0.9.3-fix">Release notes</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/SHA256SUMS.txt">SHA-256 checksums</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg.sha256">Mac SHA-256</a>
+  <a href="https://gh-proxy.com/https://github.com/JiuYue0820/Aelunae/releases/download/desktop-v0.9.3-fix/Aelunae-0.9.3-fix-macos-arm64.dmg.sha256">Mac SHA-256</a>
   &nbsp; · &nbsp;
   <a href="#support">Support</a>
 </p>
@@ -123,3 +123,4 @@ npm start
 The preview uses in-memory data and demo replies. It does not contact models, operate the desktop or load official extensions. Use the downloads above for the full app.
 
 The [MIT license](LICENSE) covers the original source code published here. Official plugin and Skill implementations remain private. The license excludes private components in the installers, brand assets and artwork. [Third-party notices](THIRD_PARTY_NOTICES.md) cover bundled dependencies and other materials.
+
